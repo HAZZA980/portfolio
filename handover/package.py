@@ -8,7 +8,7 @@ before, private = projects.split("        <!-- LOCAL PREVIEW START -->")
 _, after = private.split("        <!-- LOCAL PREVIEW END -->\n")
 public_projects = (before + after).replace('across six industries', 'across five industries')
 files = [Path(name) for name in (
-    "index.html", "experience.html", "skills.html", "Heartstone Banking/index.html",
+    ".htaccess", "index.html", "experience.html", "skills.html", "Heartstone Banking/index.html",
     "Altitude/index.html", "Altitude/CREDITS.md", "Veloce/index.html", "Veloce/LICENCES.md",
     "Picturehouse/index.html", "Picturehouse/app.js", "Picturehouse/styles.css", "ClearCare/index.html",
 )]

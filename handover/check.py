@@ -40,7 +40,7 @@ class Document(HTMLParser):
 
 with ZipFile('Harry-Pape-Portfolio.zip') as z:
     names = set(z.namelist())
-    assert 'index.html' in names and z.testzip() is None
+    assert {'index.html', '.htaccess'} <= names and z.testzip() is None
     assert not any(n.startswith(('handover/', 'Netflix/')) or n.endswith('.zip') for n in names)
     docs = {n: Document(z.read(n).decode()) for n in names if n.endswith('.html')}
     links = {n: doc.urls for n,doc in docs.items()}
@@ -57,7 +57,9 @@ with ZipFile('Harry-Pape-Portfolio.zip') as z:
                     continue
                 parsed = urlsplit(dest[len(prefix):])
                 target = unquote(parsed.path)
-                if target + 'index.html' in names:
+                if target in ('projects', 'experience', 'skills'):
+                    target += '.html'
+                elif target + 'index.html' in names:
                     target += 'index.html'
                 assert target in names, (path, target)
                 if parsed.fragment and not parsed.fragment.startswith('/'):
@@ -73,12 +75,13 @@ with ZipFile('Harry-Pape-Portfolio.zip') as z:
     home = z.read('index.html').decode()
     assert 'netflix' not in home.lower()
     assert '<header' not in home and 'class="reel"' in home
-    order = ['index.html', 'projects.html', 'experience.html', 'skills.html']
-    for i, page in enumerate(order):
-        assert docs[page].arrows == {'prev': './' + order[i-1], 'next': './' + order[(i+1) % len(order)]}, page
-    for page in order[1:]:
-        assert './' + page in docs['index.html'].urls
-        assert './index.html' in docs[page].urls and './projects.html' in docs[page].urls
+    routes = ['./', './projects', './experience', './skills']
+    for i, page in enumerate(['index.html', 'projects.html', 'experience.html', 'skills.html']):
+        assert docs[page].arrows == {'prev': routes[i-1], 'next': routes[(i+1) % len(routes)]}, page
+        assert not any(urlsplit(url).path.endswith('.html') for url in docs[page].urls)
+        if i:
+            assert routes[i] in docs['index.html'].urls
+            assert set(routes) <= set(docs[page].urls)
     experience = z.read('experience.html').decode()
     assert re.findall(r'<a id="[^"]+-tab" href="#([^"]+)" aria-controls="\1">([^<]+)</a>', experience) == [
         ('history', 'Work history'), ('education', 'Education')]
@@ -86,8 +89,9 @@ with ZipFile('Harry-Pape-Portfolio.zip') as z:
     projects = z.read('projects.html').decode()
     assert 'netflix' not in projects.lower()
     assert projects.count('class="project ') == 5
-    for app in ('Veloce', 'Altitude', 'ClearCare'):
-        assert f'./{app}/index.html' in docs['projects.html'].urls
+    assert './Heartstone%20Banking/?mode=test#/demo/home' in docs['projects.html'].urls
+    for app in ('Picturehouse', 'Veloce', 'Altitude', 'ClearCare'):
+        assert f'./{app}/' in docs['projects.html'].urls
         assert not any(n.startswith(f'{app}/tests/') for n in names)
     assert {'Veloce/assets/sera.glb','Veloce/vendor/LICENSE','Veloce/vendor/build/three.module.min.js',
             'Veloce/LICENCES.md','Altitude/CREDITS.md','Altitude/assets/wing.webp'} <= names

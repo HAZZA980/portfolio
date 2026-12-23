@@ -5,14 +5,34 @@
     return;
   }
 
-  const pages = ['index.html', 'projects.html', 'experience.html', 'skills.html'];
+  const pages = ['', 'projects', 'experience', 'skills'];
+  const localFiles = location.protocol === 'file:';
   const directory = new URL('./', location.href);
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   function position(url) {
     if (!url?.startsWith(directory.href) || new URL('./', url).href !== directory.href) return -1;
-    return pages.indexOf(new URL(url).pathname.split('/').pop() || 'index.html');
+    const name = new URL(url).pathname.split('/').pop();
+    return pages.indexOf(name === 'index.html' ? '' : name.replace(/\.html$/, ''));
+  }
+
+  function pagePath(index) {
+    return './' + (localFiles ? (pages[index] || 'index') + '.html' : pages[index]);
+  }
+
+  if (localFiles) {
+    // A file browser needs explicit filenames for pages and demo directories.
+    document.addEventListener('DOMContentLoaded', () => {
+      for (const link of document.querySelectorAll('a[href^="./"]')) {
+        if (link.pathname.endsWith('/')) link.pathname += 'index.html';
+        else if (position(link.href) > 0) link.pathname += '.html';
+      }
+    });
+  } else if (location.pathname.endsWith('.html')) {
+    // Preserve old bookmarks, including employer links and tab selections.
+    const index = position(location.href);
+    if (index >= 0) history.replaceState(history.state, '', pagePath(index) + location.search + location.hash);
   }
 
   function preview(index, step) {
@@ -25,7 +45,7 @@
     frame.setAttribute('aria-hidden', 'true');
     frame.style.viewTransitionName = 'pass-' + step;
     frame.style.setProperty('--step', step);
-    frame.src = pages[index];
+    frame.src = pagePath(index);
     return frame;
   }
 
@@ -34,7 +54,7 @@
     // outgoing one, so measure both endpoints relative to the visible link.
     const current = document.querySelector('header nav [aria-current]').getBoundingClientRect();
     function transform(index) {
-      const link = document.querySelector(`header nav a[href="./${pages[index]}"]`);
+      const link = [...document.querySelectorAll('header nav a')].find(a => position(a.href) === index);
       const {left, width} = link.getBoundingClientRect();
       return `translateX(${left - current.left}px) scaleX(${width / current.width})`;
     }

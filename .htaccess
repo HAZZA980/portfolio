@@ -1,0 +1,4 @@
+# Match GitHub Pages' extensionless HTML paths in local Apache/XAMPP previews.
+<IfModule mod_negotiation.c>
+    Options +MultiViews
+</IfModule>

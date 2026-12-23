@@ -1,11 +1,12 @@
 'use strict';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const pageSuffix = location.protocol === 'file:' ? '.html' : '';
 const reel = document.querySelector('.reel');
 if (reel) {
   // Older links point to the gallery on the former homepage.
   function followGalleryLink() {
-    if (location.hash === '#projects') location.replace('./projects.html#projects');
+    if (location.hash === '#projects') location.replace('./projects' + pageSuffix + location.search + '#projects');
   }
   followGalleryLink();
   window.addEventListener('hashchange', followGalleryLink);
@@ -451,7 +452,7 @@ if (career) {
     const id = location.hash.slice(1);
     // Honour earlier links to the combined experience and skills page.
     if (['skills','development','systems','content','ux'].includes(id)) {
-      location.replace('./skills.html' + location.hash);
+      location.replace('./skills' + pageSuffix + location.search + location.hash);
       return;
     }
     if (id === 'top' || id === 'main' || id === 'contact') {

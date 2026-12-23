@@ -12,7 +12,7 @@ Headless Chromium 148.0.7778.96 on macOS via Playwright, using local files and a
 | Accessibility | Local axe-core WCAG A and AA rule checks at 390 and 1440 returned no violations on the sampled pages after correcting the scroll offset for work history. Automated sampling cannot establish conformance. |
 | No JavaScript | All four skill groups visible at 320px. The core content, demo links, email and PDF are plain HTML. |
 | Deployment | 171 local references resolved in the ZIP for both root and /harry/portfolio/ path simulations. Opened extracted pages under a nested directory and checked the public covers and the skills navigation. Included app files match their supplied originals. |
-| Size | The four public pages and supporting assets total about 976 kB including the homepage artwork, portfolio fonts, covers and illustrations, excluding the CV and standalone demos. Shared JavaScript is about 8.1 kB gzipped. These are file budgets, not mobile speed measurements. |
+| Size | The four public pages and supporting assets total about 977 kB including the homepage artwork, portfolio fonts, covers and illustrations, excluding the CV and standalone demos. Shared JavaScript is about 8.5 kB gzipped. These are file budgets, not mobile speed measurements. |
 
 Still unverified on physical phones, Safari, Firefox and VoiceOver. No throttled network timings, live-host test or participant study. Demo testing covered launch and selected interactions. Confirm final copy, media rights and contact information before public distribution.
 
@@ -82,3 +82,9 @@ Compared screenshots of the wordmark before and at five points during each of th
 ## Header underline · 23 December 2026
 
 Checked all six routes between Projects, Experience and Skills at 1152 × 768, 390 × 844 and 740 × 345 in Chromium. At six points in each slide, the underline’s position and width tracked the page transition to within 1.1 CSS pixels in both the native and fallback animations. The two-page jumps ran continuously in both directions.
+
+## Clean URLs · 23 December 2026
+
+Verified the four clean paths and all five public demo directories using an isolated XAMPP server at the site root and in a nested release folder. Checked that opening an old portfolio .html address keeps query strings and fragments, including Education and links to individual roles. Checked reloads, the old gallery and skills links, and opening the Heartstone and ClearCare demos.
+
+The linked previews, animated underline, keyboard and touch arrows, browser history, reduced motion and simulated fallback passed in Chromium. With scripts disabled, the arrows navigated the four HTTP routes at 390 and 1440 pixels. With scripts enabled, opening the local files from disk used explicit filenames. The existing public HTTP routes returned their respective page titles before deployment. These checks did not publish the changes.
