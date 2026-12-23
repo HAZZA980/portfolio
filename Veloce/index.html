@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101113">
+<title>VÉLOCE — Sera GT</title>
+<link rel="icon" href="./assets/v.svg" type="image/svg+xml">
+<link rel="preload" href="./assets/poster.jpg" as="image">
+<link rel="stylesheet" href="./css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/build/three.module.min.js"}}</script>
+</head>
+<body data-mode="home">
+<header>
+ <button class="brand" data-go="home" aria-label="Véloce home"><img src="./assets/v.svg" alt="">VÉLOCE</button>
+ <nav aria-label="Main"><button data-go="home">Overview</button><button data-go="explore">Explore</button><button data-go="config">Configure</button></nav>
+ <button id="library" data-action="library"><i data-icon="bookmark"></i> My builds <span id="count"></span></button>
+</header>
+<main>
+ <section id="stage" aria-label="Vehicle viewer">
+  <img id="poster" src="./assets/poster.jpg" alt="Factory Sera GT in Rosso Sera">
+  <canvas id="car" tabindex="0" aria-label="3D Sera GT. Use arrow keys to orbit, plus or minus to zoom."></canvas>
+  <div class="intro">
+   <div class="eyebrow"><span></span> Grand tourer <b>/</b> 01</div>
+   <h1>Sera <em>GT</em></h1>
+   <p id="starting">From <strong>£148,000</strong></p>
+   <div class="actions">
+    <button class="primary" data-go="config">Configure your Sera <i data-icon="arrow"></i></button>
+    <button class="plain" data-go="explore">Explore the car <i data-icon="down"></i></button>
+   </div>
+  </div>
+  <button id="wing" data-action="wing"><span><i data-icon="plus"></i> Try the carbon wing</span></button>
+  <div id="fallback" hidden>Still preview · Factory specification</div>
+  <div id="progress" role="status">Loading 3D</div>
+  <div class="editor-tools">
+   <button data-action="undo" title="Undo"><i data-icon="undo"></i></button>
+   <button data-action="redo" title="Redo"><i data-icon="redo"></i></button>
+   <button data-action="compare"><i data-icon="compare"></i> Compare</button>
+   <button data-action="doors" title="Doors and headlights"><i data-icon="door"></i></button>
+   <button data-action="reset" title="Reset car"><i data-icon="reset"></i></button>
+  </div>
+  <div id="compare" hidden></div>
+  <div id="toast" role="status" hidden></div>
+  <div id="tools">
+   <div class="group">
+    <button data-action="lighting" title="Lighting"><i data-icon="sun"></i><span id="lighting">Studio</span><i data-icon="chevron"></i></button>
+    <button data-action="views" title="Camera views"><i data-icon="camera"></i><span>Views</span><i data-icon="chevron"></i></button>
+   </div>
+   <span id="drag"><i data-icon="orbit"></i>Drag to rotate</span>
+   <div class="group">
+    <button data-action="out" title="Zoom out"><i data-icon="minus"></i></button>
+    <button data-action="in" title="Zoom in"><i data-icon="plus"></i></button>
+    <button data-action="frame" title="Reset view"><i data-icon="frame"></i></button>
+    <button data-action="inspect" title="Full-screen inspection"><i data-icon="expand"></i></button>
+   </div>
+  </div>
+  <button id="closeInspect" data-action="inspect">Exit inspection <i data-icon="close"></i></button>
+  <button id="exitCabin" data-action="exit" hidden>Exit cabin <i data-icon="close"></i></button>
+  <div id="menu" hidden></div>
+  <pre id="debug" hidden></pre>
+ </section>
+ <aside id="panel" aria-label="Configure your Sera">
+  <button id="sheet" data-action="sheet" aria-label="Expand or collapse options"><i data-icon="chevron"></i></button>
+  <div class="panel-heading"><h2>Sera <em>GT</em></h2><button data-go="home" title="Close configurator"><i data-icon="close"></i></button></div>
+  <div id="tabs" aria-label="Option categories"></div>
+  <div id="choices"></div>
+  <div id="pending" role="status" hidden></div>
+  <footer><div><small>Total price</small><strong id="total">£148,000</strong></div><button class="primary" id="review" data-action="review">Review build <i data-icon="arrow"></i></button></footer>
+ </aside>
+ <section id="story" aria-label="Explore the Sera GT"></section>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<section id="print"></section>
+<noscript>Enable JavaScript to configure your Sera GT.</noscript>
+<script type="module" src="./js/ui.js"></script>
+</body></html>

@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Sera GT asset workshop</title>
+<script type="importmap">{"imports":{"three":"../vendor/build/three.module.min.js"}}</script>
+<button>Export all GLBs</button>
+<script type="module">
+import {GLTFExporter} from '../vendor/examples/jsm/exporters/GLTFExporter.js'
+import {make} from './model.js'
+import {slots,partSlots} from '../js/catalogue.js'
+const exporter=new GLTFExporter()
+async function save(k,id){
+ const data=await exporter.parseAsync(make(k,id),{binary:true,trs:true})
+ const a=document.createElement('a')
+ a.download=k?k+'-'+id+'.glb':'sera.glb'
+ a.href=URL.createObjectURL(new Blob([data]))
+ if(window.writeAsset){
+  const reader=new FileReader()
+  const bytes=await new Promise(resolve=>{
+   reader.onload=()=>resolve(reader.result.split(',')[1])
+   reader.readAsDataURL(new Blob([data]))
+  })
+  await window.writeAsset(a.download,bytes)
+ }else a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+document.querySelector('button').onclick=async()=>{
+ await save()
+ for(const k of partSlots)for(const o of slots[k].options.slice(1))await save(k,o.id)
+ document.body.dataset.ready='true'
+}
+</script>

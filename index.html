@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harry Pape — Digital editor</title>
+  <meta name="description" content="Harry Pape, digital editor at Bloomsbury Publishing in London. Explore my projects, experience and skills or download my CV.">
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="icon" href="./portfolio-assets/mark.svg">
+  <link rel="preload" href="./portfolio-assets/fonts/roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./portfolio-assets/fonts/italic.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="./portfolio-assets/js/navigation.js"></script>
+  <link rel="stylesheet" href="./portfolio-assets/css/site.css">
+  <link rel="stylesheet" href="./portfolio-assets/css/home.css">
+  <script defer src="./portfolio-assets/js/site.js"></script>
+</head>
+<body class="home">
+  <main id="main" class="wrap">
+    <div class="opening">
+      <div class="introduction">
+        <img class="signature" src="./portfolio-assets/mark.svg" width="46" height="46" alt="">
+        <div class="headline">
+          <h1>I’m Harry Pape,<span class="sr"> a digital editor, programmer, project lead and designer.</span>
+            <em class="reel" aria-hidden="true">
+              <span class="current">a digital editor.</span>
+              <span>a programmer.</span>
+              <span>a project lead.</span>
+              <span>a designer.</span>
+            </em>
+          </h1>
+          <button type="button" hidden id="toggle-reel" aria-label="Pause rotating roles">
+            <svg viewBox="0 0 28 28" aria-hidden="true">
+              <circle cx="14" cy="14" r="13" fill="none" stroke="currentColor"/>
+              <path class="pause" d="M10.4 9.2H13v9.6h-2.6zm5 0H18v9.6h-2.6z"/>
+              <path class="play" d="M11 8.5 20 14l-9 5.5z"/>
+            </svg>
+          </button>
+        </div>
+        <p>I create digital learning resources at Bloomsbury Publishing in London. Outside work, I design and build interactive websites.</p>
+        <div class="home-actions" id="contact">
+          <a class="download" href="./portfolio-assets/harry-pape-cv.pdf" download="Harry Pape CV.pdf" aria-label="Download CV (PDF, 73 KB)">Download CV <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+          <a class="write" href="mailto:harry.pape17@gmail.com"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Get in touch</a>
+        </div>
+      </div>
+      <img class="book" src="./portfolio-assets/illustrations/london-book.webp" fetchpriority="high" width="1240" height="993" alt="An ink drawing of London rising from the pages of an open book.">
+    </div>
+    <nav class="chapters" aria-label="Main">
+      <a href="./projects.html">
+        <svg class="chapter-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 31V9q0-2 2-2h10l4 5h13q2 0 2 2v5M4 31l4.5-12H38l-4.5 12a3 3 0 0 1-3 2H7q-3 0-3-2Z"/></svg>
+        Projects
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg>
+      </a>
+      <a href="./experience.html">
+        <svg class="chapter-icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="11" width="32" height="23" rx="3"/><path d="M14 11V8q0-3 3-3h6q3 0 3 3v3M4 19q16 7 32 0M20 21v4"/></svg>
+        Experience
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg>
+      </a>
+      <a href="./skills.html">
+        <svg class="chapter-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="m20 4 17 9-17 9-17-9ZM3 20l17 9 17-9M3 27l17 9 17-9"/></svg>
+        Skills
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg>
+      </a>
+    </nav>
+  </main>
+  <nav class="page-arrows" aria-label="Page navigation">
+    <a href="./skills.html" rel="prev" aria-label="Previous page, Skills" title="Skills"><svg class="icon" viewBox="0 0 24 36" aria-hidden="true"><path d="M15 3l-7 15 7 15"/></svg><span>Skills</span></a>
+    <a href="./projects.html" rel="next" aria-label="Next page, Projects" title="Projects"><svg class="icon" viewBox="0 0 24 36" aria-hidden="true"><path d="M9 3l7 15-7 15"/></svg><span>Projects</span></a>
+  </nav>
+</body>
+</html>

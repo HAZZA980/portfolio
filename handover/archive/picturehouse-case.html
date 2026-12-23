@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Picturehouse — Interaction design by Harry Pape</title>
+  <meta name="description" content="Choosing a wheelchair space next to a fixed seat. An editorial review of the Picturehouse cinema booking prototype by Harry Pape.">
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="icon" href="./portfolio-assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./portfolio-assets/fonts/roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./portfolio-assets/css/site.css">
+  <script defer src="./portfolio-assets/js/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap mast">
+      <a class="wordmark" href="./index.html#top"><img src="./portfolio-assets/mark.svg" width="30" height="30" alt="">Harry Pape</a>
+      <nav aria-label="Main">
+        <a class="link" href="./index.html#work">Work</a>
+        <button class="menu" aria-controls="pages" aria-expanded="false" hidden>Menu<span aria-hidden="true"></span></button>
+        <div id="pages">
+          <a class="link" href="./index.html#about">About</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap study" id="main" tabindex="-1">
+    <div class="lead">
+      <p class="label">Picturehouse · Independent prototype</p>
+      <h1>How do you book a wheelchair space and a seat beside it?</h1>
+      <p><strong>My contribution</strong> · An editorial review of the seat map, its labels and the booking instructions.</p>
+      <p>This independent cinema concept uses fictional films and simulated payments. I looked at one part of the booking journey for two people who want to sit together.</p>
+      <div class="actions">
+        <!-- Demo URL · Picturehouse -->
+          <a class="link" href="./Picturehouse/index.html" target="_blank" rel="noopener" aria-label="Launch demo for Picturehouse (opens in a new tab)">Launch demo <svg aria-hidden="true" class="arrow out" viewBox="0 0 20 20"><path d="M2 10h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <figure>
+        <div class="art cinema">
+          <picture>
+            <source media="(max-width: 540px)" type="image/webp" srcset="./portfolio-assets/images/cinema-mobile-414.webp 414w, ./portfolio-assets/images/cinema-mobile-828.webp 828w" sizes="91vw" width="828" height="900">
+            <source media="(max-width: 540px)" srcset="./portfolio-assets/images/cinema-mobile.jpg" width="828" height="900">
+            <source type="image/webp" srcset="./portfolio-assets/images/cinema-840.webp 840w, ./portfolio-assets/images/cinema-1680.webp 1680w" sizes="(max-width: 1020px) 92vw, 948px">
+            <img src="./portfolio-assets/images/cinema.jpg" width="1680" height="848" fetchpriority="high" alt="The Last Summer seat map with wheelchair space E1 and the fixed seat E2 selected together.">
+          </picture>
+          <span class="marker" aria-hidden="true">02</span>
+        </div>
+        <figcaption><span>02</span>The map distinguishes wheelchair spaces from fixed seats in the same step-free row.</figcaption>
+      </figure>
+    <section class="prose">
+      <h2>Two tickets in row E</h2>
+      <div><p>You’re booking <em>The Last Summer</em> with a friend. You’ll stay in your wheelchair and your friend needs a fixed seat. The cinema has step-free access. Which two places should you pick?</p>
+      <p>There are two questions hidden in the word “accessible”. Can I get to the row? What will be there when I arrive? A whole row can have step-free access and still contain places that won’t work for one of you.</p></div>
+    </section>
+    <section>
+      <h2>Where should the explanation go?</h2>
+      <div class="choices">
+        <div>
+          <h3 class="label">One label for the row</h3>
+          <blockquote>“Accessible seating”</blockquote>
+          <p>This would keep the map simple. It could help someone looking for a route without stairs find the right row quickly. But E1 and E2 would look interchangeable, even though only one has a chair.</p>
+        </div>
+        <div>
+          <h3 class="label">A label for each space</h3>
+          <blockquote>“Row E has step-free access. Wheelchair symbols indicate spaces without fixed seats.”</blockquote>
+          <p>The prototype pairs a symbol on each wheelchair space with this note below the map. It separates the route from the seating. The cost is a trip down to the key and back up to the row.</p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Booking two places together</h2>
+      <ol class="steps">
+        <li>
+          <picture>
+            <source type="image/webp" srcset="./portfolio-assets/images/empty-420.webp 420w, ./portfolio-assets/images/empty-840.webp 840w" sizes="(max-width: 760px) min(90vw, 420px), 300px">
+            <img src="./portfolio-assets/images/empty.jpg" width="840" height="1008" loading="lazy" alt="Row E has four wheelchair spaces and six numbered seats.">
+          </picture>
+          <h3 class="label">01 · Find the row</h3>
+          <p>Open Book tickets, choose a screening and increase the adult ticket count to two. Choose seats opens the map. E1, E3, E8 and E10 carry wheelchair symbols. The other places in E have numbers.</p>
+        </li>
+        <li>
+          <picture>
+            <source type="image/webp" srcset="./portfolio-assets/images/selected-420.webp 420w, ./portfolio-assets/images/selected-840.webp 840w" sizes="(max-width: 760px) min(90vw, 420px), 300px">
+            <img src="./portfolio-assets/images/selected.jpg" width="840" height="1008" loading="lazy" alt="E1 and E2 are highlighted. The summary reads “Seats (2/2) E1, E2”.">
+          </picture>
+          <h3 class="label">02 · Check the pair</h3>
+          <p>Pick E1 and E2. Both turn yellow, but E1 keeps its symbol. The count confirms you have two places, and the codes below the map tell you which ones.</p>
+        </li>
+        <li>
+          <picture>
+            <source type="image/webp" srcset="./portfolio-assets/images/changed-420.webp 420w, ./portfolio-assets/images/changed-840.webp 840w" sizes="(max-width: 760px) min(90vw, 420px), 300px">
+            <img src="./portfolio-assets/images/changed.jpg" width="840" height="1008" loading="lazy" alt="E2 remains selected alongside wheelchair space E3.">
+          </picture>
+          <h3 class="label">03 · Change one place</h3>
+          <p>Try E3 while both places are selected. A message asks you to deselect a seat first. Choose E1 again to release it, then E3. Your friend keeps E2 throughout the change.</p>
+        </li>
+      </ol>
+    </section>
+    <section class="prose">
+      <h2>What I’d test next</h2>
+      <div><p>I can reproduce that sequence in the demo. The booking data is simulated. I don’t know whether someone booking on a phone would notice the explanation before choosing their places.</p>
+      <p>I’d ask wheelchair users who book cinema tickets to choose a pair and talk me through what they expect to find. I’d also try the task with someone who needs step-free access and two fixed seats. Can both groups tell what E1 means without having to start over?</p></div>
+    </section>
+    <section class="prose">
+      <h2>On reflection</h2>
+      <p>The summary gives a pair of codes. Once you’ve looked away from the map you have to remember what each one means. I’d test repeating the distinction at checkout with “E1 · Wheelchair space” and “E2 · Fixed seat” beside the ticket count.</p>
+    </section>
+    <div class="closing">
+      <div class="actions">
+        <a class="link" href="./index.html#work"><svg aria-hidden="true" class="arrow back" viewBox="0 0 20 20"><path d="M2 10h16m-7-7 7 7-7 7"/></svg> All work</a>
+        <!-- Repeat the main demo link here when scripts are enabled. -->
+      </div>
+      <a class="next" href="./heartstone-case.html"><span class="label">Next project</span>Heartstone Banking <svg aria-hidden="true" class="arrow right" viewBox="0 0 20 20"><path d="M2 10h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span>© Harry Pape</span>
+    <a href="#top" class="link">Back to top <svg aria-hidden="true" class="arrow up" viewBox="0 0 20 20"><path d="M2 10h16m-7-7 7 7-7 7"/></svg></a>
+  </footer>
+</body>
+</html>

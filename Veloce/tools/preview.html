@@ -1,0 +1,9 @@
+<!doctype html><style>body{margin:0}canvas{width:100vw;height:100dvh;display:block}</style><canvas></canvas>
+<script type="importmap">{"imports":{"three":"../vendor/build/three.module.min.js"}}</script>
+<script type=module>
+import {vehicle} from '../js/vehicle.js'
+import {createScene} from '../js/scene.js'
+const stage=window.stage=createScene(document.querySelector('canvas'))
+const car=window.model=await vehicle(stage.scene,stage.invalidate)
+stage.ready(()=>document.body.dataset.loaded='true')
+</script>

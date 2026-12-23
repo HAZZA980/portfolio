@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Harry Pape</title>
+  <meta name="description" content="Explore Harry Pape’s work in content design, interaction design and development through interactive demos and project case studies.">
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="icon" href="./portfolio-assets/mark.svg">
+  <link rel="preload" href="./portfolio-assets/fonts/roman.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="./portfolio-assets/js/navigation.js"></script>
+  <link rel="stylesheet" href="./portfolio-assets/css/site.css">
+  <script defer src="./portfolio-assets/js/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap mast">
+      <a class="wordmark" href="./index.html"><img src="./portfolio-assets/mark.svg" width="31" height="31" alt="">Harry Pape</a>
+      <nav aria-label="Main">
+        <a href="./projects.html" aria-current="page">Projects<span class="active-line" aria-hidden="true"></span></a>
+        <a href="./experience.html">Experience</a>
+        <a href="./skills.html">Skills</a>
+        <a class="download" href="./portfolio-assets/harry-pape-cv.pdf" download="Harry Pape CV.pdf" aria-label="Download CV (PDF, 73 KB)">Download CV <svg class="icon file-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="intro">
+      <h1>My <em>projects</em></h1>
+      <p>A collection of digital experiences exploring content design, user journeys, personalisation and interactive development. Each project tackles a different challenge across six industries, from simplifying financial decisions to creating immersive 3D experiences.</p>
+    </section>
+    <section id="projects" aria-labelledby="project-title">
+      <div class="bar">
+        <h2 class="label" id="project-title">Selected projects <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></h2>
+        <label class="skill-filter" hidden>
+          <span aria-hidden="true">Filter by skill</span>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          <select aria-label="Filter by skill" aria-controls="project-gallery" autocomplete="off">
+            <option value="">All skills</option>
+          </select>
+        </label>
+        <div class="views" hidden role="group" aria-label="Project layout">
+          <button data-layout="grid" aria-label="Grid view" title="Grid view" aria-pressed="true"><svg class="icon grid" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg></button>
+          <button data-layout="list" aria-label="List view" title="List view" aria-pressed="false"><svg class="icon list" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h3m4 0h11M3 12h3m4 0h11M3 19h3m4 0h11"/></svg></button>
+        </div>
+      </div>
+      <span class="sr" role="status" id="filter-result"></span>
+      <div class="projects" id="project-gallery">
+        <article class="project heartstone">
+          <div class="cover">
+            <img class="photo" src="./portfolio-assets/covers/heartstone.webp" alt="">
+            <span class="lockup" aria-hidden="true"><img src="./Heartstone%20Banking/assets/mark.svg" alt=""><span><b>Heartstone</b> Banking</span></span>
+            <button hidden type="button" class="project-open" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="View Heartstone Banking project details" title="View project details">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+            </button>
+          </div>
+          <div class="project-info">
+            <h3>Heartstone Banking</h3>
+            <ul class="project-skills" aria-label="Project skills"><li>Content Design</li><li>UX Writing</li><li>Accessibility</li></ul>
+            <p id="heartstone-about">Exploring how clear, accessible language can help customers navigate complex financial decisions with confidence.</p>
+            <a class="text-link" href="./Heartstone%20Banking/index.html?mode=test#/demo/home" target="_blank" rel="noopener" aria-label="Launch Heartstone Banking demo (opens in a new tab)" aria-describedby="heartstone-about">Launch demo <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+          <template>
+            <div class="project-story">
+              <p>Heartstone Banking lets people manage a current account, send money and flag unfamiliar payments. I focused on the moment after someone sends money and sees “pending”. If they’re unsure whether the payment went through, they might send it twice.</p>
+              <p>I put the amount in the heading so customers can recognise the payment. The message underneath reads, “We’ve set the money aside. Don’t send it again while it’s pending.” I’d like to find out whether customers also need an estimate of how long to wait before checking again.</p>
+            </div>
+            <dl>
+              <div><dt>Accessibility</dt><dd>Screen readers announce the amount hint and any error message when the customer focuses on the payment field.</dd></div>
+              <div><dt>Content model</dt><dd>Each payment status has a heading, explanation and action. Pending payments carry a warning against paying twice.</dd></div>
+              <div><dt>Copy review</dt><dd>In presenter mode, editors can try new wording in the Content guide and preview it on the payment screen.</dd></div>
+            </dl>
+            <dl>
+              <div><dt>Languages</dt><dd>HTML, CSS and vanilla JavaScript.</dd></div>
+              <div><dt>Architecture</dt><dd>The browser runs the simulation. Separate files hold the copy, account scenarios and screen logic. Balances use whole pence.</dd></div>
+              <div><dt>Design patterns</dt><dd>Event delegation lets one handler process clicks across screens. Message templates insert the recipient and amount.</dd></div>
+            </dl>
+            <dl>
+              <div><dt>Payments</dt><dd>Choose Alex Morgan, enter £75 for dinner and review the details before sending.</dd></div>
+              <div><dt>Card controls</dt><dd>Freeze the card or report a payment you don’t recognise.</dd></div>
+              <div><dt>Activity</dt><dd>Search the transaction history, filter the results and download a CSV file.</dd></div>
+            </dl>
+          </template>
+        </article>
+        <article class="project picturehouse">
+          <div class="cover">
+            <img class="photo" src="./portfolio-assets/covers/picturehouse.webp" alt="">
+            <span class="lockup" aria-hidden="true"><img src="./Picturehouse/assets/mark.svg" alt="">Picturehouse</span>
+            <button hidden type="button" class="project-open" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="View Picturehouse project details" title="View project details">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+            </button>
+          </div>
+          <div class="project-info">
+            <h3>Picturehouse</h3>
+            <ul class="project-skills" aria-label="Project skills"><li>Interaction Design</li><li>E-commerce</li><li>Responsive Design</li></ul>
+            <p id="picturehouse-about">Designing an intuitive cinema booking experience, from discovering a film to selecting seats and completing checkout.</p>
+            <a class="text-link" href="./Picturehouse/index.html" target="_blank" rel="noopener" aria-label="Launch Picturehouse demo (opens in a new tab)" aria-describedby="picturehouse-about">Launch demo <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+          <template>
+            <div class="project-story">
+              <p>I designed Picturehouse around a trip to the cinema for two. Finding a film is only the start. If you need a subtitled screening and two seats together, you want to know whether both are available before you get to checkout.</p>
+              <p>I put subtitle information beside each showtime and labelled wheelchair spaces and fixed seats on the map. As you choose tickets and extras, the running total stays in view. On a small screen, the next thing I’d test is how easily people can compare pairs of seats while keeping track of the price.</p>
+            </div>
+            <dl>
+              <div><dt>Accessibility</dt><dd>Seat labels identify wheelchair spaces and seats already taken. Screen readers announce the seat numbers as you select them.</dd></div>
+              <div><dt>Film copy</dt><dd>A short synopsis introduces each film. Opening Film details reveals a longer description and the director’s credit.</dd></div>
+              <div><dt>Metadata</dt><dd>Each screening carries its own subtitle information. That single field controls the search filter and the label beside the showtime.</dd></div>
+            </dl>
+            <dl>
+              <div><dt>Languages</dt><dd>HTML, CSS and vanilla JavaScript, with a local QR code library for tickets.</dd></div>
+              <div><dt>Architecture</dt><dd>The browser keeps a draft booking in memory and saves confirmed tickets in local storage. Checkout rechecks seat availability.</dd></div>
+              <div><dt>Design patterns</dt><dd>A step-by-step wizard maps each booking stage to a view. One shared dialog renders the current view and running total.</dd></div>
+            </dl>
+            <dl>
+              <div><dt>Find a film</dt><dd>Pick a cinema and date, then filter by genre, time of day or subtitled screenings.</dd></div>
+              <div><dt>Choose seats</dt><dd>Explore the seating plan. Row E pairs wheelchair space E1 with the fixed seat at E2.</dd></div>
+              <div><dt>Manage tickets</dt><dd>Add snacks, complete the simulated checkout and open your QR ticket. You can amend or cancel the booking later.</dd></div>
+            </dl>
+          </template>
+        </article>
+        <!-- LOCAL PREVIEW START -->
+        <article class="project netflix">
+          <div class="cover">
+            <img class="photo" src="./portfolio-assets/covers/netflix.webp" alt="">
+            <span class="lockup" aria-hidden="true"><img src="./Netflix/assets/netflix.svg" alt="Netflix"></span>
+            <button hidden type="button" class="project-open" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="View Netflix project details" title="View project details">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+            </button>
+          </div>
+          <div class="project-info">
+            <h3>Netflix</h3>
+            <ul class="project-skills" aria-label="Project skills"><li>Personalisation</li><li>Content Discovery</li><li>Information Architecture</li></ul>
+            <p id="netflix-about">Exploring how personalised recommendations and content organisation influence what audiences choose to watch.</p>
+            <a class="text-link" href="./Netflix/index.html" target="_blank" rel="noopener" aria-label="Launch Netflix demo (opens in a new tab)" aria-describedby="netflix-about">Launch demo <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+          <template>
+            <div class="project-story">
+              <p>In this unofficial Netflix demo, I explored how the same catalogue can help someone pick up a film they started yesterday or discover something new. Each profile has its own watchlist and Continue Watching row, alongside shared collections like the UK Top 10.</p>
+              <p>For a first-time viewer with no watch history, the film they’ve just opened offers a useful clue. I used its main genre to suggest titles under More Like This. That works well for a straightforward comedy, but a dark comedy might appeal to a thriller fan too. I’d try matching across genres to see which suggestions people explore.</p>
+            </div>
+            <dl>
+              <div><dt>Accessibility</dt><dd>Each poster button has the title as its accessible name. The My List button tells screen readers whether the title is saved.</dd></div>
+              <div><dt>Metadata</dt><dd>Cast, genre and release year appear on the title page and double as search terms.</dd></div>
+              <div><dt>Curation</dt><dd>Trending Now and the UK Top 10 reuse catalogue entries. Editors can reorder each collection without copying the title details.</dd></div>
+            </dl>
+            <dl>
+              <div><dt>Languages</dt><dd>HTML, CSS and vanilla JavaScript. Previews use the native HTML video player.</dd></div>
+              <div><dt>Architecture</dt><dd>A single-page app uses URL fragments for navigation. A JavaScript Map indexes the catalogue by title ID.</dd></div>
+              <div><dt>Design patterns</dt><dd>Rows and search results share a card template. Event delegation lets new cards use the same click handler.</dd></div>
+            </dl>
+            <dl>
+              <div><dt>Search</dt><dd>Find a film or series by title, cast member, genre or release year.</dd></div>
+              <div><dt>Previews</dt><dd>Play one of nine short previews and pick up where you left off.</dd></div>
+              <div><dt>Profiles</dt><dd>Save a title to My List, then switch profiles. Each profile keeps its own list and playback history on this device.</dd></div>
+            </dl>
+          </template>
+        </article>
+        <!-- LOCAL PREVIEW END -->
+        <article class="project veloce">
+          <div class="cover">
+            <img class="photo" src="./portfolio-assets/covers/veloce.webp" alt="">
+            <span class="lockup" aria-hidden="true"><img src="./Veloce/assets/v.svg" alt="">VÉLOCE</span>
+            <button hidden type="button" class="project-open" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="View Véloce project details" title="View project details">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+            </button>
+          </div>
+          <div class="project-info">
+            <h3>Véloce</h3>
+            <ul class="project-skills" aria-label="Project skills"><li>Visual Design</li><li>Motion Design</li><li>3D Development</li></ul>
+            <p id="veloce-about">Combining real-time 3D rendering, interactive customisation and cinematic transitions to create an immersive automotive experience.</p>
+            <a class="text-link" href="./Veloce/index.html" target="_blank" rel="noopener" aria-label="Launch Véloce demo (opens in a new tab)" aria-describedby="veloce-about">Launch demo <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+          <template>
+            <div class="project-story">
+              <p>Véloce lets people customise a Sera GT and compare two versions of the car. When you add a rear wing, the price changes immediately. If you’re looking at the front of the car, though, you can’t see what you’ve just paid for.</p>
+              <p>I paired each group of options with a camera angle that brings the relevant detail into view. That movement helps when exploring the car, but it can make subtle differences harder to judge. I added a camera lock so you can switch between builds from exactly the same angle.</p>
+            </div>
+            <dl>
+              <div><dt>Accessibility</dt><dd>The viewer explains how to rotate and zoom with the keyboard. Each paint swatch has a written colour name.</dd></div>
+              <div><dt>Product catalogue</dt><dd>Each option has a name, price and category. The same catalogue supplies the configurator and the itemised review.</dd></div>
+              <div><dt>Error messages</dt><dd>If a part fails to load, the message names it and offers two actions. Retry the download or keep the last complete build.</dd></div>
+            </dl>
+            <dl>
+              <div><dt>Languages</dt><dd>HTML, CSS and JavaScript, with Three.js for the 3D viewer.</dd></div>
+              <div><dt>Architecture</dt><dd>The browser loads the base car as a glTF model. Separate modules manage the scene, vehicle parts, pricing and saved builds.</dd></div>
+              <div><dt>Design patterns</dt><dd>A history stack supports undo and redo. A shared cache lets the viewer reuse parts when you switch between builds.</dd></div>
+            </dl>
+            <dl>
+              <div><dt>Explore the car</dt><dd>Rotate the Sera GT, change the lighting and open the doors to inspect the interior.</dd></div>
+              <div><dt>Compare builds</dt><dd>Try the carbon wing, start a comparison and switch between two specifications to see what changed.</dd></div>
+              <div><dt>Share a build</dt><dd>Review the price breakdown, copy a link to your configuration or download a picture of the car.</dd></div>
+            </dl>
+          </template>
+        </article>
+        <article class="project altitude">
+          <div class="cover">
+            <img class="photo" src="./portfolio-assets/covers/altitude.webp" alt="">
+            <span class="lockup" aria-hidden="true"><img src="./Altitude/assets/mark.svg" alt="">Altitude</span>
+            <button hidden type="button" class="project-open" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="View Altitude project details" title="View project details">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+            </button>
+          </div>
+          <div class="project-info">
+            <h3>Altitude</h3>
+            <ul class="project-skills" aria-label="Project skills"><li>User Journeys</li><li>Service Design</li><li>Conditional Logic</li></ul>
+            <p id="altitude-about">Designing end-to-end passenger journeys that accommodate changing decisions, booking amendments and unexpected travel disruptions.</p>
+            <a class="text-link" href="./Altitude/index.html" target="_blank" rel="noopener" aria-label="Launch Altitude demo (opens in a new tab)" aria-describedby="altitude-about">Launch demo <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+          <template>
+            <div class="project-story">
+              <p>Altitude follows a passenger from booking a flight to checking in. I wanted to see how well the journey held together when plans changed, so I designed a scenario where the airline cancels the outbound flight for two people travelling together.</p>
+              <p>I opened the cancellation notice with the affected flight and confirmed that the return was still booked. The original seats are unavailable, so each replacement flight shows whether the pair can still sit together. That makes the choice between flights easier to judge. I’d also check whether passengers know what happens to their checked bag before they confirm.</p>
+            </div>
+            <dl>
+              <div><dt>Accessibility</dt><dd>Travellers can move between seats with the arrow keys. Screen readers announce changes to the trip total as extras are added.</dd></div>
+              <div><dt>Fare information</dt><dd>Light, Plus and Flex list baggage, seating, changes and refunds in the same order so travellers can compare the rules.</dd></div>
+              <div><dt>Disruption copy</dt><dd>The cancellation notice names the affected flight, confirms the return is still booked and offers a replacement or a refund.</dd></div>
+            </dl>
+            <dl>
+              <div><dt>Languages</dt><dd>HTML, CSS and vanilla JavaScript, with SVG for icons and route diagrams.</dd></div>
+              <div><dt>Architecture</dt><dd>Separate scripts handle flight rules, booking, check-in and navigation. Local storage keeps demo scenarios separate from personal trips.</dd></div>
+              <div><dt>Design patterns</dt><dd>A hash router maps links to booking steps. A shared pricing function calculates fares, seats and bags in whole pence.</dd></div>
+            </dl>
+            <dl>
+              <div><dt>Book a trip</dt><dd>Compare flights and fares, find adjacent seats for a family and add bags for individual travellers.</dd></div>
+              <div><dt>Change plans</dt><dd>Open Demo scenarios and try a cancellation. Find a replacement flight or compare refund options.</dd></div>
+              <div><dt>Check in</dt><dd>Choose which travellers to check in and open a separate boarding pass for each person.</dd></div>
+            </dl>
+          </template>
+        </article>
+        <article class="project clearcare">
+          <div class="cover">
+            <img class="photo riverside" src="./ClearCare/assets/illustrations/riverside.svg" alt="">
+            <span class="lockup" aria-hidden="true"><img src="./ClearCare/assets/icons/mark.svg" alt="">ClearCare</span>
+            <button hidden type="button" class="project-open" aria-haspopup="dialog" aria-controls="project-dialog" aria-label="View ClearCare project details" title="View project details">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+            </button>
+          </div>
+          <div class="project-info">
+            <h3>ClearCare</h3>
+            <ul class="project-skills" aria-label="Project skills"><li>Content Design</li><li>Accessibility</li><li>Plain English</li></ul>
+            <p id="clearcare-about">Rewriting hospital letters and booking messages so patients can find key details, change appointments and understand what happens next.</p>
+            <a class="text-link" href="./ClearCare/index.html" target="_blank" rel="noopener" aria-label="Launch ClearCare demo (opens in a new tab)" aria-describedby="clearcare-about">Launch demo <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+          <template>
+            <div class="project-story">
+              <p>ClearCare is a fictional patient portal for managing appointments, referrals and hospital letters. I wanted patients who couldn’t make their appointment to feel confident looking for another date without worrying they’d lose their original slot.</p>
+              <p>I rewrote the letter in plain English and replaced “Manage booking” with separate options to change or cancel. Before patients choose another time, the portal explains that their original appointment is theirs until they confirm a replacement. I’d test that reassurance by asking which appointment they think they hold if their preferred time becomes unavailable.</p>
+            </div>
+            <dl>
+              <div><dt>Accessibility</dt><dd>Readers can adjust text size, spacing and contrast. A reading guide follows keyboard focus or the pointer.</dd></div>
+              <div><dt>Letter formats</dt><dd>Each letter has a standard version, a plain English version and an Easy Read prototype. The appointment letter puts the time and place first in the plain English version.</dd></div>
+              <div><dt>Editorial review</dt><dd>Side-by-side examples explain individual edits. The style guide shows how to apply the same principles to other messages.</dd></div>
+            </dl>
+            <dl>
+              <div><dt>Languages</dt><dd>HTML, CSS and vanilla JavaScript. Supported browsers can read letters aloud using speech synthesis.</dd></div>
+              <div><dt>Architecture</dt><dd>Separate scripts handle appointments, referrals and accessibility. Session storage holds the demo activity, while local storage keeps reading preferences between visits.</dd></div>
+              <div><dt>Design patterns</dt><dd>URL fragments identify each screen. Shared form helpers build the error summary and link each message to its field.</dd></div>
+            </dl>
+            <dl>
+              <div><dt>Compare wording</dt><dd>Open View design decisions and select a numbered note to see why a heading, sentence or button changed.</dd></div>
+              <div><dt>Read a letter</dt><dd>Open the appointment letter and switch between Standard letter, Plain English and Easy Read to compare the same information.</dd></div>
+              <div><dt>Recover a booking</dt><dd>Choose Try a scenario in the footer, then Appointment becomes unavailable. Pick a new time without re-entering the other answers.</dd></div>
+            </dl>
+          </template>
+        </article>
+      </div>
+    </section>
+    <a class="pathway" href="./experience.html">
+      <div>
+        <span class="label">Background</span>
+        <h2>Explore my <em>experience</em> <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h2>
+      </div>
+      <div class="miniatures" aria-hidden="true">
+        <span class="development"><img src="./portfolio-assets/illustrations/development.svg" loading="lazy" alt=""></span>
+        <span class="systems"><img src="./portfolio-assets/illustrations/systems.svg" loading="lazy" alt=""></span>
+        <span class="content"><img src="./portfolio-assets/illustrations/content.svg" loading="lazy" alt=""></span>
+        <span class="ux"><img src="./portfolio-assets/illustrations/ux.svg" loading="lazy" alt=""></span>
+      </div>
+    </a>
+  </main>
+  <dialog id="project-dialog" aria-labelledby="project-name">
+    <div class="project-sheet">
+      <div class="project-banner">
+        <div>
+          <p class="label">Project details</p>
+          <h2 id="project-name"></h2>
+        </div>
+        <button type="button" class="project-close" aria-label="Close project details" autofocus>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+      <div class="spec-tabs" role="tablist" aria-label="Project details">
+        <button role="tab" id="tab-overview" aria-controls="overview">Overview</button>
+        <button role="tab" id="tab-editorial" aria-controls="editorial">Editorial</button>
+        <button role="tab" id="tab-technical" aria-controls="technical">Technical</button>
+        <button role="tab" id="tab-features" aria-controls="features">Key features</button>
+      </div>
+      <div class="spec-content">
+        <section role="tabpanel" id="overview" aria-labelledby="tab-overview" tabindex="0"></section>
+        <section role="tabpanel" id="editorial" aria-labelledby="tab-editorial" tabindex="0"></section>
+        <section role="tabpanel" id="technical" aria-labelledby="tab-technical" tabindex="0"></section>
+        <section role="tabpanel" id="features" aria-labelledby="tab-features" tabindex="0"></section>
+      </div>
+      <div class="project-actions">
+        <span>Opens in a new tab</span>
+      </div>
+    </div>
+  </dialog>
+  <footer class="wrap" id="contact">
+    <div>
+      <h2>Get in touch</h2>
+      <div class="contact">
+        <a id="email" href="mailto:harry.pape17@gmail.com">harry.pape17@gmail.com</a>
+        <button hidden id="copy" aria-label="Copy email" title="Copy email"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h12"/></svg></button>
+        <span role="status" id="copied"></span>
+      </div>
+    </div>
+    <a class="text-link" href="#top">Back to top <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></svg></a>
+  </footer>
+  <nav class="page-arrows" aria-label="Page navigation">
+    <a href="./index.html" rel="prev" aria-label="Previous page, Home" title="Home"><svg class="icon" viewBox="0 0 24 36" aria-hidden="true"><path d="M15 3l-7 15 7 15"/></svg><span>Home</span></a>
+    <a href="./experience.html" rel="next" aria-label="Next page, Experience" title="Experience"><svg class="icon" viewBox="0 0 24 36" aria-hidden="true"><path d="M9 3l7 15-7 15"/></svg><span>Experience</span></a>
+  </nav>
+</body>
+</html>

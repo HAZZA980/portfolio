@@ -1,0 +1,95 @@
+"""Exercise the real UI against a static nested path. Run from project root."""
+import sys,os,json,time
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+url=os.environ.get('VELOCE_URL','http://127.0.0.1:8341/')
+reference='#build?v=1&paint=verde&wheels=forgiata&brakes=giallo&front=splitter&rear=wing-fixed'
+with sync_playwright() as pw:
+ for name in sys.argv[1:] or ['chromium']:
+  print(name)
+  b=getattr(pw,name).launch(timeout=20000,args=['--enable-unsafe-swiftshader'] if name=='chromium' else [])
+  p=b.new_page(viewport={'width':1440,'height':900},reduced_motion='reduce')
+  p.set_default_timeout(11000)
+  errors=[]
+  p.on('pageerror',lambda e: (errors.append(str(e)),print(e,e.stack)))
+  p.on('console',lambda m:print(m.type,m.text[:200]) if m.type in ['error','warning'] and 'ReadPixels' not in m.text else None)
+  def wait():
+   p.wait_for_function('document.getElementById("pending").hidden || !!document.querySelector("[data-action=retry]")')
+   p.wait_for_timeout(120)
+  def start(suffix=''):
+   p.goto(url+suffix)
+   p.wait_for_selector('#progress',state='hidden',timeout=35000)
+   wait()
+   print('3D',p.locator('body').get_attribute('data-loaded'))
+  def act(a):
+   p.locator('button[data-action="'+a+'"]:visible').first.click()
+  def pick(k,id):
+   p.locator('label:has(input[name="'+k+'"][value="'+id+'"])').click()
+   wait()
+  def check(price):
+   value=p.locator('#total').text_content()
+   assert value=='£'+price,(value,price,p.locator('#pending').text_content())
+   print(value)
+  def shot(file):
+   p.evaluate("document.getElementById('toast').hidden=true")
+   p.evaluate('window.scrollTo(0,0)')
+   p.wait_for_timeout(350)
+   p.screenshot(path='portfolio/'+file+'.jpg',quality=93)
+  start()
+  if name!='chromium':
+   act('wing');wait();check('152,800')
+   act('undo');wait();check('148,000')
+   print('errors',errors)
+   b.close();continue
+  shot('01-overview')
+  act('wing');wait();check('152,800');shot('02-wing')
+  act('undo');wait();check('148,000')
+  act('redo');wait();check('152,800')
+  act('tab-Paint');pick('paint','verde')
+  act('tab-Wheels');pick('wheels','forgiata')
+  act('tab-Brakes');pick('brakes','giallo');shot('03-wheel')
+  act('tab-Body');pick('front','splitter');check('161,050')
+  pick('rear','ducktail');check('158,350')
+  act('undo');wait();check('161,050')
+  act('compare');act('tab-Paint');pick('paint','nero');check('159,250')
+  act('A');check('161,050')
+  act('B');check('159,250');act('end')
+  act('undo');wait()
+  act('review');wait();shot('04-review')
+  with p.expect_download() as download:act('download')
+  download.value.save_as('/private/tmp/veloce-export.png')
+  act('save');p.fill('dialog input','Reference');p.click('dialog form button')
+  act('Duplicate-0');p.click('dialog form button');act('Delete-1');act('yes')
+  act('Load-0');wait();check('161,050')
+  act('tab-Interior');pick('upholstery','cognac');pick('seats','sports');pick('stitching','ivory')
+  pick('steering','suede');shot('05-cabin')
+  act('exit');act('tab-Roof');pick('roof','glass')
+  act('tab-Body');pick('mirrors','carbon');pick('sides','skirts');pick('diffuser','finned')
+  act('doors');act('door-left')
+  act('reset');act('yes');wait();check('148,000')
+  p.set_viewport_size({'width':390,'height':844})
+  p.locator('.brand').click()
+  shot('06-mobile')
+  act('wing');wait();check('152,800');shot('07-mobile-wing')
+  p.set_viewport_size({'width':844,'height':390})
+  shot('08-landscape')
+  start('?clean=1'+reference);check('161,050')
+  p.set_viewport_size({'width':1280,'height':800})
+  act('tab-Body')
+  for i in range(30):
+   pick('rear',['ducktail','lip','wing-fixed'][i%3])
+  check('161,050')
+  print('30 swaps complete')
+  start('#build?v=1&paint=bad&roof=unknown');check('148,000')
+  p.route('**/*roof-glass.glb*',lambda route:(print('Blocked',route.request.url),route.abort()))
+  start()
+  p.locator('nav [data-go=config]').click();act('tab-Roof');pick('roof','glass');check('148,000')
+  p.unroute('**/*roof-glass.glb*');act('retry');wait();check('152,500')
+  p.add_init_script("""HTMLCanvasElement.prototype.getContext=()=>null;Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}})""")
+  start('?fallback=1'+reference);check('161,050')
+  assert p.is_visible('#fallback')
+  act('save');p.click('dialog form button')
+  assert 'Unable to save' in p.inner_text('dialog')
+  assert not errors,errors
+  print('PASS')
+  b.close()

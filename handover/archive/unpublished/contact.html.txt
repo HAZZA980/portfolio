@@ -1,0 +1,15 @@
+<!-- Only insert destinations approved by Harry. Place the section just before </main> in index.html. -->
+<section id="contact">
+  <h2>Get in touch</h2>
+  <div class="actions">
+    <a id="email" class="inline" href="mailto:{{address}}">{{address}}</a>
+    <button type="button" id="copy-email" class="link" hidden>Copy email</button>
+    <a class="link" href="{{profile-url}}">LinkedIn</a>
+    <a class="link" href="./portfolio-assets/harry-pape-cv.pdf">View CV (PDF)</a>
+  </div>
+  <p id="copy-status" role="status"></p>
+</section>
+
+<!-- Also add the approved links after About in #pages on all pages. -->
+<a class="link" href="./index.html#contact">Contact</a>
+<a class="link" href="./portfolio-assets/harry-pape-cv.pdf" aria-label="CV (PDF)">CV</a>

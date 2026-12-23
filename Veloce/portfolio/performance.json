@@ -1,0 +1,44 @@
+{
+  "1440x900": {
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "orbit": {
+      "frames": 11,
+      "elapsed": 1934,
+      "fps": 5.7,
+      "meanMs": 175.9
+    },
+    "fit": {
+      "frames": 5,
+      "elapsed": 819,
+      "fps": 6.1,
+      "meanMs": 163.8
+    },
+    "light": {
+      "frames": 6,
+      "elapsed": 952,
+      "fps": 6.3,
+      "meanMs": 158.6
+    }
+  },
+  "390x844": {
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "orbit": {
+      "frames": 19,
+      "elapsed": 1853,
+      "fps": 10.3,
+      "meanMs": 97.5
+    },
+    "fit": {
+      "frames": 6,
+      "elapsed": 702,
+      "fps": 8.6,
+      "meanMs": 117
+    },
+    "light": {
+      "frames": 10,
+      "elapsed": 973,
+      "fps": 10.3,
+      "meanMs": 97.3
+    }
+  }
+}

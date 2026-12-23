@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <title>Home – Netflix</title>
+  <link rel="icon" href="assets/n.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="assets/hawkins.jpg">
+  <script defer src="catalogue.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header id="header">
+    <a href="#home" class="brand" aria-label="Netflix home"><img src="assets/netflix.svg" alt="Netflix"></a>
+    <button class="browse" aria-controls="nav" aria-expanded="false">Browse <span class="caret"></span></button>
+    <nav id="nav" aria-label="Browse">
+      <a href="#home">Home</a>
+      <a href="#shows">TV Shows</a>
+      <a href="#movies">Movies</a>
+      <a href="#popular">New &amp; Popular</a>
+      <a href="#list">My List</a>
+    </nav>
+    <div class="tools">
+      <div class="search">
+        <button data-action="search" aria-label="Search" data-icon="search"></button>
+        <input id="query" type="text" placeholder="Titles, people, genres" aria-label="Search titles, people, genres" autocomplete="off">
+        <button data-action="clear" aria-label="Close search" data-icon="close"></button>
+      </div>
+      <div class="menu-anchor">
+        <button class="bell" data-action="alerts" data-icon="bell" aria-label="Notifications" aria-expanded="false"></button>
+        <div id="alerts" class="menu" hidden></div>
+      </div>
+      <div class="menu-anchor">
+        <button id="account" data-action="profiles" aria-expanded="false"></button>
+        <div id="profiles" class="menu" hidden></div>
+      </div>
+    </div>
+  </header>
+  <main></main>
+  <dialog id="details" aria-label="Title details"></dialog>
+  <dialog id="editor" aria-label="Manage profiles"></dialog>
+  <dialog id="player" aria-label="Preview player"></dialog>
+  <div id="toast" role="status"></div>
+  <noscript>Enable JavaScript to browse this catalogue.</noscript>
+</body>
+</html>

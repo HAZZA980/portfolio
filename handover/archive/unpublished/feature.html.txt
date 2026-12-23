@@ -1,0 +1,24 @@
+    <article class="feature grid" id="{{slug}}">
+      <div class="info">
+        <p class="label kicker"><span>03</span>{{discipline}}</p>
+        <h3><a href="./{{slug}}-case.html">{{title}}</a></h3>
+        <p class="question">{{question}}</p>
+        <div class="actions">
+          <a class="link" href="./{{slug}}-case.html" aria-label="Read case study for {{title}}">Read case study <svg aria-hidden="true" class="arrow right" viewBox="0 0 20 20"><path d="M2 10h16m-7-7 7 7-7 7"/></svg></a>
+          <!-- Demo URL · {{title}} -->
+          <a class="link" href="{{demo-url}}" target="_blank" rel="noopener" aria-label="Launch demo for {{title}} (opens in a new tab)">Launch demo <svg aria-hidden="true" class="arrow out" viewBox="0 0 20 20"><path d="M2 10h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <figure>
+        <a href="./{{slug}}-case.html" aria-label="Read the {{title}} case study" class="art third">
+          <picture>
+            <source media="(max-width: 540px)" type="image/webp" srcset="./portfolio-assets/images/{{image}}-mobile-414.webp 414w, ./portfolio-assets/images/{{image}}-mobile-828.webp 828w" sizes="91vw" width="828" height="900">
+            <source media="(max-width: 540px)" srcset="./portfolio-assets/images/{{image}}-mobile.jpg" width="828" height="900">
+            <source type="image/webp" srcset="./portfolio-assets/images/{{image}}-840.webp 840w, ./portfolio-assets/images/{{image}}-1680.webp 1680w" sizes="(max-width: 899px) 92vw, (max-width: 1392px) 61vw, 845px">
+            <img src="./portfolio-assets/images/{{image}}.jpg" width="1680" height="848" loading="lazy" alt="{{alt-text}}">
+          </picture>
+          <span class="marker" aria-hidden="true">03</span>
+        </a>
+        <figcaption><span>03</span>{{caption}}</figcaption>
+      </figure>
+    </article>

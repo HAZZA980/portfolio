@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101011">
+  <title>Picturehouse — What's on</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/summer.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/qrcode.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./"><img src="assets/mark.svg" alt="">Picturehouse</a>
+      <nav aria-label="Main">
+        <a href="#showing" class="active">What’s on</a>
+        <button data-action="cinemas">Cinemas</button>
+        <button data-action="membership">Membership</button>
+        <button data-action="bookings">My bookings</button>
+      </nav>
+      <div class="actions">
+        <button data-action="search" class="search" aria-label="Search films"></button>
+        <button data-action="cinemas" class="location"></button>
+        <button data-action="account" class="outline account"></button>
+        <button data-action="menu" class="menu" aria-label="Menu"></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section aria-label="Featured films" class="hero">
+      <div id="art"></div>
+      <div class="wrap">
+        <div id="feature" aria-live="polite"></div>
+        <div id="slides"></div>
+      </div>
+    </section>
+    <section id="showing" class="wrap">
+      <div class="listing-head">
+        <h2>Now showing</h2>
+        <div class="controls">
+          <button data-action="dates" class="outline" id="dates"></button>
+          <button data-action="filters" class="outline" id="filters"></button>
+        </div>
+      </div>
+      <div id="applied"></div>
+      <div id="films" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© Picturehouse</span><span>Demo cinema &nbsp;·&nbsp; All payments simulated</span></footer>
+  <dialog aria-labelledby="heading"></dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,368 @@
+:root {
+  --navy:#10243b;--ink:#112640;--muted:#50637a;--blue:#144dc4;--pale:#edf4ff;--cloud:#f4f7fa;
+  --line:#d7e0ea;--amber:#f3b84c;--error:#a42727;--radius:17px;--shadow:0 7px 28px #10243b0b;
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);background:var(--cloud);font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,fieldset {margin:0}
+body {min-height:100vh;display:flex;flex-direction:column}
+main {flex:1}
+main:focus,h1:focus {outline:0}
+[hidden] {display:none!important}
+a {color:var(--blue);text-decoration:none}
+button,input,select {font:inherit;color:inherit}
+button,summary,select,[type=radio],[type=checkbox] {cursor:pointer}
+button,a,summary {touch-action:manipulation}
+button {border:0;padding:0;background:none}
+button:disabled {cursor:default;opacity:.48}
+button,a {transition:background .14s,color .14s,border-color .14s,box-shadow .14s}
+:focus-visible {outline:3px solid #1452c4;outline-offset:4px}
+.primary:focus-visible,.danger:focus-visible {outline-offset:3px}
+svg {vertical-align:middle;flex-shrink:0}
+h1,h2,h3,.brand,.amount,.times b,.total {line-height:1.15;letter-spacing:-.035em}
+h1 {font-size:clamp(32px,3.55vw,48px);margin-bottom:18px;text-wrap:balance}
+h2 {font-size:clamp(21px,2vw,27px);margin:0 0 14px}
+h3 {font-size:20px;margin-bottom:10px}
+p {color:var(--muted);margin-bottom:18px}
+p:last-child {margin-bottom:0}
+small {font-size:14px;color:var(--muted);display:block}
+hr {border:0;border-top:1px solid var(--line);margin:18px 0}
+fieldset {border:0;padding:0;min-width:0}
+legend {font-weight:650;padding:0}
+label {font-weight:600}
+input:not([type=checkbox],[type=radio]),select {background:white;border:1px solid #a8b7c9;border-radius:9px;padding:10px 12px;min-height:46px;max-width:100%}
+input[type=checkbox],input[type=radio] {accent-color:var(--blue);width:19px;height:19px;flex:none;margin:0}
+.checkbox {display:flex;align-items:center;gap:12px;min-height:48px}
+label:has(select),form:not(#search) label {display:block;margin:12px 0}
+.panel label select,.panel label input:not([type=checkbox],[type=radio]) {display:block;width:100%;margin-top:6px;font-weight:400}
+form:not(#search) {display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:12px 0}
+form:not(#search) label {flex:1;min-width:min(190px,100%);margin:0}
+summary {font-size:18px;font-weight:600;padding:17px 0}
+details+details {border-top:1px solid var(--line)}
+.wrap {width:min(1200px,88%);margin-inline:auto}
+.sr,#skip:not(:focus) {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#skip:focus,#storage {padding:12px;background:var(--amber);color:var(--navy)}
+header {background:white}
+.nav,.nav nav,.brand,.scenario,.demo-label,.primary,.secondary,.danger,.plain,.text,.actions,.end,.row,.tabs,.tag,.toolbar,.modes,.modes label,.swap,.dest-head,.destination i {
+  display:flex;align-items:center;gap:10px
+}
+.nav {min-height:82px;justify-content:space-between}
+.nav nav {align-self:stretch;gap:clamp(20px,3vw,48px)}
+.nav nav a {display:flex;align-items:center;color:var(--navy);font-weight:600;position:relative;min-height:44px}
+.nav nav a:hover,.nav nav a[aria-current] {color:var(--blue)}
+.nav nav a[aria-current]::after {content:"";position:absolute;bottom:0;height:4px;background:var(--blue);width:100%;border-radius:4px 4px 0 0}
+.brand {font-size:34px;font-weight:780;letter-spacing:-1.65px;color:var(--navy);gap:8px}
+.scenario {border-radius:24px;border:1px solid #bbc9da;padding:0 17px;min-height:42px;font-size:14px;font-weight:600}
+.scenario svg,.toolbar svg:not(.demo-label svg),.field>svg,.field button svg {color:var(--blue)}
+.scenario:hover,.plain:hover {background:var(--pale)}
+.strip {background:var(--navy);color:white}
+.strip .row {min-height:40px;padding:6px 0}
+.strip .text {color:white;min-height:30px;font-size:14px}
+.demo-label {font-size:14px;font-weight:500;gap:7px}
+footer {border-top:1px solid var(--line);margin-top:68px;font-size:14px;background:white}
+footer .row {padding:24px 0}
+footer strong {font-size:21px;letter-spacing:-1px}
+.primary,.secondary,.danger,.plain,.text {display:inline-flex;justify-content:center;min-height:44px;line-height:1.3;font-weight:600}
+.primary,.secondary,.danger {min-height:49px;padding:12px 21px;border-radius:10px;text-align:center}
+.primary {background:var(--blue);color:white}
+.primary:hover {background:#0e3ca2}
+.secondary {background:white;color:var(--blue);border:1px solid var(--blue)}
+.secondary:hover,.text:hover {background:var(--pale)}
+.danger {background:#a82a34;color:white}
+.text {color:var(--blue);text-align:left;border-radius:6px}
+.wide {width:100%}
+.row,.end,.dest-head {justify-content:space-between}
+.row,.actions,.end,.tabs,.dest-head {flex-wrap:wrap}
+.row {padding:6px 0}
+.row h2,.row h3,.row p {margin:0}
+.actions {gap:10px 18px;margin:12px 0 0}
+.row .actions {margin:0}
+.panel,dialog {background:white;border-radius:var(--radius);border:1px solid #e0e7ef;box-shadow:var(--shadow);padding:clamp(20px,2.2vw,30px);margin:0 0 22px;min-width:0}
+.hero {
+  background-color:#164c7b;
+  background-image:linear-gradient(90deg,#061f435c 0%,#0a284628 43%,transparent 68%),url(../assets/wing.webp);
+  background-position:center 46%;background-size:cover;color:white;height:clamp(385px,32vw,532px);
+}
+.hero .wrap {padding-top:clamp(88px,7.8vw,134px)}
+.hero h1 {font-size:clamp(52px,5.3vw,76px);margin:0 0 10px;line-height:1.08;letter-spacing:-.05em;text-shadow:0 2px 10px #0b213225}
+.hero .intro {color:white;font-size:clamp(18px,1.5vw,22px);text-shadow:0 1px 6px #0b2549a1}
+.home {margin-top:-126px;position:relative}
+.search {padding:24px 30px 31px;border:0;border-radius:20px;box-shadow:0 12px 36px #09234517,0 2px 6px #14294608}
+.toolbar {gap:24px;margin-bottom:16px}
+.toolbar .demo-label {color:#4c6079;margin-left:auto}
+.toolbar>.plain {padding-inline:5px;font-weight:550}
+.modes {gap:23px}
+.modes::after {content:"";width:1px;height:22px;background:var(--line);margin-left:3px}
+.modes label {cursor:pointer;min-height:44px;font-weight:550;gap:9px}
+.modes label:has(:checked) {color:var(--blue)}
+.fields {display:grid;grid-template-columns:1.36fr 1fr auto;gap:16px}
+.airports,.dates {display:flex;gap:12px;position:relative;min-width:0}
+.airports {gap:16px}
+.field {display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:7px;align-content:center;flex:1;min-width:0;position:relative;border-radius:12px;border:1px solid #bac8d9;padding:12px 16px;min-height:83px;background:white}
+.field:hover,.field:focus-within {border-color:var(--blue)}
+.field:focus-within {box-shadow:0 0 0 2px #144dc430}
+.field>svg,.field>.plain {grid-row:1/3;align-self:center}
+.field>.plain {margin-inline:-6px}
+.field label {font-weight:500;color:var(--muted);font-size:14px}
+.search .field input {padding:0;border:0;outline:none;font-size:clamp(15px,1.24vw,18px);height:28px;min-height:0;letter-spacing:-.035em;font-weight:650;background:none;width:100%;text-overflow:ellipsis}
+.field small:not(:empty) {color:var(--error);grid-column:1/-1}
+.airport:nth-of-type(2) {padding-left:24px}
+.swap {justify-content:center;position:absolute;top:50%;left:50%;z-index:2;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:1px solid #c3cfe0;color:var(--blue);background:white;box-shadow:0 2px 6px #10243b10}
+.swap:hover {background:var(--pale)}
+.find {font-size:18px;gap:16px;padding-inline:25px;border-radius:12px}
+.suggest {position:absolute;top:calc(100% + 8px);left:0;border:1px solid var(--line);box-shadow:0 12px 36px #0e264122;background:white;border-radius:10px;z-index:4;min-width:100%;padding:6px}
+.suggest button {padding:10px;white-space:nowrap;justify-content:start;width:100%;font-size:15px}
+.current {background:var(--pale)}
+.dest-head {margin:52px 0 23px;align-items:baseline}
+.dest-head h2 {margin:0;font-size:clamp(28px,2.4vw,36px)}
+.dest-head span {color:var(--muted)}
+.destinations {display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.destination {position:relative;isolation:isolate;background:#234870;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;aspect-ratio:1.18;border-radius:16px;text-align:left;color:white;padding:21px}
+.destination img,.destination::before {position:absolute;inset:0;object-fit:cover;width:100%;height:100%;z-index:-2;transition:transform .35s}
+.destination::before {content:"";background:linear-gradient(transparent 28%,#05152925 44%,#04172ce8);z-index:-1}
+.destination:hover img {transform:scale(1.04)}
+.destination strong {display:block;font-size:clamp(22px,1.9vw,28px);letter-spacing:-.03em}
+.destination i {border:1px solid #ffffffbd;border-radius:50%;width:37px;height:37px;justify-content:center}
+.page {padding-top:42px}
+.intro {font-size:18px;max-width:780px;margin-bottom:30px}
+.columns,.two,.grid {display:grid;gap:26px;align-items:start;grid-template-columns:minmax(0,2fr) minmax(290px,1fr)}
+.two {grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.stack {display:grid;gap:12px}
+.progress {display:flex;gap:8px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.progress button {display:flex;align-items:center;gap:10px;font-weight:600;min-height:56px;flex:1;justify-content:center;border-bottom:3px solid transparent}
+.progress span {display:grid;place-items:center;border-radius:50%;width:28px;height:28px;background:#dde7f8;color:#163f92;font-size:14px}
+.progress .active {border-color:var(--blue);color:var(--blue)}
+.progress .active span,.secondary[aria-pressed=true] {background:var(--blue);color:white}
+.summary {position:sticky;top:20px}
+.mobilebar {display:none}
+.mini {padding:12px 16px;border-left:3px solid var(--line);margin:14px 0}
+.mini b {display:block;font-size:20px}
+.editing {border-color:var(--blue);background:var(--pale)}
+.total {border-top:1px solid var(--line);padding-top:20px;margin:14px 0;font-size:22px;font-weight:650}
+.notice {background:#e2edff;border-radius:12px;display:flex;gap:12px;padding:18px 20px;margin:0 0 22px;align-items:flex-start}
+.notice svg {margin-top:2px}
+.notice .text {min-height:24px;text-decoration:underline}
+.tag {background:var(--pale);color:#1846a5;padding:6px 13px;width:fit-content;font-size:14px;font-weight:650;border-radius:30px}
+.warn {background:#fff2d5}
+.warning {color:var(--navy);background:var(--amber)}
+.success {background:#d8f2e7;color:#075c40}
+.error,.error .text {background:#fff1ee;color:var(--error)}
+.alert-title {padding:0 0 34px}
+.alert-title h1 {margin-top:18px;max-width:880px}
+.alert-title .intro {max-width:860px}
+.highlight {border:2px solid var(--blue)}
+.branches section>h2 {border-left:4px solid var(--blue);padding-left:14px}
+.branches>section {margin-top:30px}
+.branches .panel {position:relative;display:flex;flex-direction:column;align-items:start}
+.branches .panel a {margin-top:auto}
+.branches .grid {border-top:2px solid #a5bcdd;padding-top:18px}
+.branches .grid .panel::before {position:absolute;content:"";top:-20px;left:30px;height:20px;width:2px;background:#a5bcdd}
+.ribbon {display:grid;grid-template-columns:repeat(7,minmax(92px,1fr));overflow:auto;gap:6px;padding:6px;margin:0 -6px 20px}
+.ribbon button {border:1px solid #c1cddd;background:white;border-radius:10px;padding:12px 3px;font-size:14px}
+.ribbon b {display:block;margin-top:6px}
+.ribbon .picked,.option[aria-pressed=true],.list [aria-pressed=true] {border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:var(--pale);color:#103f9f}
+.times {display:grid;grid-template-columns:1fr minmax(52px,.8fr) 1fr;align-items:center;gap:14px;margin:24px 0}
+.times>div:last-child {text-align:right}
+.times b,.amount {font-size:clamp(25px,2.2vw,32px)}
+.times small {margin:4px 0}
+.track {text-align:center}
+.track span {display:flex;align-items:center;gap:6px;color:var(--blue)}
+.track span::before,.track span::after {content:"";background:#96afd5;height:1px;flex:1}
+.confirmed .track span {animation:draw .35s ease-out}
+@keyframes draw {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.traveller {padding:10px 0;border-top:1px solid var(--line)}
+.traveller small {margin-bottom:4px}
+.option {display:grid;text-align:left;padding:17px;gap:8px;font-size:15px}
+.option strong {display:flex;justify-content:space-between;font-size:22px}
+.option b:last-child {border-top:1px solid var(--line);padding-top:10px}
+.tabs {margin-bottom:20px}
+.legend {display:flex;flex-wrap:wrap;gap:8px 18px;background:var(--cloud);padding:12px;font-size:14px;font-weight:550}
+.cabin {max-height:58vh;overflow:auto;padding:12px;overscroll-behavior:contain}
+.aircraft {margin:auto;max-width:420px;padding:32px 15px 24px;background:#f0f5fb;border:2px solid #c4d2e5;border-radius:130px 130px 26px 26px;text-align:center}
+.seatrow {display:grid;grid-template-columns:repeat(3,1fr) 32px repeat(3,1fr);gap:7px;align-items:center;margin:9px 0}
+.seat {height:44px;border:1px solid #7792b8;background:white;border-radius:9px 9px 5px 5px;box-shadow:0 3px #b6c7e3;font-weight:600}
+.extra {background:#fff1cd;border-color:#b87e14}
+.seat[aria-disabled] {color:#495970;background:#dce2eb;box-shadow:none;border:1px dashed #8b9cb2;cursor:not-allowed}
+.seat[aria-pressed=true] {background:var(--blue);color:white}
+.seat:hover {outline:2px solid var(--blue)}
+.list .plain {display:flex;padding:12px;width:100%;justify-content:flex-start;text-align:left;border-bottom:1px solid var(--line)}
+.pass {max-width:650px}
+.watermark {padding:12px;background:var(--amber);text-align:center;font-weight:800;letter-spacing:.08em;margin-bottom:20px}
+dialog {width:min(92%,510px);margin:auto;color:inherit;box-shadow:0 24px 80px #0c203743;max-height:90dvh}
+dialog::backdrop {background:#07193091}
+dialog .plain {width:44px}
+.calendar {display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-bottom:18px}
+.calendar button {width:100%;padding:0;min-height:42px}
+.scenarios {display:grid;grid-template-columns:1fr 1fr;gap:6px 15px;margin-top:14px}
+.scenarios a {justify-content:start;text-align:left}
+@media(max-width:1220px){
+  .wrap {width:92%}
+  .search {padding:18px 22px 23px}
+  .fields,.dates {gap:9px}
+  .field {padding:11px;grid-template-columns:24px minmax(0,1fr)}
+  .field>svg,.date svg {width:20px}
+  .find {padding:14px;gap:9px;font-size:16px}
+  .destinations {gap:15px}
+  .destination {padding:16px}
+  .grid {gap:10px}
+  .option {padding:14px;font-size:14px}
+}
+@media(max-width:1050px){
+  .fields {grid-template-columns:1.25fr 1fr}
+  .find {grid-column:1/-1}
+  .nav nav {gap:22px}
+  .nav {min-height:72px}
+  .destinations {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .destination {aspect-ratio:1.65;padding:22px}
+  .columns {gap:16px}
+  .fares {grid-template-columns:1fr}
+  .option {grid-template-columns:1fr 1fr;align-items:center;font-size:16px}
+  .option b:last-child {grid-column:1/-1}
+}
+@media(max-width:900px){
+  .columns {grid-template-columns:minmax(0,1fr)}
+  .summary,.desktop-action {display:none}
+  body:has(.mobilebar) {padding-bottom:100px}
+  html:has(.mobilebar) {scroll-padding-bottom:110px}
+  .mobilebar {display:block;position:fixed;bottom:0;left:0;width:100%;padding:10px 4% max(10px,env(safe-area-inset-bottom));z-index:6;box-shadow:0 -3px 24px #10243b1c;background:white}
+  .mobilebar .row {flex-wrap:nowrap}
+  .mobilebar button {font-size:15px}
+  .mobilebar .primary {padding:10px 14px;max-width:60%}
+  .mobilebar #details {overflow:auto;max-height:55vh;animation:enter .22s ease-out}
+  @keyframes enter {from {opacity:0;transform:translateY(8px)}}
+  .nav {flex-wrap:wrap;padding-top:12px;gap:4px}
+  .nav nav {order:3;width:100%;justify-content:space-between;gap:8px}
+  .nav nav a {padding-block:10px}
+  .brand {font-size:29px}
+  .brand img {width:39px}
+  .fields {grid-template-columns:1fr 1fr}
+  .airports {grid-column:1/-1}
+  .fields {grid-template-columns:1.9fr 1fr}
+  .find {grid-column:auto}
+  .toolbar {gap:12px}
+  .modes {gap:14px}
+  .toolbar .demo-label {font-size:13px}
+  .hero {height:345px}
+  .hero .wrap {padding-top:80px}
+  .hero .intro {max-width:56%}
+  .home {margin-top:-100px}
+  .grid:not(.fares) {grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  .toolbar {flex-wrap:wrap;gap:0 10px;margin-bottom:9px}
+  .toolbar .demo-label {margin:0;width:100%;padding:5px 0 8px}
+  .fields,.two,.grid:not(.fares) {grid-template-columns:minmax(0,1fr)}
+  .dest-head {margin:35px 0 16px;gap:5px}
+  .dest-head span {font-size:14px}
+  .destination {aspect-ratio:.95;padding:14px}
+  .destination i {display:none}
+  .progress {margin-bottom:24px}
+  .progress button {font-size:13px;gap:6px;flex-direction:column;padding-bottom:10px}
+  .page {padding-top:25px}
+  .hero {background-position:60% center;height:290px}
+  .hero .wrap {padding-top:64px}
+  .hero h1 {font-size:clamp(36px,8vw,50px)}
+  .hero .intro {font-size:16px;max-width:65%}
+  .home {margin-top:-68px}
+  .search {padding:14px 16px 18px;border-radius:16px}
+  .toolbar,.modes {font-size:15px}
+  .modes::after {display:none}
+  .toolbar>.plain {margin-left:auto;padding-inline:0;gap:5px}
+  .field {min-height:70px}
+  .strip .row {gap:0}
+  .strip .actions {gap:12px}
+  .nav nav {font-size:15px}
+  .scenario {padding-inline:12px;font-size:13px;gap:6px;min-height:38px}
+  .tabs {gap:7px}
+  .tabs .secondary {font-size:14px;padding:10px}
+  .cabin {margin-inline:-14px;padding:8px}
+  .aircraft {padding-inline:6px}
+  .seatrow {gap:4px;grid-template-columns:repeat(3,1fr) 24px repeat(3,1fr)}
+  .seat {font-size:13px;height:40px}
+  .panel:not(.search) {padding:18px}
+  .times {gap:6px}
+  .times small {font-size:13px}
+  .row {gap:8px}
+  .two {gap:0}
+  .actions {gap:8px 13px}
+  .end {margin-bottom:8px}
+  .scenarios {grid-template-columns:1fr}
+}
+@media(max-width:510px){
+  .airports {flex-direction:column;gap:8px}
+  .airport:nth-of-type(2) {padding-left:12px}
+  .swap {left:auto;right:15px;transform:translateY(-50%) rotate(90deg);width:42px;height:42px}
+  .search .field input {font-size:16px}
+  .field {padding:8px 12px;min-height:65px;column-gap:9px}
+  .date {padding-inline:8px;column-gap:4px}
+  .field label {font-size:13px}
+  .destination strong {font-size:20px}
+  .destinations {gap:10px}
+  .hero {height:255px;background-position:59% center}
+  .hero .wrap {padding-top:54px}
+  .hero .intro {max-width:72%}
+  .home {margin-top:-56px}
+  .intro {font-size:16px}
+  .toolbar {font-size:14px}
+  .toolbar .demo-label {font-size:12px}
+  .modes label {gap:6px}
+  .nav nav a {font-size:14px}
+  .primary,.secondary {padding:11px 14px}
+  .option {font-size:14px}
+  .progress {gap:3px}
+  .progress button {font-size:12px}
+  .ribbon {grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .ribbon button {font-size:12px}
+}
+@media(max-width:370px){
+  .brand {font-size:24px;gap:4px}
+  .scenario {font-size:12px;padding:0 9px}
+  .toolbar>.plain {margin-left:0}
+  .dates {flex-direction:column}
+  .field {padding-left:10px}
+  .destination {padding:10px}
+  .destination strong {font-size:17px}
+  .seatrow {gap:3px}
+  .nav nav a {font-size:13px}
+  .progress button {font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media print {
+  :root {background:white;font-size:12pt}
+  header,footer,button,a,.actions,.stack,.mobilebar,#storage {display:none!important}
+  .wrap {width:100%;padding:0}
+  .panel {break-inside:avoid;box-shadow:none;padding:12pt}
+  .columns {display:block}
+  .watermark {border:3px solid black;color:black;font-size:16pt}
+  main::before {content:"Altitude · Demo airline · No real bookings";display:block;margin-bottom:15pt}
+}
+.key-hint {padding-top:10px}
+.traveller,.panel,.strip,.mobilebar {overflow-wrap:anywhere}
+.panel .actions .text {min-height:44px}
+.airport input:focus-visible,.date input:focus-visible {outline:0}
+.field:focus-within {box-shadow:0 0 0 2px var(--blue)}
+@media(min-width:901px) {
+  .page:has(.progress) .summary {max-height:calc(100vh - 40px);overflow:auto}
+  .page:has(.progress) .summary .mini:first-of-type {view-transition-name:outbound-route}
+  .page:has(.progress) .summary .mini:nth-of-type(2) {view-transition-name:return-route}
+  .home .airports {view-transition-name:outbound-route}
+  .confirmed>.panel:first-child {view-transition-name:outbound-route}
+}
+::view-transition-group(*) {animation-duration:220ms}
+@media(prefers-reduced-motion:reduce) {::view-transition-group(*) {animation:none}}
+@media(max-width:510px) {
+  .hero {background-image:linear-gradient(90deg,#031d4196,transparent 90%),url(../assets/wing.webp)}
+  .brand {min-height:44px}
+  .primary,.secondary {gap:6px}
+  .toolbar .plain {margin-right:0}
+}
+@media(max-width:410px) {
+  .destination {min-width:0}
+  .date {padding-inline:6px}
+  .date .plain {margin:0}
+  .date input {letter-spacing:-.06em!important}
+}

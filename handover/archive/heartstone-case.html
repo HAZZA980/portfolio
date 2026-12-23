@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heartstone Banking — Content design by Harry Pape</title>
+  <meta name="description" content="Why a £75 transfer needs more than a status label. Explore Harry Pape’s payment copy and try the pending state in a fictional bank.">
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="icon" href="./portfolio-assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./portfolio-assets/fonts/roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./portfolio-assets/css/site.css">
+  <script defer src="./portfolio-assets/js/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap mast">
+      <a class="wordmark" href="./index.html#top"><img src="./portfolio-assets/mark.svg" width="30" height="30" alt="">Harry Pape</a>
+      <nav aria-label="Main">
+        <a class="link" href="./index.html#work">Work</a>
+        <button class="menu" aria-controls="pages" aria-expanded="false" hidden>Menu<span aria-hidden="true"></span></button>
+        <div id="pages">
+          <a class="link" href="./index.html#about">About</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap study" id="main" tabindex="-1">
+    <div class="lead">
+      <p class="label">Heartstone Banking · Independent prototype</p>
+      <h1>How do you help someone decide whether to send a payment again?</h1>
+      <p><strong>My contribution</strong> · Content design for payment messages and actions.</p>
+      <p>Heartstone is a fictional bank. I focused on the few seconds after a customer sends money, when the balance has changed and the recipient is still waiting.</p>
+      <div class="actions">
+        <!-- Demo URL · Heartstone Banking -->
+          <a class="link" href="./Heartstone%20Banking/index.html?mode=test#/demo/pending" target="_blank" rel="noopener" aria-label="Launch demo for Heartstone Banking (opens in a new tab)">Launch demo <svg aria-hidden="true" class="arrow out" viewBox="0 0 20 20"><path d="M2 10h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <figure>
+        <div class="art bank">
+          <picture>
+            <source media="(max-width: 540px)" type="image/webp" srcset="./portfolio-assets/images/bank-mobile-414.webp 414w, ./portfolio-assets/images/bank-mobile-828.webp 828w" sizes="91vw" width="828" height="680">
+            <source media="(max-width: 540px)" srcset="./portfolio-assets/images/bank-mobile.jpg" width="828" height="680">
+            <source type="image/webp" srcset="./portfolio-assets/images/bank-840.webp 840w, ./portfolio-assets/images/bank-1680.webp 1680w" sizes="(max-width: 1020px) 92vw, 948px">
+            <img src="./portfolio-assets/images/bank.jpg" width="1680" height="848" fetchpriority="high" alt="Heartstone says the £75 payment is pending. The money is set aside and the sender should wait.">
+          </picture>
+          <span class="marker" aria-hidden="true">01</span>
+        </div>
+        <figcaption><span>01</span>The message tells people where their money is and whether they need to act.</figcaption>
+      </figure>
+    <section class="prose">
+      <h2>The missing £75</h2>
+      <div><p>You’ve just paid Alex for dinner. A minute later a message arrives. “Have you sent it yet?” You check your account. You have £75 less to spend, but Alex can’t see the money. Would you send it again?</p>
+      <p>The balance tells you what you can spend. It can’t tell you whether Alex has been paid. I wanted the receipt to answer the question that matters before you go back to the payment form.</p></div>
+    </section>
+    <section>
+      <h2>How much does one word leave out?</h2>
+      <div class="choices">
+        <div>
+          <h3 class="label">A short label</h3>
+          <blockquote>“Processing”</blockquote>
+          <p>One word fits in a list of transactions. On a receipt it leaves two very different possibilities open. The bank could still be checking the request, or the money could already be on its way.</p>
+        </div>
+        <div>
+          <h3 class="label">The receipt</h3>
+          <blockquote>“Your £75.00 payment is pending. We’ve set the money aside. Don’t send it again while it’s pending.”</blockquote>
+          <p>This takes more space. The amount identifies the transfer, the second sentence explains the balance and the last gives a reason to wait. It also puts a limit on that advice.</p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>One payment, three moments</h2>
+      <ol class="steps">
+        <li>
+          <picture>
+            <source type="image/webp" srcset="./portfolio-assets/images/pending-420.webp 420w, ./portfolio-assets/images/pending-840.webp 840w" sizes="(max-width: 760px) min(90vw, 420px), 300px">
+            <img src="./portfolio-assets/images/pending.jpg" width="840" height="588" loading="lazy" alt="The £75 pending message and instruction to wait.">
+          </picture>
+          <h3 class="label">01 · Read the receipt</h3>
+          <p>The demo opens on the payment to Alex Morgan. “Set aside” explains why the money is missing from the available balance without claiming that Alex has received it.</p>
+        </li>
+        <li>
+          <picture>
+            <source type="image/webp" srcset="./portfolio-assets/images/checked-420.webp 420w, ./portfolio-assets/images/checked-840.webp 840w" sizes="(max-width: 760px) min(90vw, 420px), 300px">
+            <img src="./portfolio-assets/images/checked.jpg" width="840" height="646" loading="lazy" alt="Check status returns “This payment is still pending.”">
+          </picture>
+          <h3 class="label">02 · Check again</h3>
+          <p>Choose Check status. The bank looks up the same payment and says it’s still pending. You can check twice and the reference stays HB-P2049. There’s no second debit.</p>
+        </li>
+        <li>
+          <picture>
+            <source type="image/webp" srcset="./portfolio-assets/images/returned-420.webp 420w, ./portfolio-assets/images/returned-840.webp 840w" sizes="(max-width: 760px) min(90vw, 420px), 300px">
+            <img src="./portfolio-assets/images/returned.jpg" width="840" height="588" loading="lazy" alt="The £75 is available again. Check with Alex Morgan before paying again.">
+          </picture>
+          <h3 class="label">03 · If it comes back</h3>
+          <p>In the <a class="inline" href="./Heartstone%20Banking/index.html?mode=presenter#/demo/pending" target="_blank" rel="noopener" aria-label="Heartstone presenter demo (opens in a new tab)">presenter demo ↗</a>, open Demo controls and choose Return money. The money is available again, and the sender should check the details with Alex before paying again.</p>
+        </li>
+      </ol>
+    </section>
+    <section class="prose">
+      <h2>What I’d test next</h2>
+      <div><p>The account and the transfer are fictional. I can verify that checking the status leaves the record alone. Whether the wording stops someone starting a second payment is still an open question.</p>
+      <p>I’d give people one of the two receipts and show them Alex’s message. I’d ask them to reply to Alex, then watch what they do next. Someone might wait because they believe the payment has already arrived. Their reply could reveal that misunderstanding even if they never press another button.</p></div>
+    </section>
+    <section class="prose">
+      <h2>On reflection</h2>
+      <p>The receipt says when to wait but gives no sense of how long to wait. I’d try a route to help for a payment that stays pending overnight. Before adding a time promise, I’d need to know when the bank could actually investigate.</p>
+    </section>
+    <div class="closing">
+      <div class="actions">
+        <a class="link" href="./index.html#work"><svg aria-hidden="true" class="arrow back" viewBox="0 0 20 20"><path d="M2 10h16m-7-7 7 7-7 7"/></svg> All work</a>
+        <!-- Repeat the main demo link here when scripts are enabled. -->
+      </div>
+      <a class="next" href="./picturehouse-case.html"><span class="label">Next project</span>Picturehouse <svg aria-hidden="true" class="arrow right" viewBox="0 0 20 20"><path d="M2 10h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span>© Harry Pape</span>
+    <a href="#top" class="link">Back to top <svg aria-hidden="true" class="arrow up" viewBox="0 0 20 20"><path d="M2 10h16m-7-7 7 7-7 7"/></svg></a>
+  </footer>
+</body>
+</html>

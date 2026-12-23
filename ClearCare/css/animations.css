@@ -1,0 +1,12 @@
+@keyframes enter{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes progress{from{transform:scaleX(.7)}to{transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.motion,.quiet) body{transition:color .18s,background-color .18s}
+ html:not(.motion,.quiet) :is(button,a,.option){transition:background-color .12s,transform .12s,box-shadow .12s}
+ html:not(.motion,.quiet) :is(button,.primary,.secondary):active{transform:translateY(1px)}
+ html:not(.motion,.quiet) dialog[open]{animation:enter .18s}
+ html:not(.motion,.quiet) details[open]>*:not(summary){animation:enter .2s}
+ html:not(.motion,.quiet) main>.page-enter{animation:enter .25s}
+ html:not(.motion,.quiet) .samples{animation:enter .3s}
+ html:not(.motion,.quiet) progress{animation:progress .25s;transform-origin:left}
+}

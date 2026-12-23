@@ -1,0 +1,5 @@
+/* Add to the portfolio stylesheet. Set coordinates on the actual screenshot. */
+.third .marker {left:{{horizontal-percent}}%;top:{{vertical-percent}}%}
+@media(prefers-reduced-motion:no-preference) {
+  .third {view-transition-name:{{slug}}}
+}

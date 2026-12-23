@@ -1,0 +1,31 @@
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{display:inline-block;padding:1rem;margin:.6rem}
+:focus-visible,.summary:focus,#reason:focus{outline:3px solid #ffdd00;box-shadow:0 0 0 6px #102d4a;outline-offset:0;position:relative;z-index:1}
+.focus :focus{outline:5px solid #ffdd00;box-shadow:0 0 0 9px #102d4a}
+:focus{scroll-margin-block:2rem}
+.underline a{text-decoration:underline}
+.lines body,.lines :is(h1,h2,h3,p,.row,.fact,.primary,.secondary,.danger,.date){line-height:2}
+.letters body,.letters :is(h1,h2,h3,.bar .brand,.date){letter-spacing:.12em;word-spacing:.16em}
+#guide{position:fixed;top:50%;height:5px;background:var(--blue);border:1px solid var(--card);width:100%;z-index:9;pointer-events:none}
+.dark{color-scheme:dark;--card:#142d45;--bg:#091c30;--ink:#f1f6ff;--navy:#fff;--muted:#c5d6e9;--blue:#94c5ff;--teal:#6de2ca;--line:#36516e;--tint:#203f60;--soft:#1d3956;--border:#99acc0;--warning:#664600;--error:#ffa99c;--ok:#88edd1}
+.contrast{--ink:#000;--navy:#000;--muted:#000;--card:#fff;--bg:#fff;--blue:#002b87;--teal:#004e40;--border:#000;--line:#000;--error:#820000}
+.dark.contrast{--ink:#fff;--navy:#fff;--muted:#fff;--card:#000;--bg:#000;--blue:#ffeb52;--teal:#7afff2;--border:#fff;--line:#fff;--error:#ffb5af}
+:is(.dark,.contrast,.quiet) .hero,:is(.dark,.contrast) .notice.success{background:var(--tint);border-color:var(--border)}
+:is(.dark,.contrast) .tile{background:var(--tint);color:var(--blue)}
+.dark .design{border-color:var(--blue)}
+.dark :focus-visible{box-shadow:0 0 0 6px #000}
+.quiet .sun,.quiet .tile{display:none}
+.simple .bar nav,.simple .tools,.large .bar nav,.large .tools,.letters .bar nav,.letters .tools{display:none}
+:is(.simple,.large,.letters) .menu-toggle{display:inline-flex;align-items:center}
+:is(.large,.letters,.lines) .dashboard,:is(.large,.letters) .samples{grid-template-columns:minmax(0,1fr)}
+:is(.large,.letters,.lines) .hero{background-size:32% auto,cover;gap:1rem}
+:is(.large,.letters) div.calendar{grid-template-columns:repeat(auto-fit,minmax(2.75em,1fr))}
+:is(.large,.letters) div.calendar>span{display:none}
+:is(.large,.letters) table{table-layout:fixed}
+@media(forced-colors:active){
+ .hero{background:Canvas}
+ button,.primary,.secondary,.option,.number{border:2px solid ButtonText}
+ [aria-pressed=true],.option:has(:checked){outline:3px solid Highlight;outline-offset:-4px}
+ :focus-visible{outline:4px dashed Highlight;outline-offset:2px}
+}
+main#main:focus{outline:none;box-shadow:none}
