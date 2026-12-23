@@ -1,12 +1,33 @@
 # Harry Pape · Portfolio
 
-Open [Home](index.html), [Projects](projects.html), [Experience](experience.html) or [Skills](skills.html). Experience opens on [Work history](experience.html#history). Select [Education](experience.html#education) for the two university entries. The source folder runs as static HTML, CSS and JavaScript with local fonts and images. No package installation, API, database or build step is needed.
+Open [Home](index.html), [Projects](projects.html), [Experience](experience.html) or [Skills](skills.html). Experience opens on [Work history](experience.html#history). Select [Education](experience.html#education) for the two university entries. The readable source runs as static HTML, CSS and JavaScript with local fonts and images. You can edit and preview it without a build step.
 
-For a full preview, serve the portfolio directory using XAMPP or run `python3 -m http.server 8000 --bind 127.0.0.1` in that directory and open [Projects](http://127.0.0.1:8000/projects.html). Véloce needs HTTP or HTTPS for its JavaScript modules and 3D models. Opening the HTML directly from disk prevents those assets from loading.
+The public paths are `/`, `/projects`, `/experience` and `/skills`. Keep the HTML filenames unchanged. The links are relative so a deployment in a subfolder works too. Old portfolio links ending in `.html` still load the original files. JavaScript updates the address without adding a history entry and keeps any query string or section link. Demo links point to their folders.
+
+For a full preview, use XAMPP or run `python3 handover/serve.py` from the source folder and open [Projects](http://127.0.0.1:8000/projects). The preview server supports extensionless paths. When opening files directly from disk, enable JavaScript so the links use local filenames. Véloce needs HTTP or HTTPS for its JavaScript modules and 3D models. Opening the HTML directly from disk prevents those assets from loading.
+
+## Production and GitHub Pages
+
+The [Pages workflow](.github/workflows/pages.yml) builds and tests pull requests. A push to `main` or a manual run on `main` also deploys the tested `dist/` directory to [harrybuilds.online](https://harrybuilds.online/). Keep the Pages source set to **GitHub Actions** and the custom domain set to `harrybuilds.online` in the [repository settings](https://github.com/HAZZA980/portfolio/settings/pages). The workflow copies the tracked CNAME. Only the deployment job has Pages write access.
+
+Use Node.js 24 and npm for production. The local preview and Playwright tests also use Python 3. Run these commands from the repository root.
+
+```sh
+npm ci --ignore-scripts
+npx playwright install --only-shell chromium
+npm run verify
+npm run preview
+```
+
+Open [the production preview](http://127.0.0.1:8000/). Stop an existing preview before running the tests. Use `npm run build` to regenerate the site without launching a browser, or `npm test` to check an existing build. The build replaces only `dist/`. Edit the original files and commit the sources and lockfile. Leave generated files out of Git.
+
+[The build script](scripts/build.mjs) minifies HTML, CSS and JavaScript, removes development comments and console/debugger calls, and emits no source maps. Content hashes in filenames let browsers reuse unchanged assets. The early navigation script stays separate from the deferred interaction script. Each demo has its own script bundle and stylesheet. The classic scripts keep their HTML order. Véloce bundles the supplied Three.js modules and loads the original models on demand.
+
+The Pages build includes all six demos. It excludes handover documents, archives, test files, development tools and reference renders. The older five-demo distribution ZIP is a separate export. For a new demo, update the build list, check its media and licence files, and extend the [production tests](tests/production.spec.js). To roll back, revert the affected change on `main` and let the workflow rebuild.
 
 ## Homepage
 
-The introduction in index.html cycles through digital editor, programmer, project lead and designer. The button beside the role pauses and resumes the reel. The heading has a single text equivalent for screen readers. With reduced motion or JavaScript disabled, the visual title stays on digital editor. When editing the roles, update both the text equivalent and the visible lines. The wordmark on each inner page links home. Older index.html#projects links open the gallery on projects.html when JavaScript is available.
+The introduction in index.html cycles through digital editor, programmer, project lead and designer. The button beside the role pauses and resumes the reel. The heading has a single text equivalent for screen readers. With reduced motion or JavaScript disabled, the visual title stays on digital editor. When editing the roles, update both the text equivalent and the visible lines. The wordmark on each inner page links home. Older index.html#projects links open the gallery at `/projects#projects` when JavaScript is available.
 
 ## Demos
 
@@ -16,7 +37,7 @@ Select a project card or its plus button to open the Overview. Each overview exp
 
 - Heartstone Banking opens a fictional current account in participant mode. Visitors can make a payment or explore card controls without signing in.
 - Picturehouse offers film listings, seat selection and simulated checkout.
-- Netflix opens the supplied unofficial browsing demo on the local Projects page. Its [README](Netflix/README.md) says third-party media must be replaced before distribution. The public ZIP omits this card, its cover and the Netflix folder. The source retains all six apps.
+- Netflix opens the supplied unofficial browsing demo in both the source and Pages builds. Its [README](Netflix/README.md) says third-party media must be replaced before distribution. The public ZIP omits this card, its cover and the Netflix folder. The source retains all six apps.
 - Véloce opens the Sera GT configurator. Try the carbon wing to see a new part and price. The release includes the vehicle, assemblies, local Three.js runtime and licence files. The development tools, reference gallery and source archives stay out of the release.
 - Altitude opens the flight search. Use fictional traveller profiles. Demo scenarios also cover cancellations, check-in and refunds. The release includes the original asset credits.
 - ClearCare opens a fictional patient portal. Choose View design decisions to compare the original and revised wording, or open a letter to switch between the standard, plain English and Easy Read versions.
@@ -29,7 +50,7 @@ Each section has its own URL. The page order is Home, Projects, Experience and S
 
 Browsers with cross-document View Transitions animate from the old page to the new one. Other browsers can animate clicks before following the link. Intermediate views load the relevant HTML files in temporary, non-interactive frames. Keep the four pages together and allow the site to frame its own pages. If loading takes longer than 900 milliseconds, navigation goes straight to the destination. The two end arrows use a temporary session storage value to distinguish a one-step wrap from a full journey. If storage is unavailable, the links still open their destinations via the full route.
 
-Work history supports individual dropdowns and an expand-all control. The section links and individual employer URLs work with browser history. Older links to experience.html#skills redirect to skills.html when scripts are available.
+Work history supports individual dropdowns and an expand-all control. The section links and individual employer URLs work with browser history. Older links to experience.html#skills redirect to the Skills page when scripts are available.
 
 The four skill tabs sit in a single horizontal row. On narrow screens the row scrolls to keep the selected tab in view. Visitors can select a tab, swipe across the panel, drag the artwork or use the previous and next buttons. With a category focused, use Left, Right, Home or End. Open a skill to see an example. Employer links reveal the relevant work history entry. Without JavaScript all four groups are present and the native disclosures still work.
 
@@ -39,7 +60,7 @@ The four skill tabs sit in a single horizontal row. On narrow screens the row sc
 - Replace portfolio-assets/harry-pape-cv.pdf to change the download. Update the size in the download links' accessible labels. The current PDF is an exact copy of the supplied document.
 - Shared styles live in portfolio-assets/css/site.css. The homepage adds portfolio-assets/css/home.css. Page transitions use portfolio-assets/js/navigation.js, which loads before the first paint. All other behaviour lives in portfolio-assets/js/site.js. Four original SVG illustrations live in portfolio-assets/illustrations.
 
-## Distribution
+## Optional five-demo ZIP
 
 Extract Harry-Pape-Portfolio.zip and upload just its contents, retaining folder names and case. Keep index.html at the root of the chosen directory. HTTPS enables clipboard support. The plain email link and manual selection remain available without clipboard access. The ZIP includes the full supplied PDF with its contact details. Confirm the details and image rights before publishing. No upload was performed.
 
