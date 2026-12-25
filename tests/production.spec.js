@@ -137,3 +137,19 @@ test('skills demos pause on request and when out of view', async ({page}) => {
   await first.getByText('Replay').click();
   await expect(first).toHaveAttribute('data-step','0');
 });
+
+test('the blog animation loops and keeps Pause available on its final frame', async ({page}) => {
+  await page.clock.install();
+  await page.goto('/skills#writing');
+  const film = page.locator('.writing .film');
+  await film.scrollIntoViewIfNeeded();
+  await expect(film.locator('.byline')).toContainText('Stella Cottrell');
+  await expect(page.locator('.writing .support a')).toHaveAttribute('href',
+    'https://www.skillsforstudy.com/blog/recognising-and-managing-stress-student');
+  await expect(film).toHaveAttribute('data-step','1');
+  await page.clock.runFor(12000);
+  await expect(film).toHaveAttribute('data-step','5');
+  await expect(film.getByRole('button',{name:/^Pause/})).toBeVisible();
+  await page.clock.runFor(3000);
+  await expect(film).toHaveAttribute('data-step','0');
+});

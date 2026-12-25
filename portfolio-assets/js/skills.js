@@ -29,7 +29,7 @@ function setupFilm(film) {
     const label = manual ? 'Next step' : paused ? 'Resume' : 'Pause';
     toggle.textContent = label;
     toggle.setAttribute('aria-label', label + ' · ' + title);
-    toggle.hidden = step === last;
+    toggle.hidden = manual && step === last;
     if (toggle.hidden && document.activeElement === toggle) replay.focus({preventScroll:true});
 
     const playing = visible && !paused && !document.hidden && !manual;
@@ -48,11 +48,11 @@ function setupFilm(film) {
       if (animation.playState === 'paused') animation.play();
     }
     suspended = [];
-    if (!timer && step < last) {
+    if (!timer) {
       started = performance.now();
       timer = setTimeout(() => {
         timer = null;
-        show(step + 1);
+        show((step + 1) % cues.length);
         sync();
       }, remaining);
     }
