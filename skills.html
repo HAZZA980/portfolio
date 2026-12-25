@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Skills — Harry Pape</title>
-  <meta name="description" content="Explore examples of Harry Pape’s digital development, systems, content design and user experience skills.">
+  <meta name="description" content="Explore examples of Harry Pape’s content design, user journeys, editing, project management, accessibility and development.">
   <meta name="theme-color" content="#f8f7f2">
   <link rel="icon" href="./portfolio-assets/mark.svg">
   <link rel="preload" href="./portfolio-assets/fonts/roman.woff2" as="font" type="font/woff2" crossorigin>
   <script src="./portfolio-assets/js/navigation.js"></script>
   <link rel="stylesheet" href="./portfolio-assets/css/site.css">
   <script defer src="./portfolio-assets/js/site.js"></script>
+  <link rel="stylesheet" href="./portfolio-assets/css/skills.css">
+  <script defer src="./portfolio-assets/js/skills.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -29,145 +31,271 @@
     <section id="skills" aria-labelledby="skills-title">
       <div class="bar">
         <h1 id="skills-title">Key <em>skills</em></h1>
-        <div class="controls" hidden>
-          <span id="position">01 <span>/ 04</span></span>
-          <button aria-label="Previous skill group" id="previous"><svg class="icon left" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-          <button aria-label="Next skill group" id="next"><svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+      <section class="feature bank" id="content" aria-labelledby="content-title">
+        <div class="skill-intro">
+          <span class="number">01</span>
+          <h2 id="content-title">Content Design</h2>
+          <p>Creating clear, intuitive and purposeful digital content that helps users understand information, navigate interfaces and complete tasks with confidence.</p>
         </div>
-      </div>
-      <div class="tabs" aria-label="Skill groups" hidden>
-        <button id="show-development" aria-controls="development">Digital development</button>
-        <button id="show-systems" aria-controls="systems">Systems</button>
-        <button id="show-content" aria-controls="content">Content design</button>
-        <button id="show-ux" aria-controls="ux">User experience</button>
-      </div>
-      <div class="deck">
-        <section class="panel development" id="development">
-          <div class="poster">
-            <img src="./portfolio-assets/illustrations/development.svg" width="400" height="360" alt="" draggable="false">
-            <h3>Digital development</h3>
+        <figure class="film">
+          <div class="stage" aria-hidden="true">
+            <div class="screen payment">
+              <div class="brand"><img src="./Heartstone%20Banking/assets/mark.svg" alt=""> Heartstone</div>
+              <strong><span class="revision" data-change="1"><span>Initiate remittance</span><span>Pay Alex</span></span></strong>
+              <b>Amount</b>
+              <span class="revision" data-change="2"><span>Supply a denomination in GBP</span><span>For example, 25 or 25.50</span></span>
+              <div class="field">£ &nbsp; 25..50</div>
+              <div class="error"><span class="revision" data-change="3"><span>Invalid numeric format</span><span>Enter an amount like 25 or 25.50.</span></span></div>
+              <div class="action"><span class="revision" data-change="4"><span>Proceed</span><span>Review payment</span></span></div>
+            </div>
           </div>
-          <div class="abilities">
-            <details open>
-              <summary>Generative AI</summary>
-              <p>At Funding Hero I designed and deployed over 20 AI assistants for tasks including content strategy, marketing and customer engagement.</p>
-              <a class="source" href="./experience#funding">Funding Hero <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </details>
-            <details>
-              <summary>Workflow automation</summary>
-              <p>I wrote scripts that flag legislative changes affecting published material at Bloomsbury, helping editors focus their manual checks.</p>
-              <a class="source" href="./experience#bloomsbury">Bloomsbury Publishing <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </details>
-            <details>
-              <summary>CMS publishing</summary>
-              <p>I manage publishing across three higher education platforms, maintaining page structures and metadata as content changes.</p>
-              <a class="source" href="./experience#bloomsbury">Bloomsbury Publishing <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </details>
-            <details>
-              <summary>User acceptance testing (UAT)</summary>
-              <p>Before release I test how new features work with the content, checking the experience against the intended user journey.</p>
-              <a class="source" href="./experience#bloomsbury">Bloomsbury Publishing <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </details>
-            <details>
-              <summary>Quality assurance</summary>
-              <p>I check editorial accuracy, functionality and accessibility across articles, videos, tutorials and interactive activities.</p>
-              <a class="source" href="./experience#bloomsbury">Bloomsbury Publishing <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </details>
+          <figcaption>
+            <span>Heartstone Banking · Illustrative rewrite</span>
+            <ol class="cues">
+              <li>Paying someone new</li>
+              <li>Replace jargon with a familiar task</li>
+              <li>Show an example beside the field</li>
+              <li>Explain how to fix the error</li>
+              <li>Make the next step explicit</li>
+              <li>Customers can check before sending</li>
+            </ol>
+            <div class="playback" hidden>
+              <button type="button" aria-label="Pause Content Design demonstration">Pause</button>
+              <button type="button" aria-label="Replay Content Design demonstration">Replay</button>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="support">
+          <ul>
+            <li>UX writing</li>
+            <li>Microcopy</li>
+            <li>Content strategy</li>
+            <li>Plain language</li>
+            <li>Tone of voice</li>
+            <li>Information architecture</li>
+          </ul>
+          <a href="./Heartstone%20Banking/">Heartstone Banking <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="feature journey" id="ux" aria-labelledby="ux-title">
+        <div class="skill-intro">
+          <span class="number">02</span>
+          <h2 id="ux-title">User Journeys</h2>
+          <p>Designing intuitive, connected digital experiences that anticipate user needs, reduce friction and guide users towards their objectives.</p>
+        </div>
+        <figure class="film">
+          <div class="stage" aria-hidden="true">
+            <div class="screen flights">
+              <div class="brand"><img src="./Altitude/assets/mark.svg" alt=""> Altitude</div>
+              <div class="legs">
+                <div><b>AT104 · Cancelled</b><strong>London → Edinburgh</strong><span class="action">Find another flight →</span> &nbsp; Review refund options</div>
+                <div><b>14 June · £0 extra</b><strong>AT108 &nbsp; 12:30 → 13:55</strong>AT112 &nbsp; 18:00 → 19:25</div>
+                <div><b>Two passengers</b><strong>10A + 10B</strong>Adjacent seats · £0 extra</div>
+                <div><b>✓ Flight changed</b><strong>AT108 · 14 June</strong>Return unchanged · 17 June</div>
+              </div>
+            </div><i class="pointer"></i>
           </div>
-        </section>
-        <section class="panel systems" id="systems">
-          <div class="poster">
-            <img src="./portfolio-assets/illustrations/systems.svg" width="400" height="360" alt="" draggable="false">
-            <h3>Systems</h3>
+          <figcaption>
+            <span>Altitude · Flight disruption</span>
+            <ol class="cues">
+              <li>Get to Edinburgh before 16:00</li>
+              <li>Offer a choice after cancellation</li>
+              <li>Compare arrival times and costs</li>
+              <li>Keep both travellers together</li>
+              <li>Check what stays the same</li>
+              <li>Rebooked with the return intact</li>
+            </ol>
+            <div class="playback" hidden>
+              <button type="button" aria-label="Pause User Journeys demonstration">Pause</button>
+              <button type="button" aria-label="Replay User Journeys demonstration">Replay</button>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="support">
+          <ul>
+            <li>User journey mapping</li>
+            <li>User flows</li>
+            <li>Interaction design</li>
+            <li>Navigation</li>
+            <li>Information architecture</li>
+            <li>Friction reduction</li>
+          </ul>
+          <a href="./Altitude/#/demo/disruption">Rebook a flight <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="feature writing" id="writing" aria-labelledby="writing-title">
+        <div class="skill-intro">
+          <span class="number">03</span>
+          <h2 id="writing-title">Writing &amp; Editing</h2>
+          <p>Producing engaging, accurate and audience-focused content, combining editorial judgement with an understanding of digital reading behaviours.</p>
+        </div>
+        <figure class="film">
+          <div class="stage" aria-hidden="true">
+            <div class="screen article">
+              <div class="brand">Skills for Study</div>
+              <div>Stay organised: introducing the Task Scheduler</div>
+              <div><span class="revision" data-change="2"><span>It is advisable to undertake advance planning.</span><span>Deadlines. Coursework. Revision. Part-time jobs. Society events.</span></span></div>
+              <div><svg viewBox="0 0 100 78"><rect width="100" height="78" rx="7" fill="#e5e2fc"/><path d="M14 24h72M14 43h72M14 62h72M36 12v57M61 12v57" stroke="#fff" stroke-width="3"/><path d="M39 32h19M16 52h16M64 52h18" stroke="#56359a" stroke-width="9"/></svg><b><span class="revision" data-change="3"><span>Scheduling functionality</span><span>Step 1: Add task</span></span></b>Choose an assignment and set a due date.</div>
+            </div>
           </div>
-          <div class="abilities">
-            <details open>
-              <summary>Jira</summary>
-              <p>For a publishing task in Jira, I’d keep the proposed change, the reason for it and the checks needed for sign-off together.</p>
-            </details>
-            <details>
-              <summary>Google Analytics 4 (GA4)</summary>
-              <p>At Bloomsbury I work with analysts to set up tracking for interactive features and use engagement data to guide content improvements.</p>
-              <a class="source" href="./experience#bloomsbury">Bloomsbury Publishing <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </details>
-            <details>
-              <summary>Drupal</summary>
-              <p>In a CMS such as Drupal, I look at how fields, page templates and metadata work together to keep related resources consistent.</p>
-            </details>
-            <details>
-              <summary>HTML, CSS & JavaScript</summary>
-              <p>I use web technologies to turn ideas into working prototypes. Try a transfer in Heartstone or select seats in Picturehouse.</p>
-              <a class="source" href="./projects#projects">Explore projects <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </details>
-            <details>
-              <summary>XML</summary>
-              <p>XML separates the structure of a document from its presentation. For an article, that means identifying headings, paragraphs and references so each can be reused.</p>
-            </details>
+          <figcaption>
+            <span>Skills for Study · Illustrative edit</span>
+            <ol class="cues">
+              <li>Introduce the student’s task</li>
+              <li>Separate headline, introduction and body</li>
+              <li>Cut the formal opening</li>
+              <li>Lead with a practical action</li>
+              <li>Pair the instructions with an example</li>
+              <li>Bring the article back together</li>
+            </ol>
+            <div class="playback" hidden>
+              <button type="button" aria-label="Pause Writing &amp; Editing demonstration">Pause</button>
+              <button type="button" aria-label="Replay Writing &amp; Editing demonstration">Replay</button>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="support">
+          <ul>
+            <li>Copywriting</li>
+            <li>Editorial judgement</li>
+            <li>Proofreading</li>
+            <li>Audience awareness</li>
+            <li>Tone of voice</li>
+            <li>Digital publishing</li>
+          </ul>
+          <a href="https://www.skillsforstudy.com/blog/stay-organised-introducing-task-scheduler">Read the published article <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="feature delivery" id="systems" aria-labelledby="systems-title">
+        <div class="skill-intro">
+          <span class="number">04</span>
+          <h2 id="systems-title">Project Management</h2>
+          <p>Coordinating digital projects from conception to delivery, balancing stakeholder requirements, priorities, deadlines and quality standards.</p>
+        </div>
+        <figure class="film">
+          <div class="stage" aria-hidden="true">
+            <div class="screen board">
+              <strong>Study guide</strong>
+              <div class="columns"><b>Planned</b><b>In progress</b><b>Done</b></div>
+              <div class="tasks"><span>Copy</span><span>CMS build</span><span>QA review</span></div>
+              <div class="feedback">Review → Add a worked example</div>
+              <div class="checks">✓ Links checked &nbsp; ✓ Keyboard tested</div>
+              <div class="shipped">✓ Published</div>
+            </div>
           </div>
-        </section>
-        <section class="panel content" id="content">
-          <div class="poster">
-            <img src="./portfolio-assets/illustrations/content.svg" width="400" height="360" alt="" draggable="false">
-            <h3>Content design</h3>
+          <figcaption>
+            <span>Representative publishing workflow</span>
+            <ol class="cues">
+              <li>Publish a study guide</li>
+              <li>Split the brief into workstreams</li>
+              <li>Approve copy before building</li>
+              <li>Add the example requested in review</li>
+              <li>Test links and keyboard access</li>
+              <li>Publish the reviewed guide</li>
+            </ol>
+            <div class="playback" hidden>
+              <button type="button" aria-label="Pause Project Management demonstration">Pause</button>
+              <button type="button" aria-label="Replay Project Management demonstration">Replay</button>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="support">
+          <ul>
+            <li>Agile methodologies</li>
+            <li>Stakeholder management</li>
+            <li>Project planning</li>
+            <li>Prioritisation</li>
+            <li>Quality assurance</li>
+            <li>Cross-functional collaboration</li>
+          </ul>
+          <a href="./experience#bloomsbury">Bloomsbury Publishing <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="feature audit" id="accessibility" aria-labelledby="accessibility-title">
+        <div class="skill-intro">
+          <span class="number">05</span>
+          <h2 id="accessibility-title">Digital Accessibility</h2>
+          <p>Creating inclusive digital experiences that accommodate diverse user needs and make information easier to access, understand and navigate.</p>
+        </div>
+        <figure class="film">
+          <div class="stage" aria-hidden="true">
+            <div class="screen form">
+              <strong>Study updates</strong><b>Contact details</b>
+              <div class="address-label">Email address</div><div class="field">alex.example.com</div>
+              <div class="error"><span class="revision" data-change="4"><span>Invalid input</span><span>Add an @ sign, like alex@example.com.</span></span></div>
+              <div class="action"><span class="revision" data-change="3"><span>Submit</span><span>Subscribe to updates</span></span></div>
+            </div>
           </div>
-          <div class="abilities">
-            <details open>
-              <summary>Digital copywriting</summary>
-              <p>I turn complex academic guidance into clear articles, tutorials and instructions for students using digital learning resources.</p>
-              <a class="source" href="./experience#bloomsbury">Bloomsbury Publishing <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </details>
-            <details>
-              <summary>Editing</summary>
-              <p>At Demon Magazine I commissioned and edited Lifestyle &amp; Health articles, giving writers feedback on clarity, accuracy and readability.</p>
-              <a class="source" href="./experience#demon">Demon Magazine <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </details>
-            <details>
-              <summary>Accessibility</summary>
-              <p>I check that content is understandable and usable before publication, including instructions for interactive learning activities.</p>
-              <a class="source" href="./experience#bloomsbury">Bloomsbury Publishing <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </details>
-            <details>
-              <summary>Information architecture</summary>
-              <p>I organise content into page hierarchies and maintain metadata to help students find the guidance they need.</p>
-              <a class="source" href="./experience#bloomsbury">Bloomsbury Publishing <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </details>
-            <details>
-              <summary>Content standards</summary>
-              <p>I keep language, tone and presentation consistent as a subject moves between an article, a video and an interactive exercise.</p>
-              <a class="source" href="./experience#bloomsbury">Bloomsbury Publishing <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </details>
+          <figcaption>
+            <span>Form review · Illustrative example</span>
+            <ol class="cues">
+              <li>Review a sign-up form</li>
+              <li>Increase contrast on the email label</li>
+              <li>Show where the Tab key lands</li>
+              <li>Name the action</li>
+              <li>Help people correct the address</li>
+              <li>Use headings in a logical order</li>
+            </ol>
+            <div class="playback" hidden>
+              <button type="button" aria-label="Pause Digital Accessibility demonstration">Pause</button>
+              <button type="button" aria-label="Replay Digital Accessibility demonstration">Replay</button>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="support">
+          <ul>
+            <li>WCAG principles</li>
+            <li>Accessible content</li>
+            <li>Inclusive design</li>
+            <li>Keyboard navigation</li>
+            <li>Semantic HTML</li>
+            <li>Colour contrast</li>
+          </ul>
+          <a href="./ClearCare/#/comparison">ClearCare <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="feature devices" id="development" aria-labelledby="development-title">
+        <div class="skill-intro">
+          <span class="number">06</span>
+          <h2 id="development-title">Digital Design &amp; Development</h2>
+          <p>Designing and developing responsive, visually engaging digital experiences that combine creative design with technical implementation.</p>
+        </div>
+        <figure class="film">
+          <div class="stage" aria-hidden="true">
+            <div class="desktop"><img loading="lazy" src="./portfolio-assets/scenes/sera.jpg" alt=""><img loading="lazy" src="./portfolio-assets/scenes/wing.jpg" alt=""><i class="pointer"></i></div>
+            <div class="phone"><img loading="lazy" src="./portfolio-assets/scenes/browse.jpg" alt=""><img loading="lazy" src="./portfolio-assets/scenes/search.jpg" alt=""></div>
           </div>
-        </section>
-        <section class="panel ux" id="ux">
-          <div class="poster">
-            <img src="./portfolio-assets/illustrations/ux.svg" width="400" height="360" alt="" draggable="false">
-            <h3>User experience</h3>
-          </div>
-          <div class="abilities">
-            <details open>
-              <summary>User feedback</summary>
-              <p>I use feedback from people working with Bloomsbury’s platforms alongside analytics to identify content that needs a closer look.</p>
-              <a class="source" href="./experience#bloomsbury">Bloomsbury Publishing <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </details>
-            <details>
-              <summary>Requirements gathering</summary>
-              <p>I use mock-ups to make a proposed change concrete, so stakeholders can compare alternatives and clarify what they need.</p>
-              <a class="source" href="./experience#bloomsbury">Bloomsbury Publishing <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </details>
-            <details>
-              <summary>Workflow analysis</summary>
-              <p>At Funding Hero I automated parts of the editorial calendar and internal communications using Make.com, Zapier and the Gemini API.</p>
-              <a class="source" href="./experience#funding">Funding Hero <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </details>
-            <details>
-              <summary>Prototyping</summary>
-              <p>I build interactive prototypes for platform enhancements. At Funding Hero I also combined AI assistants, voice interfaces and cloud tools.</p>
-              <a class="source" href="./experience#funding">Funding Hero <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </details>
-          </div>
-        </section>
-      </div>
-      <span class="sr" role="status" id="announcement"></span>
+          <figcaption>
+            <span>Véloce &amp; Netflix · Product interactions</span>
+            <ol class="cues">
+              <li>Configure a Sera GT</li>
+              <li>Select the carbon wing</li>
+              <li>Carbon wing added · £148,000 → £152,800</li>
+              <li>Switch to browsing on mobile</li>
+              <li>Search for Stranger Things</li>
+              <li>Two interfaces at different scales</li>
+            </ol>
+            <div class="playback" hidden>
+              <button type="button" aria-label="Pause Digital Design &amp; Development demonstration">Pause</button>
+              <button type="button" aria-label="Replay Digital Design &amp; Development demonstration">Replay</button>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="support">
+          <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Responsive design</li>
+            <li>UI/UX design</li>
+            <li>Interaction design</li>
+            <li>Prototyping</li>
+          </ul>
+          <a href="./Veloce/">Véloce <span aria-hidden="true">↗</span></a>
+          <a href="./Netflix/">Netflix demo <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
     </section>
     <div class="cv-row">
       <a class="text-link" href="./experience#history"><svg class="icon left" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Work history</a>

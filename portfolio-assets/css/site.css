@@ -31,7 +31,7 @@ button {min-width:44px;min-height:44px;display:inline-grid;place-items:center}
 .icon {width:1.25em;height:1.25em;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
 [hidden]{display:none!important}
 header {position:sticky;top:0;z-index:3;background:var(--paper);box-shadow:0 1px var(--rule)}
-.mast,nav,.wordmark,.text-link,.download,.bar,footer,.contact,.views,.controls,.pathway,.cv-row,.jump,.jump a,.source {display:flex;align-items:center}
+.mast,nav,.wordmark,.text-link,.download,.bar,footer,.contact,.views,.pathway,.cv-row,.jump,.jump a,.source {display:flex;align-items:center}
 .mast,.bar,footer,.pathway,.cv-row {justify-content:space-between}
 .mast {min-height:var(--mast)}
 .wordmark {gap:11px;min-height:44px;font:500 1.9rem/1 var(--serif);letter-spacing:-.045em;padding-top:5px}
@@ -58,7 +58,7 @@ nav .active-line {position:absolute;bottom:5px;left:0;width:100%;height:2px;back
   #project-title {width:100%}
   .skill-filter {font-size:.875rem;max-width:calc(100% - 100px)}
 }
-.views,.controls {gap:6px}
+.views {gap:6px}
 .views {gap:0;margin-right:-6px}
 .views button {position:relative;color:#65665f}
 .views button::before {content:"";position:absolute;inset:4px;border-radius:6px}
@@ -134,69 +134,21 @@ footer h2 {font-size:2rem}
 .list .project p {padding-bottom:0}
 .list .text-link {grid-column:2;grid-row:1/4;margin:0}
 
-/* Skills */
-.development {--colour:#244cc2;--angle:-9deg}
-.systems {--colour:#006557;--angle:-3deg}
-.content {--colour:#b93b18;--angle:4deg}
-.ux {--colour:#713d9c;--angle:10deg}
 .bio {position:relative;padding-block:clamp(44px,4.25vw,66px) 32px}
 .bio p {max-width:min(41em,70%)}
 .jump {position:absolute;right:0;bottom:26px;gap:24px}
 .jump a {font-size:.93rem;gap:6px}
-.controls button {border:1px solid #a8aaa0;border-radius:50%}
-.controls .icon {width:21px;height:21px}
-#position {margin-right:13px;font-variant-numeric:tabular-nums;font-weight:600;font-size:.94rem}
-#position span {color:var(--muted);font-weight:400}
-/* One scrollable tab row. The underline follows the selected label. */
-.tabs {
-  display:grid;
-  grid-auto-flow:column;
-  grid-auto-columns:minmax(max-content,1fr);
-  position:relative;
-  overflow-x:auto;
-  overscroll-behavior-x:contain;
-  scrollbar-width:none;
-  margin-bottom:24px;
-  border-bottom:1px solid var(--rule);
-}
-.tabs::-webkit-scrollbar {display:none}
-.tabs button {font-size:clamp(1rem,1.4vw,1.18rem);font-weight:600;padding:17px 16px;color:var(--muted);white-space:nowrap}
-.tabs button:focus-visible {outline-offset:-5px}
-.tabs [aria-selected=true] {color:var(--active)}
-.tabs:after {content:"";position:absolute;bottom:0;left:0;width:var(--tab-width);height:3px;background:var(--active);transform:translateX(var(--tab-x));pointer-events:none}
-.panel {display:grid;grid-template-columns:40% 1fr;background:#fff;min-height:435px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #17181514}
-.panel+.panel {margin-top:24px}
-/* Share a grid cell so moving between groups keeps the content below still. */
-.enhanced .deck {display:grid;grid-template-columns:minmax(0,1fr);touch-action:pan-y pinch-zoom;isolation:isolate;background:white;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #17181514}
-.enhanced .panel {grid-area:1/1;margin:0;background:transparent;box-shadow:none}
-.enhanced .panel[inert] {visibility:hidden;pointer-events:none}
-/* Composite the fine SVG lines independently of changing answer heights. */
-.enhanced .poster {background:transparent;cursor:grab;transform:translateZ(0)}
-.enhanced .poster::before {content:"";position:absolute;inset:0;z-index:-1;background:var(--active)}
-.enhanced .panel[inert] :is(.poster > *, .abilities) {opacity:0}
-.poster {position:relative;background:var(--colour);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 15px 32px;color:white;user-select:none;gap:14px}
-.poster img {width:min(96%,356px);height:310px;object-fit:contain}
-.poster h3 {font-size:clamp(2rem,3vw,2.84rem);letter-spacing:-.03em;text-align:center;text-wrap:balance}
-.enhanced .poster:active {cursor:grabbing}
-.abilities {padding:24px clamp(26px,3.5vw,54px);align-self:center}
 summary {list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker {display:none}
 summary:after {content:"+";font:400 1.6rem/1 system-ui;color:var(--colour,var(--blue))}
 details[open]>summary:after {content:"−"}
-.abilities details+details,.skill-answer+.skill-toggle {border-top:1px solid var(--rule)}
-.accordion {box-sizing:content-box;min-width:0;overflow-anchor:none}
-.skill-toggle {position:relative;display:flex;width:100%;align-items:center;padding-right:28px;text-align:left}
-:is(.skill-toggle,.role-toggle)::before,:is(.skill-toggle,.role-toggle)::after {content:"";position:absolute;right:1px;width:14px;border-top:2px solid var(--colour)}
-:is(.skill-toggle,.role-toggle)::after {transform:rotate(90deg)}
-:is(.skill-toggle,.role-toggle)[aria-expanded=true]::after {transform:rotate(0deg)}
-.skill-answer,.role-answer {display:grid;grid-template-rows:1fr}
-.skill-answer[inert],.role-answer[inert] {grid-template-rows:0fr;opacity:0;pointer-events:none}
-:is(.skill-answer,.role-answer)>div {min-height:0;overflow:hidden}
-:is(.skill-answer,.role-answer)>div>div {display:flow-root}
-.abilities :is(summary,.skill-toggle) {font-weight:600;font-size:clamp(1.06rem,1.45vw,1.3rem);min-height:58px;padding-block:12px;letter-spacing:-.02em}
-.abilities [open] summary,.skill-toggle[aria-expanded=true] {color:var(--colour)}
-.abilities p {color:var(--muted);max-width:60ch;font-size:1.0625rem}
-.source {gap:6px;color:var(--colour);font-size:.9rem;width:fit-content;font-weight:600;min-height:44px;margin:2px 0 8px}
+.role-toggle::before,.role-toggle::after {content:"";position:absolute;right:1px;width:14px;border-top:2px solid var(--colour)}
+.role-toggle::after {transform:rotate(90deg)}
+.role-toggle[aria-expanded=true]::after {transform:rotate(0deg)}
+.role-answer {display:grid;grid-template-rows:1fr}
+.role-answer[inert] {grid-template-rows:0fr;opacity:0;pointer-events:none}
+.role-answer>div {min-height:0;overflow:hidden}
+.role-answer>div>div {display:flow-root}
 .source .icon,.jump .icon {width:1em;height:1em;stroke-width:2}
 .career-tabs {display:grid;grid-template-columns:1fr 1fr;position:relative;border-block:1px solid var(--rule)}
 .career-tabs a {display:grid;place-items:center;padding:16px 6px;font-size:clamp(1rem,1.4vw,1.18rem);font-weight:600;color:var(--muted)}
@@ -231,29 +183,20 @@ details[open]>summary:after {content:"−"}
 .cv-row {padding-block:32px;margin-top:18px}
 @media(hover:hover) {
   nav a:not(.download):hover,.toggle-all:hover,#copy:hover {color:var(--blue)}
-  .download:hover,.controls button:hover {background:var(--blue);color:white;border-color:var(--blue)}
+  .download:hover {background:var(--blue);color:white;border-color:var(--blue)}
   .text-link:hover:after {transform:scaleX(1)}
   .source:hover,.jump a:hover {text-decoration:underline;text-underline-offset:4px}
-  summary:hover,.role-toggle:hover .job strong,.skill-toggle:hover,.tabs button:hover {color:var(--colour,var(--active,var(--blue)))}
+  summary:hover,.role-toggle:hover .job strong {color:var(--colour,var(--active,var(--blue)))}
 }
 @media(prefers-reduced-motion:no-preference) {
   :root {scroll-behavior:smooth}
   .photo {transition:transform .55s var(--ease)}
   .icon,.miniatures span,.text-link:after {transition:transform .24s var(--ease)}
-  .tabs:after {transition:transform .36s var(--ease),width .36s var(--ease),background-color .26s}
-  .enhanced .poster::before {transition:background-color .32s ease}
-  .enhanced .panel :is(.poster > *, .abilities) {transition:opacity .24s ease .10s,transform .38s var(--ease)}
-  .enhanced .panel[inert] {transition:visibility 0s .14s}
-  .enhanced .panel[inert] :is(.poster > *, .abilities) {
-    transform:translateX(var(--shift));
-    transition:opacity .14s ease-out,transform .2s ease-out;
-  }
   .career-tabs::after {transition:transform .32s var(--ease)}
-  .career-tabs a,.tabs button,.controls button,.download {transition:color .2s,background-color .2s}
-  .skill-answer,.role-answer {transition:grid-template-rows .34s var(--ease),opacity .22s ease .08s}
-  .skill-answer[inert],.role-answer[inert] {transition-delay:0s;transition-duration:.34s,.14s}
-  .skill-toggle {transition:color .2s}
-  :is(.skill-toggle,.role-toggle)::after {transition:transform .3s var(--ease)}
+  .career-tabs a,.download {transition:color .2s,background-color .2s}
+  .role-answer {transition:grid-template-rows .34s var(--ease),opacity .22s ease .08s}
+  .role-answer[inert] {transition-delay:0s;transition-duration:.34s,.14s}
+  .role-toggle::after {transition:transform .3s var(--ease)}
 
   @media(hover:hover) {
     .project:hover .photo {transform:scale(1.055)}
@@ -347,10 +290,6 @@ details[open]>summary:after {content:"−"}
 @media(max-width:1020px) {
   .bio p {max-width:40em}
   .jump {position:static;margin-top:10px}
-  .tabs button {font-size:.95rem}
-  .panel {grid-template-columns:38% 1fr}
-  .poster img {height:auto}
-  .abilities {padding:16px 24px}
   .project h3 {font-size:1.92rem}
   .project {gap:20px}
 }
@@ -397,21 +336,10 @@ details[open]>summary:after {content:"−"}
   footer {flex-wrap:wrap;gap:24px;padding:34px 0;align-items:flex-start}
   .jump {gap:18px}
   .jump a {font-size:.88rem}
-  .controls {margin-bottom:4px}
   #skills-title {font-size:clamp(2rem,9vw,3rem)}
   #skills>.bar {padding:26px 0 14px;gap:6px;flex-wrap:wrap}
-  #position {margin-right:4px;font-size:.86rem}
   .career-tabs a {padding-block:12px}
   .role-toggle::after,.role-toggle::before {top:35px}
-  .tabs {margin-bottom:16px}
-  .tabs button {padding:14px 12px;font-size:.94rem}
-  .panel {display:block;min-height:0}
-  .poster {flex-direction:row-reverse;justify-content:space-between;gap:4px;text-align:left;padding:10px 12px 10px 22px}
-  .poster h3 {font-size:clamp(1.7rem,6.4vw,2.2rem);text-align:left;max-width:11ch}
-  .poster img {width:40%;max-height:144px;min-width:0}
-  .abilities {padding:6px 20px 10px}
-  .abilities :is(summary,.skill-toggle) {min-height:52px;font-size:1.05rem}
-  .abilities p {font-size:1rem}
   .history .bar {padding-bottom:12px}
   .history :is(summary,.role-toggle),.course {grid-template-columns:1fr 28px;gap:11px 6px;padding-block:24px}
   .history summary:after {grid-column:2;grid-row:1}
@@ -426,30 +354,15 @@ details[open]>summary:after {content:"−"}
   .wordmark {font-size:1.35rem;gap:5px}
   .wordmark img {width:23px;height:23px}
   .download {font-size:.81rem;padding-inline:10px}
-  #position {display:none}
-  .poster {padding-left:16px}
-  .poster img {width:35%}
-  .poster h3 {font-size:1.6rem}
-  .abilities {padding-inline:16px}
 }
 @media(forced-colors:active) {
   button,.download {border:1px solid ButtonText}
-  .poster,.abilities {border:1px solid CanvasText}
-  .tabs [aria-selected=true],.views [aria-pressed=true] {border:3px solid Highlight}
+  .views [aria-pressed=true] {border:3px solid Highlight}
   .text-link {text-decoration:underline}
 }
-.abilities p:last-child {padding-bottom:22px}
 
 /* Keep the work history controls visible when following a skill example. */
 #history :is(details,.role-row) {scroll-margin-top:74px}
-@media(max-width:735px) {
-  .poster img {height:clamp(90px,28vw,133px)}
-  .abilities :is(summary,.skill-toggle) {min-height:50px}
-}
-@media(prefers-reduced-motion:no-preference) {
-  .poster img {transition:translate .24s var(--ease),rotate .24s var(--ease)}
-  .poster img.dragging {transition:none}
-}
 
 /* Project details. Keep the launch action available while reading long notes. */
 .project:has(.project-open:not([hidden])) {cursor:pointer}

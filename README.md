@@ -44,7 +44,7 @@ Select a project card or its plus button to open the Overview. Each overview exp
 
 ## Experience and skills
 
-The résumé supplied on 22 December 2026 is the source for three roles, two education entries and 19 skills. Review the first-person skill examples before publication. They expand the short CV labels into explanations. The page makes no claims about proficiency levels or measured results.
+The Skills page pairs six capabilities with silent, browser-based demonstrations. Payment and editorial revisions are illustrative. The project workflow and form audit are representative examples.
 
 Each section has its own URL. The page order is Home, Projects, Experience and Skills. Content slides left when moving forward and right when moving back. Projects, Experience and Skills share a stationary header. The blue underline moves with the page transition and resizes to fit the selected link. On longer trips to or from the header-free homepage, the header appears or disappears once at the edge of Home. Longer jumps glide through every intervening page in one continuous motion. The chevrons stay fixed as content slides past. Select one to move a single page, wrapping between Skills and Home. They brighten on hover or keyboard focus. On narrower screens they sit at the bottom with destination labels. Only the destination enters browser history. Reduced motion disables the slide. [Preview the navigation](handover/screenshots/page-slides.webp).
 
@@ -52,9 +52,9 @@ Browsers with cross-document View Transitions animate from the old page to the n
 
 Work history supports individual dropdowns and an expand-all control. The section links and individual employer URLs work with browser history. Older links to experience.html#skills redirect to the Skills page when scripts are available.
 
-The four skill tabs sit in a single horizontal row. On narrow screens the row scrolls to keep the selected tab in view. Visitors can select a tab, swipe across the panel, drag the artwork or use the previous and next buttons. With a category focused, use Left, Right, Home or End. Open a skill to see an example. Employer links reveal the relevant work history entry. Without JavaScript all four groups are present and the native disclosures still work.
+Each demonstration has six cues. The player in portfolio-assets/js/skills.js advances them every three seconds while visible. Reduced motion enables manual steps. Without JavaScript each example retains its final composition. The scene styles live in portfolio-assets/css/skills.css and the device images in portfolio-assets/scenes.
 
-- Edit skills in skills.html and work history in experience.html. Keep the ID of each panel paired with its tab's aria-controls. Keep job IDs matched to the example links.
+- Edit skills in skills.html and work history in experience.html. Keep section IDs for older links and match each demonstration’s cue order to its CSS steps.
 - Edit project descriptions and URLs in projects.html. Each card contains one demo link. The modal copies that link and the four blocks inside the card’s template, in tab order. Preserve the LOCAL PREVIEW comment pair for the archive helper. The ClearCare card uses its own hospital illustration and mark from ClearCare/assets. The other cards use WebP covers in portfolio-assets/covers. Check the crop in both layouts after changing a cover.
 - The three inner pages share the same header and footer markup. Update their email links and the homepage’s Get in touch link together. The email is from the résumé. The phone number appears only in the downloadable PDF.
 - Replace portfolio-assets/harry-pape-cv.pdf to change the download. Update the size in the download links' accessible labels. The current PDF is an exact copy of the supplied document.

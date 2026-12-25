@@ -60,8 +60,18 @@ for (const width of [390, 1440]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route).toBe(true);
       await expect(page.locator('h1')).toBeVisible();
     }
-    await page.locator('#show-systems').click();
-    await expect(page.locator('#show-systems')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('.film')).toHaveCount(6);
+    for (const film of await page.locator('.film').all()) {
+      await expect(film).toHaveAttribute('data-step', '0');
+      for (let step = 1; step <= 5; step++) {
+        await film.getByRole('button', {name:/^Next step/}).click();
+        await expect(film).toHaveAttribute('data-step', String(step));
+        await expect(film.locator('.current')).toHaveCount(1);
+        expect(await film.evaluate(node => node.getAnimations({subtree:true}).length)).toBe(0);
+      }
+      await film.getByText('Replay').click();
+      await expect(film).toHaveAttribute('data-step', '0');
+    }
     await page.locator('.page-arrows [rel=prev]').click();
     await expect(page.locator('#history-tab')).toHaveAttribute('aria-selected', 'true');
     await page.locator('#history-tab').press('ArrowRight');
@@ -111,4 +121,19 @@ test('Véloce loads the model and a separate part', async ({page}) => {
   await expect(page.locator('#fallback')).toBeHidden();
   await page.locator('#wing').click();
   await expect(page.locator('#total')).toHaveText('£152,800', {timeout: 15000});
+});
+
+test('skills demos pause on request and when out of view', async ({page}) => {
+  await page.goto('/skills');
+  const first = page.locator('.bank .film');
+  const next = page.locator('.journey .film');
+  await first.getByText('Pause').click();
+  await page.locator('.journey .stage').evaluate(node => node.scrollIntoView({block:'center',behavior:'instant'}));
+  await expect(next).toHaveAttribute('data-step','1');
+  await expect(first).toHaveAttribute('data-step','0');
+  await first.getByText('Resume').click();
+  await expect(first).toHaveAttribute('data-step','1');
+  await expect(next).toHaveAttribute('data-step','1');
+  await first.getByText('Replay').click();
+  await expect(first).toHaveAttribute('data-step','0');
 });
