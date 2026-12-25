@@ -205,10 +205,10 @@ if (career) {
   const panels = tabs.map(tab => document.querySelector(tab.hash));
   const container = document.querySelector('.career-panels');
   const toggle = document.querySelector('.toggle-all');
-  const jobs = [...document.querySelectorAll('#history details')].map(item => {
+  function createRow(item) {
     const row = document.createElement('div');
     row.id = item.id;
-    row.className = 'role-row';
+    row.className = 'role-row ' + item.className;
     const job = disclosure(item, row.id, 'role');
     row.append(job.button, job.reveal);
     item.replaceWith(row);
@@ -217,7 +217,9 @@ if (career) {
       updateToggle();
     });
     return {id:row.id, ...job};
-  });
+  }
+  const jobs = [...document.querySelectorAll('#history details')].map(createRow);
+  const studies = [...document.querySelectorAll('#case-studies details')].map(createRow);
   const allOpen = () => jobs.every(job => !job.reveal.inert);
   function updateToggle() {
     toggle.textContent = allOpen() ? 'Collapse all' : 'Expand all';
@@ -260,6 +262,7 @@ if (career) {
     show(index);
     tabs[index].focus({preventScroll:true});
   }
+  career.style.setProperty('--tab-count', tabs.length);
   career.setAttribute('role', 'tablist');
   tabs.forEach((tab, index) => {
     tab.setAttribute('role','tab');
@@ -272,7 +275,11 @@ if (career) {
       activate(index);
     });
     tab.addEventListener('keydown', event => {
-      const keys = {ArrowLeft:1-index, ArrowRight:1-index, Home:0, End:1, ' ':index};
+      const keys = {
+        ArrowLeft:(index + tabs.length - 1) % tabs.length,
+        ArrowRight:(index + 1) % tabs.length,
+        Home:0, End:tabs.length - 1, ' ':index
+      };
       if (!Object.hasOwn(keys,event.key)) return;
       event.preventDefault();
       activate(keys[event.key]);
@@ -289,10 +296,11 @@ if (career) {
       if (current === -1) show(0);
       return;
     }
-    const job = jobs.find(row => row.id === id);
-    if (job) job.setOpen(true);
+    const row = [...jobs, ...studies].find(item => item.id === id);
+    row?.setOpen(true);
     // Keep old #overview bookmarks pointing to Education.
-    show(id === 'education' || id === 'overview' ? 1 : 0);
+    const target = document.getElementById(id === 'overview' ? 'education' : id);
+    show(Math.max(0, panels.indexOf(target?.closest('.career-panel'))));
     updateToggle();
   }
   syncLocation();

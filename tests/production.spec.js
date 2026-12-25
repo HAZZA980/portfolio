@@ -76,6 +76,23 @@ for (const width of [390, 1440]) {
     await expect(page.locator('#history-tab')).toHaveAttribute('aria-selected', 'true');
     await page.locator('#history-tab').press('ArrowRight');
     await expect(page.locator('#education')).toBeVisible();
+    await page.locator('#education-tab').press('ArrowRight');
+    await expect(page).toHaveURL(/experience#case-studies$/);
+    await expect(page.locator('.study')).toHaveCount(6);
+    for (const study of await page.locator('.study').all()) {
+      await study.getByRole('button').click();
+      await expect(study.locator('h3')).toHaveText(['The challenge', 'My approach', 'The outcome']);
+      await expect(study.locator('.study-copy')).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await study.getByRole('button').click();
+    }
+    await page.locator('#studies-tab').press('ArrowRight');
+    await expect(page.locator('#history')).toBeVisible();
+    await page.goBack();
+    await expect(page.locator('#case-studies')).toBeVisible();
+    await page.goto('/experience#study-05');
+    await expect(page.locator('#study-05 button')).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#study-05 a')).toHaveAttribute('href', /academic-integrity/);
     await page.goto('/experience.html#funding');
     await expect(page).toHaveURL(/\/experience#funding$/);
     await expect(page.locator('#funding button')).toHaveAttribute('aria-expanded', 'true');
