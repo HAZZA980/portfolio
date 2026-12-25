@@ -144,7 +144,8 @@ test('the blog animation loops and keeps Pause available on its final frame', as
   const film = page.locator('.writing .film');
   await film.scrollIntoViewIfNeeded();
   await expect(film.locator('.byline')).toContainText('Stella Cottrell');
-  await expect(page.locator('.writing .support a')).toHaveAttribute('href',
+  await expect(page.locator('.writing .support a')).toHaveAttribute('href','https://www.skillsforstudy.com/blog');
+  await expect(film.locator('figcaption a')).toHaveAttribute('href',
     'https://www.skillsforstudy.com/blog/recognising-and-managing-stress-student');
   await expect(film).toHaveAttribute('data-step','1');
   await page.clock.runFor(12000);
