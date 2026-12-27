@@ -262,6 +262,13 @@ if (career) {
     show(index);
     tabs[index].focus({preventScroll:true});
   }
+  const studiesLink = document.querySelector('#bloomsbury a[href="#case-studies"]');
+  studiesLink?.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    activate(tabs.findIndex(tab => tab.hash === studiesLink.hash));
+    career.scrollIntoView({block:'start'});
+  });
   career.style.setProperty('--tab-count', tabs.length);
   career.setAttribute('role', 'tablist');
   tabs.forEach((tab, index) => {

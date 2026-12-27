@@ -178,6 +178,8 @@ details[open]>summary:after {content:"−"}
 .job {font:400 1.1rem/1.5 "DM Sans",system-ui,sans-serif;color:var(--muted);letter-spacing:0}
 .job strong {display:block;font:400 clamp(1.8rem,2.55vw,2.3rem)/1.15 var(--serif);color:var(--ink);letter-spacing:-.035em;margin-bottom:4px}
 .history ul {margin:0 32px 36px calc(28% + 24px);padding-left:1.1em;max-width:66ch;font-size:1.07rem}
+#bloomsbury ul {margin-bottom:12px}
+#bloomsbury .text-link {margin:0 0 28px calc(28% + 24px)}
 .history li+li {margin-top:12px}
 .history li::marker {color:var(--blue)}
 .case-heading {padding-bottom:28px;border-bottom:1px solid var(--ink)}
@@ -362,6 +364,7 @@ details[open]>summary:after {content:"−"}
   .dates {font-size:.9rem}
   .dates span {display:inline;margin-left:8px}
   .job {grid-column:1/-1;font-size:1rem}
+  #bloomsbury .text-link {margin-left:0}
   .history ul {margin:0 0 28px;padding-left:20px;font-size:1rem}
   .cv-row .text-link {font-size:.92rem;gap:4px}
 }

@@ -74,6 +74,11 @@ for (const width of [390, 1440]) {
     }
     await page.locator('.page-arrows [rel=prev]').click();
     await expect(page.locator('#history-tab')).toHaveAttribute('aria-selected', 'true');
+    await page.locator('#bloomsbury a[href="#case-studies"]').click();
+    await expect(page.locator('#studies-tab')).toBeFocused();
+    await expect(page.locator('#case-studies h2')).toBeInViewport();
+    await page.goBack();
+    await expect(page.locator('#history')).toBeVisible();
     await page.locator('#history-tab').press('ArrowRight');
     await expect(page.locator('#education')).toBeVisible();
     await page.locator('#education-tab').press('ArrowRight');
