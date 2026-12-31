@@ -73,7 +73,10 @@ const bookingsKey = 'picturehouse.bookings.v1';
 const getBookings = () => JSON.parse(localStorage.getItem(bookingsKey)||'[]');
 let signedIn = sessionStorage.getItem('picturehouse.session')==='yes';
 let venue = Number(localStorage.getItem('picturehouse.cinema')||0);
-let day = films.every((_,i)=>screenings(i,days[0],venue).length)?days[0]:days[1];
+// Only the two preview URLs start directly at a future screening.
+const pricingPreview = new URLSearchParams(location.search).get('pricing');
+const previewBooking = pricingPreview==='early'||pricingPreview==='control';
+let day = !previewBooking && films.every((_,i)=>screenings(i,days[0],venue).length)?days[0]:days[1];
 let slide = 0;
 let filters = {genre:'',period:'',captions:false};
 let draft, step, currentTicket;
@@ -247,9 +250,18 @@ function counters(group){
       <div>${adjust(-1)}<b>${n}</b>${adjust(1)}</div></div>`;
   }).join('');
 }
+function priceBreakdown(){
+  if(pricingPreview!=='early'||draft.id||signedIn) return '';
+  const {tickets,discount,extras}=costs({...draft,member:true});
+  return `<div class="price-breakdown">
+    ${costLine('Standard tickets',money(tickets))}
+    ${costLine('Member tickets after sign-in',money(tickets-discount))}
+    <small>Seats included. Food and drink are optional${extras?' · '+money(extras)+' added':', from '+money(Math.min(...snacks.map(item=>item[1])))}. No booking fee.</small>
+  </div>`;
+}
 function ticketsPage(){
   return `<p>Choose up to 8 tickets. ${films[draft.film].rating==='15'?'Age 15 and over only.':''}</p>
-    ${counters('fares')}${membershipChoice()}`;
+    ${priceBreakdown()}${counters('fares')}${membershipChoice()}`;
 }
 function membershipChoice(){
   return signedIn?`<label class="checkbox tint"><input type="checkbox" id="discount" ${draft.member?'checked':''}>Apply 20% member discount</label>`:
@@ -471,3 +483,9 @@ dialog.addEventListener('change',e=>{
 renderBar();
 renderFeature();
 renderFilms();
+
+// Start each comparison at the same point, with a future screening of Orbit.
+if(previewBooking){
+  const orbit = films.findIndex(film => film.id==='orbit');
+  startBooking(orbit,false,screenings(orbit,day,venue)[1].time);
+}

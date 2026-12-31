@@ -38,78 +38,115 @@ test('page slides, blue underline and history use clean URLs', async ({ page }) 
     });
   });
   await page.goto('/');
-  await page.locator('.chapters a[href="./skills"]').click();
-  await expect(page).toHaveURL(/\/skills$/);
-  await page.waitForFunction(() => window.steps === '3' && !document.documentElement.dataset.steps);
+  await page.locator('header a[href="./experience"]').click();
+  await expect(page).toHaveURL(/\/experience$/);
+  await page.waitForFunction(() => window.steps === '4' && !document.documentElement.dataset.steps);
   expect(await page.evaluate(() => window.animations)).toContain('page-slide');
   await page.locator('header a[href="./projects"]').click();
   await expect(page).toHaveURL(/\/projects$/);
-  await page.waitForFunction(() => window.steps === '2' && !document.documentElement.dataset.steps);
+  await page.waitForFunction(() => window.steps === '3' && !document.documentElement.dataset.steps);
   expect(await page.evaluate(() => window.animations)).toContain('nav-slide');
   await page.goBack();
-  await expect(page).toHaveURL(/\/skills$/);
+  await expect(page).toHaveURL(/\/experience$/);
+});
+
+test('Skills and Experience keep their positions and neighbours during navigation', async ({page}) => {
+  await page.setViewportSize({width:390, height:844});
+  await page.addInitScript(() => {
+    if (window !== top) return;
+    addEventListener('pagereveal', event => {
+      event.viewTransition?.ready.then(() => {
+        const root = document.documentElement;
+        const line = getComputedStyle(root, '::view-transition-image-pair(nav-line)');
+        window.firstSlideFrame = {
+          shift: new DOMMatrix(line.transform).m41,
+          steps: root.dataset.steps,
+          labels: getComputedStyle(document.querySelector('.page-arrows span')).opacity
+        };
+      });
+    });
+  });
+  await page.goto('/skills');
+  const tabs = page.locator('header nav a:not(.download)');
+  const arrows = page.locator('.page-arrows a');
+  const positions = () => tabs.evaluateAll(links => links.map(a => a.getBoundingClientRect().left));
+  const start = await positions();
+  for (const [selector, path, neighbours, shift] of [
+    ['header a[href="./experience"]', '/experience', ['Skills','Home'], start[2] - start[3]],
+    ['.page-arrows [rel=prev]', '/skills', ['Case Studies','Experience'], start[3] - start[2]],
+    ['.page-arrows [rel=next]', '/experience', ['Skills','Home'], start[2] - start[3]]
+  ]) {
+    await page.locator(selector).click();
+    await expect(page).toHaveURL(path);
+    await page.waitForFunction(() => window.firstSlideFrame && !document.documentElement.dataset.steps);
+    const frame = await page.evaluate(() => window.firstSlideFrame);
+    expect(frame.steps).toBe('1');
+    expect(frame.shift).toBeCloseTo(shift, 0);
+    expect(frame.labels).toBe('0');
+    expect(await positions()).toEqual(start);
+    await expect(tabs).toHaveText(['Projects','Case Studies','Skills','Experience']);
+    await expect(page.locator('header nav [aria-current]')).toHaveAttribute('href', '.' + path);
+    await expect(arrows).toHaveText(neighbours);
+    await expect(arrows.first().locator('span')).toHaveCSS('opacity','1');
+  }
 });
 
 for (const width of [390, 1440]) {
   test('portfolio controls at ' + width + 'px', async ({ page }) => {
     await page.setViewportSize({width, height: 844});
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const route of ['/', '/projects', '/experience', '/skills']) {
+    for (const route of ['/', '/projects', '/case-studies', '/skills', '/experience']) {
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route).toBe(true);
       await expect(page.locator('h1')).toBeVisible();
     }
-    await expect(page.locator('.film')).toHaveCount(6);
-    for (const film of await page.locator('.film').all()) {
-      await expect(film).toHaveAttribute('data-step', '0');
-      for (let step = 1; step <= 5; step++) {
-        await film.getByRole('button', {name:/^Next step/}).click();
-        await expect(film).toHaveAttribute('data-step', String(step));
-        await expect(film.locator('.current')).toHaveCount(1);
-        expect(await film.evaluate(node => node.getAnimations({subtree:true}).length)).toBe(0);
-      }
-      await film.getByText('Replay').click();
-      await expect(film).toHaveAttribute('data-step', '0');
-    }
-    await page.locator('.page-arrows [rel=prev]').click();
     await expect(page.locator('#history-tab')).toHaveAttribute('aria-selected', 'true');
-    await page.locator('#bloomsbury a[href="#case-studies"]').click();
-    await expect(page.locator('#studies-tab')).toBeFocused();
+    await page.locator('#bloomsbury a[href="./case-studies"]').click();
+    await expect(page).toHaveURL(/\/case-studies$/);
     await expect(page.locator('#case-studies h2')).toBeInViewport();
     await page.goBack();
     await expect(page.locator('#history')).toBeVisible();
     await page.locator('#history-tab').press('ArrowRight');
     await expect(page.locator('#education')).toBeVisible();
     await page.locator('#education-tab').press('ArrowRight');
-    await expect(page).toHaveURL(/experience#case-studies$/);
-    await expect(page.locator('.study')).toHaveCount(6);
+    await expect(page.locator('#professional-development')).toBeVisible();
+    await expect(page.locator('#credentials')).toBeEmpty();
+    await page.locator('#development-tab').press('ArrowRight');
+    await expect(page.locator('#history')).toBeVisible();
+    await expect(page.locator('.study')).toHaveCount(0);
+    await page.goto('/case-studies');
+    expect(await page.locator('.study').evaluateAll(rows => rows.map(row => row.id))).toEqual(
+      ['study-01','study-04','study-02','study-03','study-05','study-06','study-07']);
+    await expect(page.locator('.study')).toHaveCount(7);
     for (const study of await page.locator('.study').all()) {
-      await study.getByRole('button').click();
+      await study.locator('.role-toggle').click();
       await expect(study.locator('h3')).toHaveText(['The challenge', 'My approach', 'The outcome']);
       await expect(study.locator('.study-copy')).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      await study.getByRole('button').click();
+      await study.locator('.role-toggle').click();
     }
-    await page.locator('#studies-tab').press('ArrowRight');
-    await expect(page.locator('#history')).toBeVisible();
-    await page.goBack();
-    await expect(page.locator('#case-studies')).toBeVisible();
-    await page.goto('/experience#study-05');
+    await page.locator('.toggle-all').press('Enter');
+    await expect(page.locator('.study button[aria-expanded=true]')).toHaveCount(7);
+    await page.locator('.toggle-all').press('Space');
+    await expect(page.locator('.study button[aria-expanded=true]')).toHaveCount(0);
+    await page.goto('/experience.html?from=cv#study-05');
+    await expect(page).toHaveURL(/case-studies\?from=cv#study-05$/);
     await expect(page.locator('#study-05 button')).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('#study-05 a')).toHaveAttribute('href', /academic-integrity/);
     await page.goto('/experience.html#funding');
     await expect(page).toHaveURL(/\/experience#funding$/);
     await expect(page.locator('#funding button')).toHaveAttribute('aria-expanded', 'true');
     await page.goto('/projects');
-    await expect(page.locator('.project')).toHaveCount(6);
+    expect(await page.locator('.project').evaluateAll(rows => rows.map(row => row.id))).toEqual(
+      ['heartstone','picturehouse','altitude','netflix','clearcare','veloce']);
     await page.selectOption('.skill-filter select', 'Plain English');
     await expect(page.locator('.project:visible')).toHaveCount(1);
     const opener = page.locator('.clearcare .project-open');
     await opener.click();
-    await expect(page.locator('dialog #overview p')).toHaveCount(2);
-    await page.locator('#tab-technical').click();
-    await expect(page.locator('#technical')).toBeVisible();
+    await expect(page.locator('dialog #challenge dt')).toHaveCount(3);
+    await page.locator('#tab-evaluation').click();
+    await expect(page.locator('#evaluation')).toBeVisible();
     await expect(page.locator('dialog .launch')).toHaveAttribute('href', './ClearCare/');
     await page.keyboard.press('Escape');
     await expect(opener).toBeFocused();
@@ -145,34 +182,252 @@ test('Véloce loads the model and a separate part', async ({page}) => {
   await expect(page.locator('#total')).toHaveText('£152,800', {timeout: 15000});
 });
 
-test('skills demos pause on request and when out of view', async ({page}) => {
+test('competencies link to the right studies, concept dialogs and experience sections', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/skills');
-  const first = page.locator('.bank .film');
-  const next = page.locator('.journey .film');
-  await first.getByText('Pause').click();
-  await page.locator('.journey .stage').evaluate(node => node.scrollIntoView({block:'center',behavior:'instant'}));
-  await expect(next).toHaveAttribute('data-step','1');
-  await expect(first).toHaveAttribute('data-step','0');
-  await first.getByText('Resume').click();
-  await expect(first).toHaveAttribute('data-step','1');
-  await expect(next).toHaveAttribute('data-step','1');
-  await first.getByText('Replay').click();
-  await expect(first).toHaveAttribute('data-step','0');
+  await expect(page.getByRole('heading', {level:1})).toHaveText('Professional Skills');
+  const groups = page.locator('.skill-group');
+  await expect(groups.locator('h2')).toHaveText([
+    'Interpersonal & Leadership', 'Strategy & Delivery', 'Customer & Analytical Thinking'
+  ]);
+  for (const group of await groups.all()) await expect(group.locator('.competency')).toHaveCount(4);
+  const skills = page.locator('.competency');
+  await expect(skills.locator('h3')).toHaveText([
+    'Communication', 'Stakeholder Management', 'Cross-functional Collaboration', 'Influencing & Persuasion',
+    'Project Management', 'Prioritisation', 'Requirements Gathering', 'Business Process Improvement',
+    'Customer Centricity', 'Evidence-based Decision-making', 'Performance Measurement', 'Innovation & Problem-Solving'
+  ]);
+  const expected = [
+    ['study-05','study-06'], ['study-04','study-01'], ['study-01','study-04'], ['study-03','study-01'],
+    ['study-04'], ['study-04','bloomsbury'], ['study-03','study-06'], ['study-02','study-07'],
+    ['study-06','study-03','heartstone','altitude'], ['study-01'], ['study-01'], ['study-02','study-07','study-03']
+  ];
+  await expect(skills.locator('.related-projects a')).toHaveText(['Heartstone Banking', 'Altitude']);
+  await expect(page.locator('#toolkit h3')).toHaveCount(5);
+  await expect(page.locator('#toolkit li')).toHaveCount(25);
+  for (const [i, ids] of expected.entries()) {
+    const card = skills.nth(i);
+    await expect(card.locator('a')).toHaveCount(ids.length);
+    for (const [j, id] of ids.entries()) {
+      const link = card.locator('a').nth(j);
+      await expect(link).toBeVisible();
+      await link.click();
+      await expect(page.locator('#' + id)).toBeVisible();
+      if (['heartstone','altitude'].includes(id)) {
+        await expect(page.locator('dialog #project-name')).toHaveText(await page.locator('#' + id + ' h3').innerText());
+      } else {
+        await expect(page.locator('#' + id + ' .role-toggle')).toHaveAttribute('aria-expanded','true');
+      }
+      await page.goto('/skills');
+    }
+  }
 });
 
-test('the blog animation loops and keeps Pause available on its final frame', async ({page}) => {
+for (const width of [320, 1280]) {
+  test('Funding Hero walkthrough, keyboard and reduced motion at ' + width, async ({page}) => {
+    await page.setViewportSize({width, height:820});
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.goto('/experience#funding');
+    await page.locator('#funding .text-link').click();
+    await expect(page).toHaveURL('/case-studies#study-07');
+    const flow = page.locator('.workflow');
+    await expect(flow).toContainText('Human review is a proposed safeguard');
+    await expect(flow.locator('.flow-play')).toHaveText('Play workflow');
+    const radios = flow.getByRole('radio');
+    await expect(radios).toHaveCount(4);
+    const endings = ['Outline attached','Scheduled','Reply sent','Checklist shared'];
+    for (let i = 0; i < 4; i++) {
+      if (i) await radios.nth(i - 1).press('ArrowRight');
+      await expect(radios.nth(i)).toBeChecked();
+      for (let j = 0; j < 6; j++) {
+        if (j) await flow.locator('.flow-next').press('Enter');
+        await expect(flow.locator('.flow-steps button').nth(j)).toHaveAttribute('aria-current','step');
+        if (j === 3) await expect(flow.locator('.flow-stage')).toContainText('Human review');
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      }
+      await expect(flow.locator('.flow-sample')).toContainText(endings[i]);
+      await flow.locator('.flow-back').press('Space');
+      await expect(flow.locator('.flow-stage')).toContainText('05');
+      await flow.locator('.flow-steps button').nth(1).click();
+      await expect(flow.locator('.flow-stage')).toContainText('02');
+    }
+    expect(await flow.evaluate(el => el.getAnimations({subtree:true}).length)).toBe(0);
+  });
+}
+
+test('workflow advances only while visible, with manual pause and resume', async ({page}) => {
   await page.clock.install();
-  await page.goto('/skills#writing');
-  const film = page.locator('.writing .film');
-  await film.scrollIntoViewIfNeeded();
-  await expect(film.locator('.byline')).toContainText('Stella Cottrell');
-  await expect(page.locator('.writing .support a')).toHaveAttribute('href','https://www.skillsforstudy.com/blog');
-  await expect(film.locator('figcaption a')).toHaveAttribute('href',
-    'https://www.skillsforstudy.com/blog/recognising-and-managing-stress-student');
-  await expect(film).toHaveAttribute('data-step','1');
-  await page.clock.runFor(12000);
-  await expect(film).toHaveAttribute('data-step','5');
-  await expect(film.getByRole('button',{name:/^Pause/})).toBeVisible();
-  await page.clock.runFor(3000);
-  await expect(film).toHaveAttribute('data-step','0');
+  await page.goto('/case-studies#study-07');
+  const flow = page.locator('.workflow');
+  const stage = flow.locator('.flow-stage');
+  await flow.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
+  await expect(flow.locator('.flow-preview')).toBeInViewport();
+  await page.clock.runFor(5300);
+  await expect(stage).toContainText('02');
+  await flow.locator('.flow-play').click();
+  await page.clock.runFor(5500);
+  await expect(stage).toContainText('02');
+  await flow.locator('.flow-play').click();
+  await page.clock.runFor(5100);
+  await expect(stage).toContainText('03');
+  await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
+  await expect(flow.locator('.flow-preview')).not.toBeInViewport();
+  await page.clock.runFor(5500);
+  await expect(stage).toContainText('03');
+});
+
+test('each project pairs a four-tab concept case study with its own demo', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/projects');
+  const dialog = page.getByRole('dialog');
+  for (const card of await page.locator('.project').all()) {
+    const opener = card.locator('.project-open');
+    await opener.click();
+    await expect(dialog.locator('#project-name')).toHaveText(await card.locator('h3').innerText());
+    const pricing = await card.evaluate(node => node.classList.contains('picturehouse'));
+    const names = pricing ? ['Backlog', 'A/B test', 'GA4 plan', 'Dashboard'] : ['Challenge', 'Design', 'Evaluation', 'Roadmap'];
+    await expect(dialog.locator('#case-context')).toContainText(pricing ? 'Fictional data' : 'No measured results');
+    await expect(dialog.getByRole('tab')).toHaveText(names);
+    for (const [i, name] of names.entries()) {
+      const tab = dialog.getByRole('tab', {name, exact:true});
+      await expect(tab).toHaveAttribute('aria-selected','true');
+      const panel = dialog.getByRole('tabpanel', {name, exact:true});
+      await expect(panel).toBeVisible();
+      if (!pricing) await expect(panel.locator('dd')).toHaveCount([3,2,2,3][i]);
+      await expect(dialog.locator('.launch')).toHaveAttribute('href', await card.locator('a').getAttribute('href'));
+      await tab.press('ArrowRight');
+    }
+    await page.keyboard.press('Escape');
+    await expect(opener).toBeFocused();
+  }
+});
+
+test('Picturehouse pricing previews use the same screening, fares and totals', async ({page}) => {
+  await page.goto('/projects');
+  await page.locator('.picturehouse .project-open').click();
+  await page.getByRole('tab', {name:'A/B test'}).click();
+  let screening;
+  for (const variant of ['control','early']) {
+    const preview = page.waitForEvent('popup');
+    await page.locator('.cro-previews a[href$="' + variant + '"]').click();
+    const demo = await preview;
+    await expect(demo.locator('#heading')).toHaveText('Choose tickets');
+    const summary = await demo.locator('.summary').innerText();
+    if (variant === 'control') screening = summary;
+    expect(summary).toBe(screening);
+    await demo.getByRole('button',{name:'Add Adult'}).click();
+    await expect(demo.locator('.checkout strong')).toHaveText('£29.00');
+    const breakdown = demo.locator('.price-breakdown');
+    if (variant === 'early') {
+      await expect(breakdown).toContainText('£29.00');
+      await expect(breakdown).toContainText('£23.20');
+      await expect(breakdown).toContainText('£2.25');
+    } else await expect(breakdown).toHaveCount(0);
+    await demo.locator('[data-action="continue"]').click();
+    await expect(demo.locator('#heading')).toHaveText('Choose seats');
+    await demo.close();
+  }
+});
+
+test('Picturehouse funnel recalculates fictional KPIs by device', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/projects');
+  await page.locator('.picturehouse .project-open').click();
+  await page.getByRole('tab', {name:'Dashboard'}).click();
+  const dashboard = page.locator('.cro-dashboard');
+  const rows = dashboard.locator('tbody tr');
+  await expect(rows.nth(4).locator('td')).toHaveText(['4,000','4,250']);
+  await expect(rows.nth(5).locator('td')).toHaveText(['40.0%','42.5%']);
+  await expect(rows.nth(6).locator('td')).toHaveText(['20.0%','16.7%']);
+  await expect(rows.nth(7).locator('td')).toHaveText(['£9.60','£9.95']);
+  for (const [device, delta] of [['mobile','+3.00'],['desktop','+1.75'],['all','+2.50']]) {
+    await dashboard.locator('select').selectOption(device);
+    await expect(dashboard.getByRole('status')).toContainText(delta + ' percentage points');
+  }
+  await page.setViewportSize({width:320,height:568});
+  for (const tab of await page.getByRole('tab').all()) {
+    await tab.click();
+    expect(await page.getByRole('tabpanel').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await expect(page.locator('dialog .launch')).toBeInViewport();
+  }
+});
+
+test('all portfolio routes, arrows, downloads and homepage links', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const pages = ['/', '/projects', '/case-studies', '/skills', '/experience'];
+  for (const [index, route] of pages.entries()) {
+    await page.goto(route);
+    const header = page.locator('header');
+    await expect(header.locator('[aria-current]')).toHaveAttribute('href', '.' + route);
+    await expect(header.locator('nav a:not(.download)')).toHaveText(['Projects','Case Studies','Skills','Experience']);
+    const download = page.waitForEvent('download');
+    await header.locator('.download').click();
+    expect((await download).suggestedFilename()).toMatch(/\.pdf$/);
+    const links = [
+      ...pages.map(path => ['header a[href=".' + path + '"]', path]),
+      ['.page-arrows [rel=prev]', pages.at(index - 1)],
+      ['.page-arrows [rel=next]', pages[(index + 1) % pages.length]]
+    ];
+    for (const [selector, path] of links) {
+      await page.locator(selector).press('Enter');
+      await expect(page).toHaveURL(path);
+      if (path !== route) await page.goto(route);
+    }
+  }
+  await page.goto('/');
+  for (const link of await page.locator('.featured-grid a,.project-strip a').all()) {
+    const target = await link.getAttribute('href');
+    await link.click();
+    await expect(page).toHaveURL(target.slice(1));
+    const section = page.locator('#' + target.split('#')[1]);
+    await expect(section).toBeInViewport();
+    if (target.includes('#study-')) {
+      await expect(section.locator('.role-toggle')).toHaveAttribute('aria-expanded','true');
+    } else {
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await expect(page.locator('dialog #project-name')).toHaveText(await section.locator('h3').innerText());
+      await page.keyboard.press('Escape');
+      await expect(section.locator('.project-open')).toBeFocused();
+      await expect(page).toHaveURL('/projects');
+    }
+    await page.goto('/');
+  }
+});
+
+test('mobile navigation and legacy bookmarks reach the correct sections', async ({page}) => {
+  await page.setViewportSize({width:320, height:640});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/index.html#projects');
+  await expect(page).toHaveURL('/projects#projects');
+  for (const path of ['case-studies', 'skills', 'experience', 'projects', '']) {
+    await page.locator('header a[href="./' + path + '"]').click();
+    await expect(page).toHaveURL('/' + path);
+    await expect(page.locator('header [aria-current]')).toBeInViewport();
+  }
+  await page.goto('/experience#case-studies');
+  await expect(page).toHaveURL('/case-studies');
+  await page.goto('/experience#overview');
+  await expect(page.locator('#education')).toBeVisible();
+  await page.goto('/experience#content');
+  await expect(page).toHaveURL('/skills#content');
+  await page.goto('/experience#professional-development');
+  await expect(page.locator('#professional-development')).toBeVisible();
+  await page.locator('.learning a').click();
+  await expect(page.locator('dialog #project-name')).toHaveText('Picturehouse');
+});
+
+test('native disclosures and demo links remain available without scripts', async ({browser, baseURL}) => {
+  const page = await browser.newPage({javaScriptEnabled:false, baseURL});
+  try {
+    await page.goto('/case-studies');
+    await expect(page.locator('.study summary')).toHaveCount(7);
+    await page.locator('.study summary').first().press('Enter');
+    await expect(page.locator('.study-copy').first()).toBeVisible();
+    await page.goto('/experience');
+    await expect(page.locator('.career-panel:visible')).toHaveCount(3);
+    await page.goto('/projects');
+    await expect(page.locator('.project-info a:visible')).toHaveCount(6);
+  } finally {
+    await page.close();
+  }
 });

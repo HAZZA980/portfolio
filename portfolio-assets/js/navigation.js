@@ -5,7 +5,7 @@
     return;
   }
 
-  const pages = ['', 'projects', 'experience', 'skills'];
+  const pages = ['', 'projects', 'case-studies', 'skills', 'experience'];
   const localFiles = location.protocol === 'file:';
   const directory = new URL('./', location.href);
   const root = document.documentElement;
@@ -21,12 +21,37 @@
     return './' + (localFiles ? (pages[index] || 'index') + '.html' : pages[index]);
   }
 
+  // Use the slide order for the header and both neighbours, even when the
+  // browser restores a page with an earlier version of the navigation.
+  function syncNavigation() {
+    const current = position(location.href);
+    const nav = document.querySelector('header nav');
+    if (!nav || current < 0) return;
+    const tabs = [...nav.querySelectorAll('a:not([download])')];
+    const links = pages.map((_, i) => tabs.find(link => position(link.href) === i));
+    if (links.slice(1).some(link => !link)) return;
+    for (let i = 1; i < pages.length; i++) {
+      const tab = links[i];
+      const slot = nav.children[i - 1];
+      if (slot !== tab) nav.insertBefore(tab, slot);
+    }
+    for (const arrow of document.querySelectorAll('.page-arrows a')) {
+      const previous = arrow.rel === 'prev';
+      const index = (current + (previous ? -1 : 1) + pages.length) % pages.length;
+      const name = index === 0 ? 'Home' : links[index].textContent.trim();
+      arrow.setAttribute('href', pagePath(index));
+      arrow.setAttribute('aria-label', (previous ? 'Previous' : 'Next') + ' page, ' + name);
+      arrow.title = name;
+      arrow.querySelector('span').textContent = name;
+    }
+  }
+
   if (localFiles) {
     // A file browser needs explicit filenames for pages and demo directories.
     document.addEventListener('DOMContentLoaded', () => {
       for (const link of document.querySelectorAll('a[href^="./"]')) {
         if (link.pathname.endsWith('/')) link.pathname += 'index.html';
-        else if (position(link.href) > 0) link.pathname += '.html';
+        else if (position(link.href) > 0 && !link.pathname.endsWith('.html')) link.pathname += '.html';
       }
     });
   } else if (location.pathname.endsWith('.html')) {
@@ -34,6 +59,11 @@
     const index = position(location.href);
     if (index >= 0) history.replaceState(history.state, '', pagePath(index) + location.search + location.hash);
   }
+
+  document.addEventListener('DOMContentLoaded', syncNavigation);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) syncNavigation();
+  });
 
   function preview(index, step) {
     const frame = document.createElement('iframe');
@@ -52,7 +82,9 @@
   function alignUnderline(from, to) {
     // Native transitions show the incoming header. The fallback keeps the
     // outgoing one, so measure both endpoints relative to the visible link.
-    const current = document.querySelector('header nav [aria-current]').getBoundingClientRect();
+    const active = document.querySelector('header nav [aria-current]');
+    if (!active) return;
+    const current = active.getBoundingClientRect();
     function transform(index) {
       const link = [...document.querySelectorAll('header nav a')].find(a => position(a.href) === index);
       const {left, width} = link.getBoundingClientRect();
@@ -67,10 +99,8 @@
     const direction = Math.sign(distance);
     const count = Math.abs(distance);
     root.dataset.steps = count;
-    // Single steps to or from Home carry the header with the page. On longer
-    // trips, reveal one stationary header as the edge of Home passes it.
+    // The wordmark represents Home and has no underline.
     if (from > 0 && to > 0) root.dataset.header = 'fixed';
-    else if (count > 1) root.dataset.header = from === 0 ? 'enter' : 'exit';
     // Fallback elements have different widths, but move by the same viewport distance.
     const stride = transition ? direction * 100 + '%' : direction * root.clientWidth + 'px';
     root.style.setProperty('--stride', stride);
@@ -82,14 +112,6 @@
       if (transition && step === count) break;
       frames.push(preview(step === count ? to : from + step * direction, step));
     }
-    // The fallback runs on Home, which has no header of its own. A clipped
-    // destination preview also works when local files cannot share their DOM.
-    if (!transition && root.dataset.header === 'enter') {
-      const mast = preview(to, 0);
-      mast.className = 'header-preview';
-      frames.push(mast);
-    }
-
     const events = new AbortController();
     const {signal} = events;
     let timeout;
@@ -123,8 +145,10 @@
       const align = () => {
         if (!signal.aborted) alignUnderline(from, to);
       };
+      // The first transition frame must already have the outgoing tab's
+      // position. Waiting for ready can flash the destination underline first.
+      align();
       if (transition) transition.ready.then(align, () => {});
-      else align();
       window.addEventListener('resize', align, {signal});
     }
 
@@ -148,8 +172,8 @@
   const wrapKey = 'portfolio.arrow.' + directory.pathname;
   if (native) {
     window.addEventListener('pagereveal', event => {
-      // Only the end arrows take a shortcut. A normal Home / Skills link
-      // should always show Projects and Experience in between.
+      // Only the end arrows take a shortcut. A normal Home / Experience link
+      // should always show Projects, Case Studies and Skills in between.
       let wrap = false;
       try {
         wrap = sessionStorage.getItem(wrapKey) === location.href;

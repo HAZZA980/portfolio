@@ -57,7 +57,7 @@ with ZipFile('Harry-Pape-Portfolio.zip') as z:
                     continue
                 parsed = urlsplit(dest[len(prefix):])
                 target = unquote(parsed.path)
-                if target in ('projects', 'experience', 'skills'):
+                if target in ('projects', 'case-studies', 'experience', 'skills'):
                     target += '.html'
                 elif target + 'index.html' in names:
                     target += 'index.html'
@@ -74,9 +74,9 @@ with ZipFile('Harry-Pape-Portfolio.zip') as z:
     assert not any('netflix' in name.lower() or '-case.html' in name for name in names)
     home = z.read('index.html').decode()
     assert 'netflix' not in home.lower()
-    assert '<header' not in home and 'class="reel"' in home
-    routes = ['./', './projects', './experience', './skills']
-    for i, page in enumerate(['index.html', 'projects.html', 'experience.html', 'skills.html']):
+    assert '<header' in home and 'class="reel"' in home
+    routes = ['./', './projects', './case-studies', './skills', './experience']
+    for i, page in enumerate(['index.html', 'projects.html', 'case-studies.html', 'skills.html', 'experience.html']):
         assert docs[page].arrows == {'prev': routes[i-1], 'next': routes[(i+1) % len(routes)]}, page
         assert not any(urlsplit(url).path.endswith('.html') for url in docs[page].urls)
         if i:
@@ -84,8 +84,10 @@ with ZipFile('Harry-Pape-Portfolio.zip') as z:
             assert set(routes) <= set(docs[page].urls)
     experience = z.read('experience.html').decode()
     assert re.findall(r'<a id="[^"]+-tab" href="#([^"]+)" aria-controls="\1">([^<]+)</a>', experience) == [
-        ('history', 'Work history'), ('education', 'Education')]
-    assert re.findall(r'<section id="([^"]+)" class="history career-panel">', experience) == ['history', 'education']
+        ('history', 'Professional Experience'), ('education', 'Education'),
+        ('professional-development', 'Professional Development')]
+    assert re.findall(r'<section id="([^"]+)" class="history career-panel">', experience) == ['history', 'education', 'professional-development']
+    assert 'class="study"' not in experience and z.read('case-studies.html').count(b'class="study"') == 7
     projects = z.read('projects.html').decode()
     assert 'netflix' not in projects.lower()
     assert projects.count('class="project ') == 5
@@ -102,27 +104,33 @@ with ZipFile('Harry-Pape-Portfolio.zip') as z:
     for gallery, count in [(Path('projects.html').read_text(), 'six'), (projects, 'five')]:
         assert f'across {count} industries' in gallery
         assert gallery.count('role="tabpanel"') == gallery.count('role="tab"') == 4
-        assert re.findall(r'role="tab"[^>]*>([^<]+)</button>', gallery) == ['Overview', 'Editorial', 'Technical', 'Key features']
+        assert re.findall(r'role="tab"[^>]*>([^<]+)</button>', gallery) == ['Challenge', 'Design', 'Evaluation', 'Roadmap']
         cards = re.findall(r'<article class="project .*?</article>', gallery, re.S)
         assert len(cards) == (6 if count == 'six' else 5)
         for card in cards:
             labels = re.search(r'</h3>\s*<ul class="project-skills".*?>(.*?)</ul>\s*<p ', card, re.S)
             assert labels and len(set(re.findall(r'<li>([^<]+)</li>', labels[1]))) == 3
-            overview = re.search(r'<template>\s*<div class="project-story">(.*?)</div>', card, re.S)
-            assert overview and re.fullmatch(r'\s*(?:<p>[^<]+</p>\s*)+', overview[1])
-            editorial, technical, features = re.findall(r'<dl>(.*?)</dl>', card, re.S)
-            assert '<dt>Accessibility</dt>' in editorial
-            assert re.findall(r'<dt>(.*?)</dt>', technical) == ['Languages', 'Architecture', 'Design patterns']
-            assert '<dd>' in features
+            if 'class="project picturehouse"' in card:
+                assert re.findall(r'data-tab="([^"]+)"', card) == ['Backlog', 'A/B test', 'GA4 plan', 'Dashboard']
+                assert all(f'./Picturehouse/?pricing={v}' in card for v in ('control', 'early'))
+                continue
+            blocks = re.findall(r'<dl>(.*?)</dl>', card, re.S)
+            assert [block.count('<dt>') for block in blocks] == [3, 2, 2, 3]
+            assert all(block.count('<dt>') == block.count('<dd>') for block in blocks)
     for panel_id in re.findall(r'aria-controls="([^"]+)"', projects):
         assert panel_id in docs['projects.html'].ids
-    shell = sum(size for n,size in sizes.items() if n in ('index.html','projects.html','experience.html','skills.html') or
-                n.startswith('portfolio-assets/') and not n.endswith(('.txt','.pdf')))
-    size = shell + sum(sizes[path] for path in (
-        'Heartstone Banking/assets/mark.svg', 'Picturehouse/assets/mark.svg', 'Altitude/assets/mark.svg',
-        'Veloce/assets/v.svg', 'ClearCare/assets/icons/mark.svg', 'ClearCare/assets/illustrations/riverside.svg'))
-    print('Portfolio file bytes, including all covers and illustrations', size)
-    assert size < 1000000
+    # Measure a direct visit to each route with all its lazy images and fonts.
+    for route in routes:
+        page = (route[2:] or 'index') + '.html'
+        assets = {page}
+        for path in [page] + [urlsplit(url).path[2:] for url in links[page] if url.endswith('.css')]:
+            for url in links[path]:
+                asset = unquote(urlsplit(urljoin(path, url)).path)
+                if asset in names and asset.endswith(('.svg','.js','.css','.woff2','.png','.webp','.jpg')):
+                    assets.add(asset)
+        size = sum(sizes[name] for name in assets)
+        print(page, 'bytes including all embedded assets', size)
+        assert size < 1000000
     js_size = sum(len(gzip.compress(z.read(n))) for n in names if n.startswith('portfolio-assets/js/') and n.endswith('.js'))
     print('Portfolio JS gzip bytes', js_size)
     assert js_size < 50000

@@ -7,7 +7,7 @@ import { minify } from 'html-minifier-terser';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const output = 'dist';
-const pages = ['index', 'projects', 'experience', 'skills'];
+const pages = ['index', 'projects', 'case-studies', 'skills', 'experience'];
 const demos = ['Heartstone Banking', 'Picturehouse', 'Netflix', 'Veloce', 'Altitude', 'ClearCare'];
 const read = file => readFileSync(file, 'utf8');
 const options = {
@@ -55,7 +55,7 @@ async function html(file, source) {
 
 async function portfolio() {
   // The navigation listener must run before paint. Keep site.js deferred.
-  const files = ['js/navigation.js', 'js/site.js', 'css/site.css', 'css/home.css', 'css/skills.css', 'js/skills.js'];
+  const files = ['js/navigation.js', 'js/site.js', 'js/credentials.js', 'css/site.css', 'css/home.css', 'css/skills.css', 'css/workflow.css', 'js/workflow.js'];
   const assets = new Map();
   for (const file of files) {
     const path = 'portfolio-assets/' + file;
@@ -119,6 +119,7 @@ for (const dir of ['portfolio-assets', ...demos.map(name => name + '/assets')]) 
     filter: path => {
       const name = basename(path);
       if (name.startsWith('.') || name === 'renders') return false;
+      if (path === join('portfolio-assets', 'scenes')) return false;
       const entry = lstatSync(path);
       return entry.isDirectory() || (entry.isFile() &&
         /(?:\.(?:webp|jpe?g|svg|png|woff2?|ttf|pdf|glb|mp4)|-license\.txt)$/i.test(name));

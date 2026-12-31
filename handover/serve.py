@@ -6,7 +6,7 @@ from pathlib import Path
 class PortfolioHandler(SimpleHTTPRequestHandler):
     def translate_path(self, path):
         target = Path(super().translate_path(path))
-        if target.name in ('projects', 'experience', 'skills') and target.with_suffix('.html').is_file():
+        if target.name in ('projects', 'case-studies', 'experience', 'skills') and target.with_suffix('.html').is_file():
             return str(target.with_suffix('.html'))
         return str(target)
 

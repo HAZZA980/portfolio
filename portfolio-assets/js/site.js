@@ -97,6 +97,83 @@ if (projectDialog?.showModal) {
   const tabs = [...tablist.querySelectorAll('[role=tab]')];
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
 
+  const defaultNames = tabs.map(tab => tab.textContent);
+  const context = projectDialog.querySelector('#case-context');
+  const defaultContext = context.textContent;
+
+  // Fixed fictional cohorts, independent of actual demo interactions.
+  function setupFunnel(dashboard) {
+    const cohorts = {
+      mobile: [
+        {assigned:6000, viewed:5980, seats:3900, checkout:2700, booked:2040, revenue:48960},
+        {assigned:6000, viewed:5980, seats:4080, checkout:2750, booked:2220, revenue:52170}
+      ],
+      desktop: [
+        {assigned:4000, viewed:3990, seats:3100, checkout:2300, booked:1960, revenue:47040},
+        {assigned:4000, viewed:3990, seats:3020, checkout:2350, booked:2030, revenue:47330}
+      ]
+    };
+    cohorts.all = cohorts.mobile.map((arm, i) =>
+      Object.fromEntries(Object.entries(arm).map(([key, n]) => [key, n + cohorts.desktop[i][key]]))
+    );
+    const select = dashboard.querySelector('select');
+    const percent = rate => (100 * rate).toFixed(1) + '%';
+    const points = rate => (rate > 0 ? '+' : '') + (100 * rate).toFixed(2);
+    const conversion = arm => arm.booked / arm.assigned;
+    const abandonment = arm => 1 - arm.booked / arm.checkout;
+    const variance = arm => conversion(arm) * (1 - conversion(arm)) / arm.assigned;
+
+    function draw() {
+      const arms = cohorts[select.value];
+      const [a, b] = arms;
+      const change = conversion(b) - conversion(a);
+      // Unpooled normal approximation for two independent proportions.
+      const margin = 1.96 * Math.sqrt(variance(a) + variance(b));
+      dashboard.querySelector('.cro-result').innerHTML = `
+        <span>Conversion · A ${percent(conversion(a))} → B ${percent(conversion(b))}</span>
+        <strong>${points(change)} percentage points</strong>
+        <span>Approx. 95% confidence interval from ${points(change-margin)} to ${points(change+margin)} points</span>
+        <span>Checkout abandonment · A ${percent(abandonment(a))} → B ${percent(abandonment(b))}</span>`;
+
+      const body = dashboard.querySelector('tbody');
+      body.replaceChildren();
+      function row(label, format, field) {
+        const tr = body.insertRow();
+        const heading = document.createElement('th');
+        heading.scope = 'row';
+        heading.textContent = label;
+        tr.append(heading);
+        arms.forEach(arm => {
+          const cell = tr.insertCell();
+          cell.textContent = format(arm);
+          if (field) {
+            const bar = document.createElement('div');
+            bar.className = 'cro-bar';
+            bar.style.setProperty('--reach', percent(arm[field] / arm.assigned));
+            cell.append(bar);
+          }
+        });
+      }
+      for (const [field, label] of Object.entries({
+        assigned:'Assigned', viewed:'Price view', seats:'Seat map', checkout:'Checkout', booked:'Confirmed'
+      })) row(label, arm => arm[field].toLocaleString('en-GB'), field);
+      row('Conversion', arm => percent(conversion(arm)));
+      row('Checkout abandonment', arm => percent(abandonment(arm)));
+      row('Revenue per visitor', arm => '£' + (arm.revenue / arm.assigned).toFixed(2));
+
+      dashboard.querySelector('.cro-reading').textContent =
+        `In this simulation, ${a.checkout-a.booked} checkout visitors left without booking in A and ${b.checkout-b.booked} in B. ` +
+        'The groups reaching checkout may differ. Lower abandonment could reflect a change in who gets that far, so it cannot establish that unexpected costs caused exits.';
+      dashboard.querySelector('.cro-decision').textContent = {
+        all:'The fictional result meets the proposed rollout rule. Run the real test before changing the default. Check the desktop dip in seat selection and verify that both groups see the correct totals.',
+        mobile:'Mobile shows a larger simulated gain. Treat this segment as exploratory. Test whether people can find the new price summary without scrolling past the ticket controls.',
+        desktop:'Fewer desktop visitors reach the seat map in B and the interval includes zero. Investigate early exits and repeat with a larger sample before deciding on a desktop change.'
+      }[select.value];
+    }
+    select.addEventListener('change', draw);
+    draw();
+  }
+
   function showNotes(index) {
     tabs.forEach((tab, i) => {
       tab.tabIndex = i === index ? 0 : -1;
@@ -131,7 +208,20 @@ if (projectDialog?.showModal) {
       banner.querySelector('img')?.remove();
       banner.prepend(card.querySelector('.photo').cloneNode());
       const notes = card.querySelector('template').content.children;
-      panels.forEach((panel, i) => panel.replaceChildren(notes[i].cloneNode(true)));
+      panels.forEach((panel, i) => {
+        tabs[i].textContent = notes[i].dataset.tab || defaultNames[i];
+        panel.replaceChildren(notes[i].cloneNode(true));
+      });
+      const dashboard = projectDialog.querySelector('.cro-dashboard');
+      context.textContent = dashboard
+        ? 'Fictional data only. This simulation does not report Picturehouse performance.'
+        : defaultContext;
+      if (dashboard) {
+        setupFunnel(dashboard);
+        if (location.protocol === 'file:') {
+          projectDialog.querySelectorAll('.cro-previews a').forEach(link => link.pathname += 'index.html');
+        }
+      }
 
       // The card owns the demo URL, new-tab attributes and accessible name.
       const launch = card.querySelector('a').cloneNode(true);
@@ -143,6 +233,19 @@ if (projectDialog?.showModal) {
       projectDialog.showModal();
     });
   }
+  // Links from Home, Experience and Skills open the matching concept directly.
+  function openLinkedProject() {
+    const card = document.getElementById(location.hash.slice(1));
+    if (!card?.matches('.project') || projectDialog.open) return;
+    card.querySelector('.project-open').click();
+  }
+  openLinkedProject();
+  window.addEventListener('hashchange', openLinkedProject);
+  projectDialog.addEventListener('close', () => {
+    if (document.getElementById(location.hash.slice(1))?.matches('.project')) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
+  });
   projectDialog.querySelector('.project-close').addEventListener('click', () => projectDialog.close());
   projectDialog.addEventListener('click', event => {
     if (event.target === projectDialog) projectDialog.close();
@@ -172,8 +275,6 @@ if (copy) {
   });
 }
 
-const skills = document.querySelector('#skills');
-
 // Keep the supplied <details> controls intact when JavaScript is unavailable.
 function disclosure(item, id, kind) {
   const summary = item.querySelector('summary');
@@ -199,12 +300,8 @@ function disclosure(item, id, kind) {
   return {button, reveal, copy, setOpen};
 }
 
-const career = document.querySelector('.career-tabs');
-if (career) {
-  const tabs = [...career.children];
-  const panels = tabs.map(tab => document.querySelector(tab.hash));
-  const container = document.querySelector('.career-panels');
-  const toggle = document.querySelector('.toggle-all');
+function setupDisclosures(listing) {
+  const toggle = listing.querySelector('.toggle-all');
   function createRow(item) {
     const row = document.createElement('div');
     row.id = item.id;
@@ -218,19 +315,40 @@ if (career) {
     });
     return {id:row.id, ...job};
   }
-  const jobs = [...document.querySelectorAll('#history details')].map(createRow);
-  const studies = [...document.querySelectorAll('#case-studies details')].map(createRow);
-  const allOpen = () => jobs.every(job => !job.reveal.inert);
+  const rows = [...listing.querySelectorAll('details')].map(createRow);
+  const allOpen = () => rows.every(job => !job.reveal.inert);
   function updateToggle() {
     toggle.textContent = allOpen() ? 'Collapse all' : 'Expand all';
   }
   toggle.hidden = false;
   toggle.addEventListener('click', () => {
     const open = !allOpen();
-    jobs.forEach(job => job.setOpen(open));
+    rows.forEach(job => job.setOpen(open));
     updateToggle();
   });
 
+  function openRow(id) {
+    rows.find(row => row.id === id)?.setOpen(true);
+    updateToggle();
+  }
+  updateToggle();
+  return openRow;
+}
+
+const studies = document.querySelector('#case-studies');
+if (studies) {
+  const openRow = setupDisclosures(studies);
+  const openStudy = () => openRow(location.hash.slice(1));
+  openStudy();
+  window.addEventListener('hashchange', openStudy);
+}
+
+const career = document.querySelector('.career-tabs');
+if (career) {
+  const tabs = [...career.children];
+  const panels = tabs.map(tab => document.querySelector(tab.hash));
+  const container = document.querySelector('.career-panels');
+  const openRow = setupDisclosures(document.querySelector('#history'));
   let current = -1;
   let resize, entrance;
   function show(index) {
@@ -262,13 +380,6 @@ if (career) {
     show(index);
     tabs[index].focus({preventScroll:true});
   }
-  const studiesLink = document.querySelector('#bloomsbury a[href="#case-studies"]');
-  studiesLink?.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    activate(tabs.findIndex(tab => tab.hash === studiesLink.hash));
-    career.scrollIntoView({block:'start'});
-  });
   career.style.setProperty('--tab-count', tabs.length);
   career.setAttribute('role', 'tablist');
   tabs.forEach((tab, index) => {
@@ -294,6 +405,10 @@ if (career) {
   });
   function syncLocation() {
     const id = location.hash.slice(1);
+    if (id === 'case-studies' || /^study-0[1-7]$/.test(id)) {
+      location.replace('./case-studies' + pageSuffix + location.search + (id === 'case-studies' ? '' : location.hash));
+      return;
+    }
     // Honour earlier links to the combined experience and skills page.
     if (['skills','development','systems','content','ux'].includes(id)) {
       location.replace('./skills' + pageSuffix + location.search + location.hash);
@@ -303,12 +418,10 @@ if (career) {
       if (current === -1) show(0);
       return;
     }
-    const row = [...jobs, ...studies].find(item => item.id === id);
-    row?.setOpen(true);
+    openRow(id);
     // Keep old #overview bookmarks pointing to Education.
     const target = document.getElementById(id === 'overview' ? 'education' : id);
     show(Math.max(0, panels.indexOf(target?.closest('.career-panel'))));
-    updateToggle();
   }
   syncLocation();
   window.addEventListener('popstate', syncLocation);
@@ -319,7 +432,7 @@ if (career) {
 }
 
 // Resolve the first layout before allowing interactive transitions.
-if (career || skills) {
-  (career || skills).getBoundingClientRect();
+if (career || studies) {
+  (career || studies).getBoundingClientRect();
   document.documentElement.classList.add('ready');
 }
