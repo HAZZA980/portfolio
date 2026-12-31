@@ -349,8 +349,6 @@ if (career) {
   const panels = tabs.map(tab => document.querySelector(tab.hash));
   const container = document.querySelector('.career-panels');
   const openRow = setupDisclosures(document.querySelector('#history'));
-  const courses = document.querySelector('#completed-courses');
-  if (courses) setupDisclosures(courses);
   let current = -1;
   let resize, entrance;
   function show(index) {

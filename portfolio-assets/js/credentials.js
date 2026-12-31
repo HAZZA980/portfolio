@@ -2,7 +2,7 @@
 
 // Set verified to true only after checking the provider record or certificate.
 // Required fields: verified, title, issuer, completedOn (YYYY-MM-DD), category.
-// Optional fields: duration, instructor, logo, image (local paths), verificationUrl (public HTTPS).
+// Certificate stems refer to matching PDF and WebP files in portfolio-assets/credentials.
 const paths = 'Learning paths';
 const management = 'Project & product management';
 const python = 'Machine learning & Python';
@@ -10,7 +10,7 @@ const engineering = 'Data engineering & DevOps';
 const search = 'Search engine optimisation';
 const content = 'Content, UX writing & communication';
 
-// Transcribed from the completed entries in LinkedIn Learning's learning history.
+// Completion records from LinkedIn Learning history and supplied certificates.
 const completedCredentials = [
   {
     verified:true, category:paths, title:'Atlassian Agile Project Management Professional Certificate',
@@ -18,6 +18,21 @@ const completedCredentials = [
     issuer:'Atlassian and LinkedIn', completedOn:'2026-12-29', duration:'7h 51m',
     description:'I learnt to use Kanban boards in Jira to spot where work slows down. For Around the World, I could track each artefact from research to publication and flag overdue reviews before they delay a whole batch.',
     pathUrl:'https://www.linkedin.com/learning/paths/atlassian-agile-project-management-professional-certificate'
+  },
+  {
+    verified:false, category:paths, title:'Aha! Product Management Professional Certificate',
+    subject:'Product Management', certificateImage:'aha-product-management.png',
+    issuer:'Aha! and LinkedIn', completedOn:'2026-10-16', duration:'5h 37m',
+    dateDisputed:true,
+    description:'I learnt how to turn a product strategy into a roadmap by prioritising the problems users need to solve. For the Cite Them Right citation generator, I could test whether guided questions help students avoid common mistakes before adding more source types.',
+    pathUrl:'https://www.linkedin.com/learning/paths/aha-product-management-professional-certificate'
+  },
+  {
+    // The supplied image and earlier PDF disagree on the completion date.
+    verified:false, category:paths, title:'Customer Success Foundations Professional Certificate by ChurnZero',
+    subject:'Customer Success Foundations', certificateImage:'churnzero-customer-success.png',
+    issuer:'ChurnZero and LinkedIn', completedOn:'2026-08-31', duration:'5h 55m',
+    pathUrl:'https://www.linkedin.com/learning/paths/customer-success-foundations-professional-certificate-by-churnzero'
   },
   {
     verified:true, category:paths, title:'Machine Learning with Python Professional Certificate by Anaconda',
@@ -47,10 +62,25 @@ const completedCredentials = [
     description:'I learnt how keyword research reveals the questions people ask in their own words. For Skills for Study, I could use the language students search for to write clearer article titles and headings on topics such as managing exam stress.',
     pathUrl:'https://www.linkedin.com/learning/paths/search-engine-optimization-professional-certificate-by-moz'
   },
+  {
+    verified:true, category:paths, title:'Advance as a Digital Marketing Specialist',
+    subject:'Digital Marketing Specialist', certificate:'digital-marketing-specialist',
+    issuer:'LinkedIn Learning', completedOn:'2026-12-31', duration:'10h 48m',
+    description:'I learnt how to use marketing analytics to compare what people do after they click a link. For Skills for Study, I could compare the proportion of students who start an activity after finding an article through search or an email campaign.',
+    pathUrl:'https://www.linkedin.com/learning/paths/advance-as-a-digital-marketing-specialist'
+  },
+  {
+    // The supplied PNG and learning history show 10 November. The earlier PDF showed 31 December.
+    verified:false, category:paths, title:'Digital Marketing Professional Certificate by Content Marketing Institute',
+    subject:'Digital Marketing', certificateImage:'cmi-digital-marketing.png',
+    issuer:'Content Marketing Institute and LinkedIn', completedOn:'2026-11-10', duration:'8h 22m',
+    description:'I learnt how to adapt the same content for search and email campaigns. For Cite Them Right, I could turn a common referencing question into a searchable guide and use a worked example in an email to invite students to try it themselves.',
+    pathUrl:'https://www.linkedin.com/learning/paths/digital-marketing-professional-certificate-by-content-marketing-institute'
+  },
 
-  {verified:true, category:management, title:'Project Management Foundations (2025)', certificate:'project-management', issuer:'LinkedIn Learning', instructor:'Bonnie Biafore', completedOn:'2026-12-29', duration:'4h 1m'},
-  {verified:true, category:management, title:'Agile Foundations (March 2026)', certificate:'agile-foundations', issuer:'LinkedIn Learning', instructor:'Doug Rose', completedOn:'2026-12-29', duration:'2h'},
-  {verified:true, category:management, title:'Scrum: The Basics', certificate:'scrum-basics', issuer:'LinkedIn Learning', instructor:"Kelley O’Connell", completedOn:'2026-12-29', duration:'1h 10m'},
+  {verified:true, category:management, title:'Project Management Foundations (2025)', id:'project-management', issuer:'LinkedIn Learning', instructor:'Bonnie Biafore', completedOn:'2026-12-29', duration:'4h 1m'},
+  {verified:true, category:management, title:'Agile Foundations (March 2026)', id:'agile-foundations', issuer:'LinkedIn Learning', instructor:'Doug Rose', completedOn:'2026-12-29', duration:'2h'},
+  {verified:true, category:management, title:'Scrum: The Basics', id:'scrum-basics', issuer:'LinkedIn Learning', instructor:"Kelley O’Connell", completedOn:'2026-12-29', duration:'1h 10m'},
   {verified:true, category:management, title:'Agile Project Management with Jira Cloud: 1 Projects, Boards, and Issues', certificate:'jira-cloud-projects', issuer:'LinkedIn Learning', instructor:'Atlassian University', completedOn:'2026-12-29', duration:'1h 13m'},
   {verified:true, category:management, title:'Agile Project Management with Jira Cloud: 2 Lean and Agile Processes', certificate:'jira-cloud-processes', issuer:'LinkedIn Learning', instructor:'Atlassian University', completedOn:'2026-12-29', duration:'1h 11m'},
   {verified:true, category:management, title:'Agile Project Management with Jira Cloud: 3 Advanced Topics', certificate:'jira-cloud-advanced', issuer:'LinkedIn Learning', instructor:'Atlassian University', completedOn:'2026-12-29', duration:'52m'},
@@ -64,13 +94,13 @@ const completedCredentials = [
   {verified:true, category:python, title:'Artificial Intelligence Foundations: Machine Learning', certificate:'ai-foundations-machine-learning', issuer:'LinkedIn Learning', instructor:'Kesha Williams', completedOn:'2026-12-30', duration:'1h 56m'},
   {verified:true, category:python, title:'Machine Learning with Python: Foundations', certificate:'machine-learning-python-foundations', issuer:'LinkedIn Learning', instructor:'Frederick Nwanganga', completedOn:'2026-12-30', duration:'1h 54m'},
   {verified:true, category:python, title:'Machine Learning with Python: Association Rules', certificate:'association-rules', issuer:'LinkedIn Learning', instructor:'Frederick Nwanganga', completedOn:'2026-12-30', duration:'1h 27m'},
-  {verified:true, category:python, title:'Machine Learning with Python: k-Means Clustering', certificate:'k-means-clustering', issuer:'LinkedIn Learning', instructor:'Frederick Nwanganga', completedOn:'2026-12-30', duration:'50m'},
-  {verified:true, category:python, title:'Machine Learning with Python: Logistic Regression', certificate:'logistic-regression', issuer:'LinkedIn Learning', instructor:'Frederick Nwanganga', completedOn:'2026-12-30', duration:'1h 19m'},
+  {verified:true, category:python, title:'Machine Learning with Python: k-Means Clustering', id:'k-means-clustering', issuer:'LinkedIn Learning', instructor:'Frederick Nwanganga', completedOn:'2026-12-30', duration:'50m'},
+  {verified:true, category:python, title:'Machine Learning with Python: Logistic Regression', id:'logistic-regression', issuer:'LinkedIn Learning', instructor:'Frederick Nwanganga', completedOn:'2026-12-30', duration:'1h 19m'},
   {verified:true, category:python, title:'Machine Learning with Python: Decision Trees', certificate:'decision-trees', issuer:'LinkedIn Learning', instructor:'Frederick Nwanganga', completedOn:'2026-12-30', duration:'1h 14m'},
-  {verified:true, category:python, title:'Processing Text with Python Essential Training', certificate:'processing-text-python', issuer:'LinkedIn Learning', instructor:'Kumaran Ponnambalam', completedOn:'2026-12-30', duration:'33m'},
+  {verified:true, category:python, title:'Processing Text with Python Essential Training', id:'processing-text-python', issuer:'LinkedIn Learning', instructor:'Kumaran Ponnambalam', completedOn:'2026-12-30', duration:'33m'},
 
   {verified:true, category:engineering, title:'Intro to Snowflake for Devs, Data Scientists, Data Engineers', certificate:'snowflake-intro', issuer:'LinkedIn Learning', instructor:'Snowflake, Inc', completedOn:'2026-12-30', duration:'5h 27m'},
-  {verified:true, category:engineering, title:'Introduction to Modern Data Engineering with Snowflake', certificate:'snowflake-modern-data-engineering', issuer:'LinkedIn Learning', instructor:'Snowflake, Inc', completedOn:'2026-12-30', duration:'2h 59m'},
+  {verified:true, category:engineering, title:'Introduction to Modern Data Engineering with Snowflake', id:'snowflake-modern-data-engineering', issuer:'LinkedIn Learning', instructor:'Snowflake, Inc', completedOn:'2026-12-30', duration:'2h 59m'},
   {verified:true, category:engineering, title:'Advanced Data Engineering with Snowflake', certificate:'snowflake-advanced', issuer:'LinkedIn Learning', instructor:'Snowflake, Inc', completedOn:'2026-12-30', duration:'2h 19m'},
   {verified:true, category:engineering, title:'DevOps Foundations', certificate:'devops-foundations', issuer:'LinkedIn Learning', instructor:'Ernest Mueller and James Wickett', completedOn:'2026-12-30', duration:'3h 9m'},
   {verified:true, category:engineering, title:'DevOps Foundations: Continuous Delivery/Continuous Integration', certificate:'devops-ci-cd', issuer:'LinkedIn Learning', instructor:'Ernest Mueller and James Wickett', completedOn:'2026-12-30', duration:'1h 54m'},
@@ -85,10 +115,130 @@ const completedCredentials = [
   {verified:true, category:content, title:'Content Creation: Strategy and Tools', certificate:'content-creation-strategy-tools', issuer:'LinkedIn Learning', instructor:'Joanna Yung', completedOn:'2026-12-30', duration:'58m'},
   {verified:true, category:content, title:'Content Strategy in the Age of AI', certificate:'content-strategy-ai', issuer:'LinkedIn Learning', instructor:'Amy Balliett', completedOn:'2026-12-30', duration:'2h 19m'},
   {verified:true, category:content, title:'Communication Foundations', certificate:'communication-foundations', issuer:'LinkedIn Learning', instructor:'Tatiana Kolovou and Brenda Bailey Hughes', completedOn:'2026-12-30', duration:'1h 13m'},
-  {verified:true, category:content, title:'UX Writing Fundamentals: A Comprehensive Guide to UX Writing', certificate:'ux-writing', issuer:'LinkedIn Learning', instructor:'EverCourse', completedOn:'2026-12-29', duration:'59m'}
+  {verified:true, category:content, title:'UX Writing Fundamentals: A Comprehensive Guide to UX Writing', id:'ux-writing', issuer:'LinkedIn Learning', instructor:'EverCourse', completedOn:'2026-12-29', duration:'59m'}
 ];
 
-const disciplines = new Map();
+// Keep dated evidence separate from the selection shown on the page. A curriculum
+// describes a provider's pathway and does not supply individual completion records.
+const byCertificate = new Map(completedCredentials
+  .filter(item => item.certificate || item.certificateImage)
+  .map(item => [item.certificate || item.certificateImage, item]));
+
+const professionalDevelopment = {
+  // Portfolio totals supplied by Harry. Only a selection of courses appears below.
+  coursesCompleted: 82,
+  disciplines: 5,
+  pathways: [
+    {
+      ...byCertificate.get('aha-product-management.png'),
+      provider: 'Aha!', logo: 'aha',
+      summary: 'I learnt to turn customer feedback into product priorities and explain what to tackle first in a roadmap.',
+      skills: ['Product strategy', 'Roadmapping', 'Discovery'],
+      courses: [
+        'Product Management First Steps',
+        'Technical Product Management',
+        'Product Management: Building a Product Strategy',
+        'Product Management: Building a Product Roadmap',
+        'Product Management: Customer Development'
+      ]
+    },
+    {
+      title: 'Career Essentials in Business Analysis by Microsoft and LinkedIn',
+      pathUrl: 'https://www.linkedin.com/learning/paths/career-essentials-in-business-analysis-by-microsoft-and-linkedin',
+      provider: 'Microsoft and LinkedIn', logo: 'microsoft',
+      summary: 'I can map a process, spot bottlenecks and use data to compare the costs and benefits of proposed changes.',
+      skills: ['Process mapping', 'Data analysis', 'Microsoft 365'],
+      courses: [
+        'Business Benefits Realization Foundations',
+        'Business Analysis Foundations: Business Process Modeling',
+        'Modern Project Management in Microsoft 365',
+        'Managing Data with Microsoft 365',
+        'Business Analysis: Essential Tools and Techniques',
+        'Introduction to Business Analysis',
+        'Generative AI for Business Analysts',
+        'Agentic AI for Business Analysis',
+        'The Role of Business Analysis in Data Analytics'
+      ]
+    },
+    {
+      ...byCertificate.get('churnzero-customer-success.png'),
+      provider: 'ChurnZero', logo: 'churnzero',
+      summary: 'Mapping the customer journey helps me spot where new customers get stuck and plan support at those points.',
+      skills: ['Onboarding', 'Journey mapping', 'Retention'],
+      courses: [
+        'Move into a Customer Success Career',
+        'Developing a Service Mindset',
+        'Building Rapport with Customers',
+        'Customer Success Foundations',
+        'Onboard New Customers for Loyalty, Engagement, and Expansion',
+        'Customer Experience: Journey Mapping',
+        'Customer Retention',
+        'Customer Experience Leadership'
+      ]
+    },
+    {
+      title: 'Change Management Professional Certificate by LinkedIn Learning',
+      pathUrl: 'https://www.linkedin.com/learning/paths/change-management-professional-certificate-by-linkedin-learning',
+      provider: 'LinkedIn Learning', logo: 'linkedin',
+      summary: 'I learnt to plan a rollout, explain what will change for each team and measure how well new practices take hold.',
+      skills: ['Planning', 'Communication', 'Adoption'],
+      courses: [
+        'Change Management Foundations',
+        'Change Management: Plan on a Page',
+        'Change Management: Roadmap to Planning',
+        'Change Management: Roadmap to Execution',
+        'Managing Organizational Change for Managers',
+        'Communicating Change in an Enterprise-Wide Transformation',
+        'Implementing Change Effectively',
+        'Driving Measurable, Sustainable Change',
+        'Creating a Culture of Change'
+      ]
+    },
+    {
+      ...byCertificate.get('cmi-digital-marketing.png'),
+      provider: 'Content Marketing Institute', logo: 'cmi',
+      summary: 'I can adapt a message for search, email and social media, then compare which versions lead to sign-ups.',
+      skills: ['Technical SEO', 'Email marketing', 'Conversion'],
+      courses: [
+        'Marketing Foundations',
+        'Content Marketing Foundations',
+        'Technical SEO',
+        "A Beginner's Guide to Email Marketing",
+        'Strategic Content Marketing: Grow Your Reach on Social Media',
+        'Marketing Foundations: Ecommerce',
+        'Marketing Analytics Foundations',
+        'Marketing: Conversion Rate Optimization'
+      ]
+    },
+    {
+      ...byCertificate.get('digital-marketing-specialist'),
+      provider: 'LinkedIn Learning', logo: 'linkedin',
+      summary: 'I learnt to plan campaigns around the questions customers ask as they discover, compare and choose products.',
+      skills: ['Campaigns', 'Customer journeys', 'Analytics'],
+      courses: [
+        'Digital Marketing Foundations',
+        'Marketing Foundations',
+        'SEO Foundations',
+        'Social Media Marketing Foundations',
+        'Content Marketing Foundations',
+        'Email and Newsletter Marketing Foundations',
+        'Marketing Analytics Foundations',
+        'Marketing Foundations: Ecommerce',
+        'Marketing Foundations: Customer Decision Journey'
+      ]
+    }
+  ],
+  additional: [
+    {id:'ux-writing', focus:'UX & accessibility'},
+    {id:'project-management', focus:'Project management'},
+    {id:'agile-foundations', focus:'Agile delivery'},
+    {id:'scrum-basics', focus:'Scrum'},
+    {id:'k-means-clustering', focus:'Data segmentation'},
+    {id:'logistic-regression', focus:'Predictive analytics'},
+    {id:'processing-text-python', focus:'Text processing'},
+    {id:'snowflake-modern-data-engineering', focus:'Data engineering'}
+  ]
+};
 
 function element(tag, text) {
   const node = document.createElement(tag);
@@ -104,21 +254,18 @@ function illustration(path, description) {
   return image;
 }
 
-const certificateDialog = document.getElementById('certificate-dialog');
 const viewer = document.getElementById('certificate-viewer');
 const viewerPage = document.getElementById('viewer-page');
 const zoom = viewer.querySelector('.viewer-zoom');
 
-for (const dialog of [certificateDialog, viewer]) {
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
-  });
-}
+viewer.addEventListener('click', event => {
+  if (event.target === viewer) viewer.close();
+});
 
-function openDocument(file, title) {
-  const base = './portfolio-assets/credentials/' + file;
-  const label = 'LinkedIn Learning certificate of completion for Harry Pape — ' + title;
-  const preview = illustration(base + '.webp', label);
+function openDocument({certificate, certificateImage, title, verified}) {
+  const file = certificateImage || certificate + '.webp';
+  const label = verified ? 'LinkedIn Learning certificate of completion for Harry Pape' : 'Certificate image supplied by Harry Pape';
+  const preview = illustration('./portfolio-assets/credentials/' + file, label + ' — ' + title);
   preview.loading = 'eager';
   viewerPage.replaceChildren(preview);
   zoom.textContent = 'Zoom in';
@@ -136,115 +283,99 @@ zoom.addEventListener('click', () => {
 });
 viewer.addEventListener('close', () => viewerPage.replaceChildren());
 
-function documentButton(title, file, programme = '') {
-  const suffix = programme ? ' (' + programme + ')' : '';
-  const button = element('button', 'See certificate' + suffix);
-  button.className = 'text-link see-certificate';
+function certificateButton(course) {
+  const button = element('button', 'View certificate');
+  button.className = 'see-certificate';
   button.type = 'button';
-  button.setAttribute('aria-label', button.textContent + ' for ' + title);
+  button.setAttribute('aria-label', 'View certificate for ' + course.title);
   button.setAttribute('aria-haspopup', 'dialog');
   button.setAttribute('aria-controls', viewer.id);
   button.addEventListener('click', () => {
     button.focus({preventScroll:true});
-    openDocument(file, title + suffix);
+    openDocument(course);
   });
   return button;
 }
 
-function documentControls({title, certificate}) {
-  if (typeof certificate === 'string') return documentButton(title, certificate);
-  const options = element('div');
-  options.className = 'certificate-options';
-  for (const [programme, file] of Object.entries(certificate)) {
-    options.append(documentButton(title, file, programme));
+function overview({coursesCompleted, pathways, disciplines}) {
+  const stats = element('ul');
+  stats.className = 'learning-stats';
+  for (const [value, label] of [
+    [coursesCompleted, 'Courses completed'],
+    [pathways.length, 'Learning pathways'],
+    [disciplines, 'Core disciplines']
+  ]) {
+    const item = element('li');
+    item.append(element('strong', value), element('span', label));
+    stats.append(item);
   }
-  return options;
+  return stats;
 }
 
-certificateDialog.addEventListener('close', () => {
-  certificateDialog.querySelector('.certificate-actions > :is(.see-certificate,.certificate-options)')?.remove();
-});
-
-function certificateButton(course) {
-  const button = element('button', course.subject || course.title);
-  button.type = 'button';
-  button.setAttribute('aria-haspopup', 'dialog');
-  button.setAttribute('aria-controls', certificateDialog.id);
-  button.addEventListener('click', () => {
-    certificateDialog.querySelector('h2').textContent = course.title;
-    const duration = course.duration?.replaceAll(' ', '\u00a0');
-    certificateDialog.querySelector('.certificate-provider').textContent = [course.issuer, duration].filter(Boolean).join(' ·\u00a0');
-    certificateDialog.querySelector('#certificate-description').textContent = course.description;
-    const source = certificateDialog.querySelector('a');
-    source.hidden = !course.pathUrl;
-    if (course.pathUrl) source.href = course.pathUrl;
-    if (course.certificate) source.before(documentControls(course));
-    button.focus({preventScroll:true});
-    certificateDialog.showModal();
-  });
-  return button;
-}
-
-for (const course of completedCredentials) {
-  const {title, issuer, instructor, completedOn, duration, category, logo, image, verificationUrl} = course;
-  const date = new Date(completedOn);
-  if (course.verified !== true || !title || !issuer || !category || !completedOn || !Number.isFinite(date.getTime()) ||
-      date > new Date() || date.toISOString().slice(0,10) !== completedOn) continue;
-
-  if (!disciplines.has(category)) disciplines.set(category, []);
-  const card = element(category === paths ? 'article' : 'li');
-  card.className = 'credential';
+function pathwayCard(path) {
+  const card = element('article');
+  card.className = 'learning-card';
   const provider = element('p');
-  if (logo) provider.append(illustration(logo, ''));
-  provider.append(instructor ? issuer + ' · ' + instructor : issuer);
-  const heading = element('h4');
-  heading.append(category === paths && course.description ? certificateButton(course) : title);
-  card.append(provider, heading);
-  if (course.certificate) card.append(documentControls(course));
-  if (duration) {
-    const length = element('span', duration);
-    length.className = 'credential-duration';
-    card.append(length);
+  provider.className = 'learning-provider';
+  const logo = illustration('./portfolio-assets/credentials/providers/' + path.logo + '.png', '');
+  logo.width = logo.height = 32;
+  provider.append(logo, path.provider);
+
+  const skills = element('ul');
+  skills.className = 'learning-skills';
+  for (const skill of path.skills) skills.append(element('li', skill));
+
+  const actions = element('div');
+  actions.className = 'learning-actions';
+  if (path.certificate || path.certificateImage) actions.append(certificateButton(path));
+  const link = element('a', 'View curriculum');
+  link.href = path.pathUrl;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', 'View curriculum for ' + path.title + ' (opens in a new tab)');
+  const arrow = element('span', '↗');
+  arrow.setAttribute('aria-hidden', 'true');
+  link.append(arrow);
+  actions.append(link);
+
+  const details = element('details');
+  const summary = element('summary', path.courses.length + ' courses');
+  const context = element('span', ' in ' + path.title);
+  context.className = 'sr';
+  summary.append(context);
+  const courses = element('ol');
+  for (const title of path.courses) courses.append(element('li', title));
+  details.append(summary, courses);
+
+  const body = element('div');
+  body.className = 'learning-body';
+  body.append(provider, element('h4', path.title), element('p', path.summary), skills, actions);
+  card.append(body, details);
+  return card;
+}
+
+function additionalCourses(selection, pathways) {
+  const list = element('ul');
+  list.id = 'additional-courses';
+  const included = new Set(pathways.flatMap(path => path.courses));
+  for (const {id, focus} of selection) {
+    const course = completedCredentials.find(record => record.id === id);
+    if (!course?.verified || included.has(course.title) || !course.completedOn ||
+        !(Date.parse(course.completedOn) <= Date.now())) continue;
+    const item = element('li');
+    item.append(element('span', focus), element('h4', course.title));
+    list.append(item);
+    included.add(course.title);
+    if (list.childElementCount === 8) break;
   }
-  if (image) card.append(illustration(image, 'Certificate for ' + title));
-  if (/^https:\/\//i.test(verificationUrl) && URL.canParse(verificationUrl)) {
-    const link = element('a', 'Verify credential');
-    link.setAttribute('aria-label', 'Verify credential for ' + title);
-    link.href = verificationUrl;
-    card.append(link);
-  }
-  disciplines.get(category).push(card);
+  return list;
 }
 
 const credentials = document.getElementById('credentials');
-if (disciplines.has(paths)) {
-  const grid = element('div');
-  grid.className = 'credential-grid';
-  grid.append(...disciplines.get(paths));
-  credentials.append(element('h3', 'Professional certificates'), grid);
-  disciplines.delete(paths);
-}
-
-if (disciplines.size) {
-  const courses = element('section');
-  courses.id = 'completed-courses';
-  const bar = element('div');
-  bar.className = 'bar';
-  const toggle = element('button', 'Expand all');
-  toggle.className = 'toggle-all';
-  toggle.hidden = true;
-  bar.append(element('h3', 'Completed courses'), toggle);
-  courses.append(bar);
-
-  for (const [category, cards] of disciplines) {
-    const group = element('details');
-    group.id = 'course-group-' + courses.childElementCount;
-    const summary = element('summary');
-    summary.append(element('span', category), element('span', cards.length + (cards.length === 1 ? ' course' : ' courses')));
-    const list = element('ul');
-    list.append(...cards);
-    group.append(summary, list);
-    courses.append(group);
-  }
-  credentials.append(courses);
-}
+const {pathways, additional} = professionalDevelopment;
+const grid = element('div');
+grid.className = 'credential-grid';
+grid.append(...pathways.map(pathwayCard));
+credentials.append(overview(professionalDevelopment), element('h3', 'Featured learning pathways'), grid);
+const extraCourses = additionalCourses(additional, pathways);
+if (extraCourses.childElementCount) credentials.append(element('h3', 'Additional courses'), extraCourses);

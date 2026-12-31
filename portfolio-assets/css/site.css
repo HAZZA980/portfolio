@@ -182,89 +182,110 @@ details[open]>summary:after {content:"−"}
 :is(#bloomsbury,#funding) .text-link {margin:0 0 28px calc(28% + 24px)}
 .history li+li {margin-top:12px}
 .history li::marker {color:var(--blue)}
-#bloomsbury li a,.credential a {color:var(--blue);text-decoration:underline;text-underline-offset:.16em}
+#bloomsbury li a {color:var(--blue);text-decoration:underline;text-underline-offset:.16em}
 .learning {max-width:66ch;padding-block:32px;font-size:1.07rem}
 .learning h3,#credentials h3 {font-size:clamp(1.7rem,2.5vw,2.2rem);margin-bottom:14px}
 .learning a {margin-top:16px}
-#credentials:not(:empty) {padding-top:32px;border-bottom:1px solid var(--rule)}
-.credential-grid {display:grid;margin-bottom:32px;border-top:1px solid var(--ink)}
-.credential {display:grid;gap:10px;overflow-wrap:anywhere}
-.credential-grid .credential {
-  position:relative;
-  grid-template-columns:28% 1fr auto 24px;
-  align-items:center;
-  gap:24px;
-  padding-block:18px;
+#credentials {--gutter:clamp(18px,1.8vw,26px);overflow-wrap:anywhere}
+#credentials ul {list-style:none;margin:0;padding:0;max-width:none}
+#credentials li+li {margin:0}
+#credentials h4 {margin:0}
+#credentials .learning-stats {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
   border-bottom:1px solid var(--rule);
+  padding-block:clamp(20px,2.1vw,32px);
+  margin-bottom:clamp(32px,3.2vw,48px);
 }
-.credential h4 {margin:0;line-height:1.35;letter-spacing:-.015em;text-wrap:pretty}
-.credential-grid h4 {font:400 clamp(1.5rem,2.2vw,2rem)/1.15 var(--serif);letter-spacing:-.035em}
-.credential-grid h4 button {display:block;text-align:left;letter-spacing:inherit}
-.credential-grid h4 button::before {content:"";position:absolute;inset:0}
-.credential-grid h4 button::after {
-  content:"";
-  position:absolute;
-  right:1px;
-  top:50%;
-  transform:translateY(-50%);
-  width:14px;
-  height:14px;
-  color:var(--blue);
-  background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,
-             linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;
+.learning-stats li {display:flex;justify-content:center;align-items:center;gap:16px;font-size:1rem;font-weight:500}
+.learning-stats li+li {border-left:1px solid var(--rule)}
+.learning-stats strong {font:400 clamp(2.625rem,4.4vw,4rem)/.96 var(--serif);color:var(--blue);letter-spacing:-.04em;padding-top:.12em}
+.credential-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--gutter);
+  margin-block:22px clamp(36px,4vw,60px);
 }
-.credential-grid h4 button:focus-visible {outline:none}
-.credential-grid h4 button:focus-visible::before {outline:3px solid var(--blue);outline-offset:3px}
-.credential-grid a {position:relative}
-.credential p {display:flex;align-items:center;gap:12px;font-size:.94rem;color:var(--muted)}
-.credential-grid p {color:var(--ink);font-size:1rem;font-weight:600}
-.credential-duration {width:fit-content;white-space:nowrap;font-size:.9rem;border-radius:6px;background:#e8ebf4;color:#28427b;font-weight:600;padding:2px 8px}
-.credential-grid .credential-duration {padding:0;background:none;color:var(--muted);font-size:.95rem;font-weight:400}
-.see-certificate {font-size:.94rem;white-space:nowrap}
-.certificate-options {display:grid;justify-items:start}
-.credential-grid .see-certificate {z-index:1}
-.credential img {max-width:100%;max-height:220px;object-fit:contain}
-.credential p img {max-width:100px;max-height:32px}
-#completed-courses .bar {padding-bottom:10px}
-#completed-courses h3 {margin-bottom:0}
-#completed-courses :is(.role-toggle,summary) {
-  grid-template-columns:1fr auto 24px;
-  gap:16px;
+.learning-card {display:grid;grid-template-rows:1fr auto;row-gap:0}
+.learning-body,.learning-card details {
+  padding-inline:var(--gutter);
+  border:1px solid var(--rule);
+  background:#fff;
+}
+.learning-body {
+  display:grid;
+  grid-template-rows:auto auto 1fr auto auto;
+  align-items:start;
+  gap:14px;
+  border-radius:14px 14px 0 0;
+  border-bottom:0;
+  padding-block:var(--gutter) 14px;
+}
+/* Align the cards' contents while letting each course list expand independently. */
+@supports (grid-template-rows:subgrid) {
+  .learning-card {grid-row:span 6;grid-template-rows:subgrid}
+  .learning-body {grid-row:span 5;grid-template-rows:subgrid}
+}
+.learning-provider {display:flex;align-items:center;gap:11px;min-height:32px;font-size:.9375rem;line-height:1.3;font-weight:600}
+.learning-provider img {width:32px;height:32px;flex:none;object-fit:contain}
+.learning-card h4 {font:400 clamp(1.625rem,2.05vw,1.95rem)/1.1 var(--serif);letter-spacing:-.035em;text-wrap:pretty}
+.learning-card h4+p {color:var(--muted);line-height:1.5;text-wrap:pretty}
+#credentials .learning-skills {display:flex;align-items:start;flex-wrap:wrap;gap:6px;font-size:.8125rem;line-height:1.4;color:var(--blue);font-weight:500}
+.learning-skills li {padding:4px 8px;background:rgb(33 71 181 / 7%);border-radius:6px}
+.learning-actions {display:flex;align-items:center;flex-wrap:wrap;gap:4px clamp(10px,1.1vw,16px)}
+.learning-actions a,.see-certificate {display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;font-size:.9rem;font-weight:600;color:var(--blue)}
+.learning-actions a span {font-size:1.1em}
+.learning-actions .see-certificate {padding:8px 16px;background:var(--blue);color:white;border-radius:30px}
+.learning-card details {align-self:start;border-top:0;border-radius:0 0 14px 14px}
+#credentials summary {display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:10px 0;border-top:1px solid var(--rule);font-size:.95rem;font-weight:600}
+#credentials summary::after {font-size:1.4rem}
+.learning-card ol {margin:0;padding:0 0 20px 1.55em;font-size:.94rem;line-height:1.45;color:var(--muted)}
+#credentials ol li+li {margin-top:9px}
+#additional-courses {border-block:1px solid var(--ink)}
+#additional-courses li {
+  display:grid;
+  grid-template-columns:23% 1fr;
   align-items:center;
-  font-size:1.1rem;
-  font-weight:600;
-  padding-block:22px;
+  gap:var(--gutter);
+  padding-block:16px;
+  line-height:1.4;
 }
-#completed-courses .role-toggle::before,#completed-courses .role-toggle::after {top:50%}
-#completed-courses :is(.role-toggle,summary) span+span {color:var(--blue);font-size:.93rem}
-#completed-courses .credential {padding-block:16px;gap:5px;border-top:1px solid var(--rule)}
-#completed-courses .credential h4 {grid-row:1;font-size:1.04rem}
-#completed-courses ul {margin:0;padding:0;max-width:none;list-style:none}
-#completed-courses li+li {margin-top:0}
-@media(min-width:736px) {
-  #completed-courses .credential {grid-template-columns:1fr auto;column-gap:28px}
-  #completed-courses .credential-duration {grid-column:2;grid-row:1/3;align-self:center}
-  .credential-grid .credential:has(.see-certificate) {grid-template-columns:28% 1fr auto auto 24px}
-  #completed-courses .credential:has(.see-certificate) {grid-template-columns:1fr auto auto}
-  #completed-courses .credential > :is(.see-certificate,.certificate-options) {grid-column:2;grid-row:1/3;align-self:center}
-  #completed-courses .credential:has(.see-certificate) .credential-duration {grid-column:3}
+#additional-courses li+li {border-top:1px solid var(--rule)}
+#additional-courses span {font-size:.94rem;color:var(--muted)}
+#additional-courses h4 {font-size:1.05rem;font-weight:600;letter-spacing:-.015em}
+@media (min-width:1131px) and (max-width:1210px), (max-width:380px) {
+  .learning-actions .see-certificate {padding-inline:11px}
+  .learning-actions :is(a,button) {font-size:.86rem}
 }
-@media(max-width:735px) {
-  .credential-grid .credential {grid-template-columns:1fr auto;gap:8px 12px;padding-right:30px}
-  .credential-grid p,.credential-grid .credential-duration {font-size:.9rem}
-  .credential-grid h4 {grid-column:1/-1;grid-row:2}
-  .credential-grid h4 button {min-height:0}
-  .credential-grid .see-certificate {grid-column:1/-1;grid-row:3}
-  #completed-courses .credential > :is(.see-certificate,.certificate-options) {order:1}
-  #completed-courses :is(.role-toggle,summary) {grid-template-columns:1fr 24px;gap:4px;padding-block:16px}
-  #completed-courses :is(.role-toggle,summary) span+span {grid-column:1}
+@media (max-width:1130px) {
+  .credential-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(hover:hover) {
-  #completed-courses .role-toggle:hover {color:var(--blue)}
-  .credential-grid h4 button:hover {color:var(--blue)}
+@media (max-width:850px) {
+  .learning-stats li {flex-direction:column;gap:6px;text-align:center;font-size:.9rem;line-height:1.25;padding-inline:6px}
+  #additional-courses li {grid-template-columns:1fr;gap:4px}
 }
-@media(prefers-reduced-motion:no-preference) {
-  .credential-grid h4 button {transition:color .2s}
+@media (max-width:735px) {
+  .credential-grid {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:360px) {
+  .learning-actions .see-certificate {width:100%}
+  .learning-actions {justify-content:center}
+}
+@media (max-width:520px) {
+  .learning-stats li {font-size:clamp(.8rem,3.4vw,.9rem)}
+}
+@media (hover:hover) {
+  .learning-actions .see-certificate:hover {background:var(--ink)}
+  .learning-actions a:hover {text-decoration:underline;text-underline-offset:.2em}
+  #credentials summary:hover {color:var(--blue)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #credentials summary,.see-certificate {transition:color .2s,background-color .2s}
+  @supports (interpolate-size:allow-keywords) {
+    .learning-card details {interpolate-size:allow-keywords}
+    .learning-card details::details-content {height:0;overflow:clip;transition:height .32s var(--ease),content-visibility .32s allow-discrete}
+    .learning-card details[open]::details-content {height:auto}
+  }
 }
 #case-studies {padding-top:0}
 .study :is(summary,.role-toggle) {align-items:center}
@@ -503,7 +524,7 @@ details[open]>summary:after {content:"−"}
 .project-open:focus-visible,.project-close:focus-visible {outline-offset:-5px}
 .list .project-open {top:8px;right:8px}
 html:has(dialog[open]) {overflow:hidden}
-#project-dialog,#certificate-dialog,#certificate-viewer {
+#project-dialog,#certificate-viewer {
   --inset:clamp(20px,4vw,40px);
   margin:auto;
   padding:0;
@@ -517,12 +538,6 @@ html:has(dialog[open]) {overflow:hidden}
   box-shadow:0 20px 80px #0003;
 }
 dialog::backdrop {background:rgb(12 17 25 / .6);backdrop-filter:blur(5px)}
-#certificate-dialog {width:min(570px,100% - 32px);max-height:calc(100dvh - 32px);overscroll-behavior:contain}
-.certificate-sheet {padding:var(--inset)}
-.certificate-provider {padding-right:48px;color:var(--blue);font-size:.94rem;font-weight:600}
-#certificate-title {font-size:clamp(1.85rem,4vw,2.55rem);line-height:1.08;margin:24px 0 16px;text-wrap:pretty}
-#certificate-description {color:var(--muted);font-size:1.06rem}
-.certificate-actions {display:flex;align-items:center;gap:4px 24px;flex-wrap:wrap;margin-top:18px}
 #certificate-viewer {
   width:min(1000px,100% - 24px);
   max-height:calc(100dvh - 24px);
@@ -533,13 +548,14 @@ dialog::backdrop {background:rgb(12 17 25 / .6);backdrop-filter:blur(5px)}
 .viewer-bar button {border-radius:6px}
 .viewer-zoom {color:var(--blue);font-weight:600;padding-inline:6px;white-space:nowrap}
 .viewer-bar button:hover {background:#e8ebf4}
-#viewer-page {overflow:auto;overscroll-behavior:contain;background:white;max-height:calc(100dvh - 100px)}
+.viewer-sheet {display:grid;grid-template-rows:auto minmax(0,1fr);max-height:calc(100dvh - 24px)}
+#viewer-page {overflow:auto;overscroll-behavior:contain;background:white}
 #viewer-page:focus-visible {outline-offset:-4px}
 #viewer-page img {
   display:block;
   width:100%;
   aspect-ratio:22/17;
-  max-height:calc(100dvh - 100px);
+  max-height:100%;
   object-fit:contain;
 }
 #viewer-page.enlarged img {width:max(125%,1100px);max-height:none}
