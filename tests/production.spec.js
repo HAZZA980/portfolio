@@ -111,25 +111,54 @@ for (const width of [390, 1440]) {
     await expect(page.locator('#education')).toBeVisible();
     await page.locator('#education-tab').press('ArrowRight');
     await expect(page.locator('#professional-development')).toBeVisible();
-    await expect(page.locator('#credentials')).toBeEmpty();
+    const paths = page.locator('#credentials .credential-grid .credential');
+    await expect(paths).toHaveCount(5);
+    await expect(paths.locator('h4')).toHaveText([
+      'Agile Project Management', 'Machine Learning with Python', 'Data Engineering', 'DevOps', 'Search Engine Optimisation'
+    ]);
+    const courses = page.locator('#completed-courses');
+    await expect(courses.locator('.role-toggle')).toHaveCount(5);
+    await courses.locator('.role-toggle').first().press('Enter');
+    await expect(courses.getByRole('heading', {name:'Scrum: The Basics'})).toBeVisible();
+    await courses.locator('.toggle-all').click();
+    await expect(courses.locator('.role-answer:not([inert]) .credential')).toHaveCount(30);
+    await expect(page.locator('#credentials time')).toHaveCount(0);
+    await expect(page.locator('#credentials')).not.toContainText(/\d+ (August|December) 2026/);
+    await expect(page.locator('#credentials .credential-duration')).toHaveCount(35);
+    await expect(paths.first()).toContainText('Atlassian and LinkedIn');
+    await expect(paths.first()).toContainText('7h 51m');
+    await expect(courses.getByRole('listitem')).toHaveCount(30);
+    await expect(courses.locator('a[href*="case-studies"]')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await courses.locator('.toggle-all').press('Space');
+    await expect(courses.locator('.role-toggle[aria-expanded=false]')).toHaveCount(5);
+    await expect(courses.locator('.role-answer:visible')).toHaveCount(0);
     await page.locator('#development-tab').press('ArrowRight');
     await expect(page.locator('#history')).toBeVisible();
     await expect(page.locator('.study')).toHaveCount(0);
     await page.goto('/case-studies');
     expect(await page.locator('.study').evaluateAll(rows => rows.map(row => row.id))).toEqual(
-      ['study-01','study-04','study-02','study-03','study-05','study-06','study-07']);
-    await expect(page.locator('.study')).toHaveCount(7);
+      ['study-01','study-04','study-08','study-02','study-03','study-05','study-06','study-07']);
+    await expect(page.locator('.study')).toHaveCount(8);
+    await expect(page.locator('.study .job strong + span:not(.study-skills) + .study-skills')).toHaveCount(8);
     for (const study of await page.locator('.study').all()) {
       await study.locator('.role-toggle').click();
-      await expect(study.locator('h3')).toHaveText(['The challenge', 'My approach', 'The outcome']);
-      await expect(study.locator('.study-copy')).toBeVisible();
+      if (await study.getAttribute('id') === 'study-08') {
+        await expect(study.locator('h3')).toHaveText('Developing Simulation-Based Learning Experiences');
+        await expect(study.getByRole('heading', {name:'Current progress'})).toBeVisible();
+      } else {
+        await expect(study.locator('h3')).toHaveText(['The challenge', 'My approach', 'The outcome']);
+      }
+      await expect(study.locator('.study-copy').first()).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await study.locator('.role-toggle').click();
     }
     await page.locator('.toggle-all').press('Enter');
-    await expect(page.locator('.study button[aria-expanded=true]')).toHaveCount(7);
+    await expect(page.locator('.study button[aria-expanded=true]')).toHaveCount(8);
     await page.locator('.toggle-all').press('Space');
     await expect(page.locator('.study button[aria-expanded=true]')).toHaveCount(0);
+    const extraScroll = await page.evaluate(() => document.documentElement.scrollHeight - document.body.offsetHeight);
+    expect(extraScroll, 'Collapsed studies should not extend the page below the footer').toBeLessThanOrEqual(1);
     await page.goto('/experience.html?from=cv#study-05');
     await expect(page).toHaveURL(/case-studies\?from=cv#study-05$/);
     await expect(page.locator('#study-05 button')).toHaveAttribute('aria-expanded', 'true');
@@ -182,6 +211,116 @@ test('Véloce loads the model and a separate part', async ({page}) => {
   await expect(page.locator('#total')).toHaveText('£152,800', {timeout: 15000});
 });
 
+for (const width of [320, 1280]) {
+  test('professional certificate summaries and focus return at ' + width, async ({page}) => {
+    await page.setViewportSize({width, height:700});
+    if (width === 320) await page.emulateMedia({reducedMotion:'reduce'});
+    await page.goto('/experience#professional-development');
+    const cards = page.locator('.credential-grid .credential');
+    const dialog = page.getByRole('dialog');
+    const topics = ['Kanban', 'logistic regression', 'data warehouse', 'continuous integration', 'keyword research'];
+    const titles = [
+      'Atlassian Agile Project Management Professional Certificate',
+      'Machine Learning with Python Professional Certificate by Anaconda',
+      'Data Engineering Professional Certificate by Snowflake',
+      'DevOps Professional Certificate by PagerDuty and LinkedIn',
+      'Search Engine Optimization Professional Certificate by Moz'
+    ];
+    for (const [index, topic] of topics.entries()) {
+      const card = cards.nth(index);
+      const button = card.locator('h4 button');
+      if (index % 2) await button.press('Enter');
+      else await card.click({position:{x:12,y:12}});
+      await expect(dialog).toHaveAccessibleName(titles[index]);
+      await expect(dialog).toHaveAccessibleDescription(new RegExp(topic));
+      await expect(dialog.getByRole('link')).toHaveAttribute('href', /^https:\/\/www\.linkedin\.com\/learning\/paths\//);
+      expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+      if (index === 0) await page.mouse.click(5,5);
+      else if (index % 2) await page.keyboard.press('Escape');
+      else await dialog.getByRole('button', {name:'Close certificate'}).click();
+      await expect(dialog).toHaveCount(0);
+      await expect(button).toBeFocused();
+    }
+  });
+}
+
+test('supplied certificates open in place with zoom and keyboard dismissal', async ({page, context}) => {
+  await page.setViewportSize({width:390, height:820});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/experience#professional-development');
+  await page.locator('#completed-courses .toggle-all').click();
+  const files = [
+    ['Atlassian Agile Project Management Professional Certificate', 'atlassian-agile'],
+    ['Project Management Foundations (2025)', 'project-management'],
+    ['Agile Foundations (March 2026)', 'agile-foundations'],
+    ['Scrum: The Basics', 'scrum-basics'],
+    ['Agile Project Management with Jira Cloud: 1 Projects, Boards, and Issues', 'jira-cloud-projects'],
+    ['Agile Project Management with Jira Cloud: 2 Lean and Agile Processes', 'jira-cloud-processes'],
+    ['Agile Project Management with Jira Cloud: 3 Advanced Topics', 'jira-cloud-advanced'],
+    ['Mistakes to Avoid in Agile Project Management', 'agile-management-mistakes'],
+    ['Product Management First Steps', 'product-management'],
+    ['Artificial Intelligence Foundations: Machine Learning', 'ai-foundations-machine-learning'],
+    ['Machine Learning with Python: Foundations', 'machine-learning-python-foundations'],
+    ['Machine Learning with Python: Association Rules', 'association-rules'],
+    ['Machine Learning with Python: k-Means Clustering', 'k-means-clustering'],
+    ['Machine Learning with Python: Logistic Regression', 'logistic-regression'],
+    ['Machine Learning with Python: Decision Trees', 'decision-trees'],
+    ['Processing Text with Python Essential Training', 'processing-text-python'],
+    ['Intro to Snowflake for Devs, Data Scientists, Data Engineers', 'snowflake-intro'],
+    ['Introduction to Modern Data Engineering with Snowflake', 'snowflake-modern-data-engineering'],
+    ['Advanced Data Engineering with Snowflake', 'snowflake-advanced'],
+    ['DevOps Foundations', 'devops-foundations'],
+    ['DevOps Foundations: Continuous Delivery/Continuous Integration', 'devops-ci-cd'],
+    ['DevOps Foundations: Infrastructure as Code', 'devops-infrastructure-as-code'],
+    ['SEO Foundations', 'seo-foundations'],
+    ['Technical SEO', 'technical-seo'],
+    ['Using AI as Your SEO Assistant', 'ai-seo-assistant'],
+    ['Learning YouTube SEO', 'youtube-seo'],
+    ['Marketing Strategy: SEO Content Writing', 'seo-content-writing'],
+    ['Content Creation: Strategy and Tools', 'content-creation-strategy-tools'],
+    ['Content Strategy in the Age of AI', 'content-strategy-ai'],
+    ['Communication Foundations', 'communication-foundations'],
+    ['UX Writing Fundamentals: A Comprehensive Guide to UX Writing', 'ux-writing']
+  ];
+  const viewer = page.locator('#certificate-viewer');
+  await expect(page.locator('#credentials .see-certificate')).toHaveCount(files.length);
+  await expect(page.locator('#completed-courses h4', {hasText:'Product Management First Steps'})).toHaveCount(1);
+  for (const [title, file] of files) {
+    const name = 'See certificate for ' + title;
+    const button = page.locator('#credentials').getByRole('button', {name, exact:true});
+    const pdf = await page.request.get('/portfolio-assets/credentials/' + file + '.pdf');
+    expect(pdf.headers()['content-type']).toContain('application/pdf');
+    expect((await pdf.body()).equals(readFileSync('portfolio-assets/credentials/' + file + '.pdf'))).toBe(true);
+    await button.click();
+    await expect(viewer).toBeVisible();
+    const image = viewer.locator('#viewer-page > img');
+    await expect(image).toHaveAttribute('src', './portfolio-assets/credentials/' + file + '.webp');
+    await image.evaluate(img => img.decode());
+    await expect(image).toBeVisible();
+    await expect(image).toBeInViewport({ratio:1});
+    await expect(image).toHaveCSS('object-fit', 'contain');
+    await viewer.getByRole('button', {name:'Zoom in'}).click();
+    expect(await image.evaluate(img => img.clientWidth > img.parentElement.clientWidth)).toBe(true);
+    await viewer.getByRole('button', {name:'Fit page'}).click();
+    await expect(image).toBeInViewport({ratio:1});
+    expect(await viewer.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(button).toBeFocused();
+    await expect(viewer.locator('#viewer-page')).toBeEmpty();
+    await expect(page).toHaveURL('/experience#professional-development');
+    expect(context.pages()).toHaveLength(1);
+  }
+  await page.locator('.credential-grid h4 button').first().click();
+  const summary = page.locator('#certificate-dialog');
+  await summary.locator('.see-certificate').press('Enter');
+  await expect(viewer).toBeVisible();
+  await viewer.getByRole('button', {name:'Close certificate viewer'}).click();
+  await expect(summary.locator('.see-certificate')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await page.locator('.credential-grid h4 button').nth(1).click();
+  await expect(summary.locator('.see-certificate')).toHaveCount(0);
+});
+
 test('competencies link to the right studies, concept dialogs and experience sections', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/skills');
@@ -199,7 +338,7 @@ test('competencies link to the right studies, concept dialogs and experience sec
   ]);
   const expected = [
     ['study-05','study-06'], ['study-04','study-01'], ['study-01','study-04'], ['study-03','study-01'],
-    ['study-04'], ['study-04','bloomsbury'], ['study-03','study-06'], ['study-02','study-07'],
+    ['study-04','study-08'], ['study-04','bloomsbury'], ['study-03','study-06'], ['study-02','study-07'],
     ['study-06','study-03','heartstone','altitude'], ['study-01'], ['study-01'], ['study-02','study-07','study-03']
   ];
   await expect(skills.locator('.related-projects a')).toHaveText(['Heartstone Banking', 'Altitude']);
@@ -222,6 +361,35 @@ test('competencies link to the right studies, concept dialogs and experience sec
     }
   }
 });
+
+for (const width of [320, 768, 1280]) {
+  test('Social Work Toolkit case study and fictional scenario at ' + width, async ({page}) => {
+    await page.setViewportSize({width, height:820});
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.goto('/experience#bloomsbury');
+    await page.locator('#bloomsbury li').nth(1).getByRole('link', {name:'simulation-based learning modules'}).click();
+    await expect(page).toHaveURL('/case-studies#study-08');
+    const study = page.locator('#study-08');
+    await expect(study.locator('.role-toggle')).toHaveAttribute('aria-expanded', 'true');
+    await expect(study.locator('.study-meta')).toHaveText('03 / Social Work Toolkit');
+    const demo = study.locator('.simulation');
+    await expect(demo).toContainText('Illustrative prototype – created for this portfolio.');
+    const choices = demo.locator('dt button');
+    for (const [i, reply] of ['talk about myself', 'whole session', 'need a minute'].entries()) {
+      await expect(choices).toHaveCount(3);
+      await choices.nth(i).press('Enter');
+      await expect(demo.locator('h5')).toBeFocused();
+      await expect(demo.locator('dd:visible')).toContainText(reply);
+      await expect(demo.locator('.simulation-progress')).toContainText('Step 2 of 2');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await page.keyboard.press('Tab');
+      await expect(demo.getByRole('button', {name:'Restart scenario'})).toBeFocused();
+      await page.keyboard.press('Space');
+      await expect(choices.first()).toBeFocused();
+      await expect(demo.locator('dd:visible')).toHaveCount(0);
+    }
+  });
+}
 
 for (const width of [320, 1280]) {
   test('Funding Hero walkthrough, keyboard and reduced motion at ' + width, async ({page}) => {
@@ -420,7 +588,9 @@ test('native disclosures and demo links remain available without scripts', async
   const page = await browser.newPage({javaScriptEnabled:false, baseURL});
   try {
     await page.goto('/case-studies');
-    await expect(page.locator('.study summary')).toHaveCount(7);
+    await expect(page.locator('.study summary')).toHaveCount(8);
+    await page.locator('#study-08 summary').press('Enter');
+    await expect(page.locator('.simulation dd:visible')).toHaveCount(3);
     await page.locator('.study summary').first().press('Enter');
     await expect(page.locator('.study-copy').first()).toBeVisible();
     await page.goto('/experience');

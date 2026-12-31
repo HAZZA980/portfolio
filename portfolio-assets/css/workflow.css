@@ -10,6 +10,7 @@
 .workflow figcaption p,.flow-fallback {max-width:74ch;color:#434e68}
 .flow-fallback {margin-top:16px}
 .workflow fieldset {
+  position:relative; /* Keep the hidden legend inside the collapsed study. */
   border:0;
   padding:4px;
   margin:26px 0;

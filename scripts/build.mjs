@@ -55,7 +55,10 @@ async function html(file, source) {
 
 async function portfolio() {
   // The navigation listener must run before paint. Keep site.js deferred.
-  const files = ['js/navigation.js', 'js/site.js', 'js/credentials.js', 'css/site.css', 'css/home.css', 'css/skills.css', 'css/workflow.css', 'js/workflow.js'];
+  const files = [
+    'js/navigation.js', 'js/site.js', 'js/credentials.js', 'css/site.css', 'css/home.css', 'css/skills.css',
+    'css/workflow.css', 'js/workflow.js', 'css/simulation.css', 'js/simulation.js'
+  ];
   const assets = new Map();
   for (const file of files) {
     const path = 'portfolio-assets/' + file;

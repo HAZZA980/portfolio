@@ -48,7 +48,11 @@ Keep the full professional studies in `case-studies.html`. The study IDs follow 
 
 [Professional Development](experience.html#professional-development) includes ongoing practice. Add only completed courses to `completedCredentials` in [credentials.js](portfolio-assets/js/credentials.js). After checking the certificate or issuer record, set `verified` to `true`. Each object needs a `title`, `issuer`, `completedOn` (YYYY-MM-DD) and `category`. Optional fields are `logo`, `image` and a public HTTPS `verificationUrl`. Use local image paths relative to experience.html, for example under `./portfolio-assets/credentials/`. The same fields work for LinkedIn Learning, Google, Salesforce, Microsoft and other issuers. Leave unknown optional fields out. Unverified records and those with missing or future dates stay hidden.
 
-Cards group by the exact category name in first appearance order. Suggested categories are Product & Project Management, Digital Experience & UX, Data Analytics & Optimisation, Artificial Intelligence & Technology and Business & Strategy.
+Use the `paths` category for completed learning paths. They appear in rows above the individual courses. Use `subject` for a short display name and keep the full certificate name in `title`. Add a short `description` to enable the certificate modal and a `pathUrl` for the original LinkedIn Learning page. Other categories become expandable course lists in first appearance order. Both formats support an optional `duration` such as `1h 10m` and an optional `instructor`. Keep the deferred credentials script before the site script so the course groups are ready when the shared disclosure controls initialise.
+
+To add a single-page certificate, save the original PDF and a lossless WebP rendering with the same filename stem in `portfolio-assets/credentials/`. Set the matching entry’s `certificate` field to that stem without the extension. The viewer opens the WebP fitted to the available space and uses the same image for zooming. The build publishes both files, including any dates and certificate IDs printed on them.
+
+If a course has certificates from multiple programmes, keep one course entry and map the programme labels to their filename stems in the `certificate` field. Each programme gets its own viewer button.
 
 The Skills page presents eight competencies, native expandable evidence links and a technical toolkit. Keep the original fragment aliases when editing competency IDs.
 

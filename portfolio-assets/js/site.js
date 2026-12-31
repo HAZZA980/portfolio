@@ -349,6 +349,8 @@ if (career) {
   const panels = tabs.map(tab => document.querySelector(tab.hash));
   const container = document.querySelector('.career-panels');
   const openRow = setupDisclosures(document.querySelector('#history'));
+  const courses = document.querySelector('#completed-courses');
+  if (courses) setupDisclosures(courses);
   let current = -1;
   let resize, entrance;
   function show(index) {
@@ -405,7 +407,7 @@ if (career) {
   });
   function syncLocation() {
     const id = location.hash.slice(1);
-    if (id === 'case-studies' || /^study-0[1-7]$/.test(id)) {
+    if (id === 'case-studies' || /^study-0[1-8]$/.test(id)) {
       location.replace('./case-studies' + pageSuffix + location.search + (id === 'case-studies' ? '' : location.hash));
       return;
     }
