@@ -147,6 +147,28 @@ for (const width of [390, 1440]) {
       await expect(page.locator('h1')).toBeVisible();
     }
     await expect(page.locator('#history-tab')).toHaveAttribute('aria-selected', 'true');
+    const researcher = page.locator('#history').getByRole('button', {name:/Stockholm University.*Researcher/});
+    await expect(researcher.locator('.dates')).toHaveText('Oct 2023 – Jun 2024 Stockholm');
+    await expect(researcher).toHaveAttribute('aria-expanded', 'false');
+    await researcher.press('Enter');
+    await expect(researcher).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#stockholm li')).toHaveCount(5);
+    await expect(page.locator('#stockholm li').last()).toBeVisible();
+    await researcher.press('Space');
+    await expect(researcher).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#bloomsbury li')).toHaveCount(9);
+    const selected = page.getByRole('region', {name:'Selected professional case studies'});
+    await expect(selected.locator('small')).toHaveText([
+      'Data analytics', 'Project management', 'Process automation', 'Partnership management', 'Product development'
+    ]);
+    const links = selected.getByRole('link');
+    await expect(links).toHaveCount(5);
+    for (const [index, id] of ['study-01', 'study-04', 'study-02', 'study-08', 'study-03'].entries()) {
+      await links.nth(index).click();
+      await expect(page).toHaveURL('/case-studies#' + id);
+      await expect(page.locator('#' + id + ' .role-toggle')).toHaveAttribute('aria-expanded', 'true');
+      await page.goBack();
+    }
     await page.locator('#bloomsbury a[href="./case-studies"]').click();
     await expect(page).toHaveURL(/\/case-studies$/);
     await expect(page.locator('#case-studies h2')).toBeInViewport();
@@ -434,7 +456,7 @@ for (const width of [320, 768, 1280]) {
     await page.setViewportSize({width, height:820});
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.goto('/experience#bloomsbury');
-    await page.locator('#bloomsbury li').nth(1).getByRole('link', {name:'simulation-based learning modules'}).click();
+    await page.getByRole('link', {name:/Social Work Toolkit Simulations/}).click();
     await expect(page).toHaveURL('/case-studies#study-08');
     const study = page.locator('#study-08');
     await expect(study.locator('.role-toggle')).toHaveAttribute('aria-expanded', 'true');

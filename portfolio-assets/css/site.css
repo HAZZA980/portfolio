@@ -182,7 +182,26 @@ details[open]>summary:after {content:"−"}
 :is(#bloomsbury,#funding) .text-link {margin:0 0 28px calc(28% + 24px)}
 .history li+li {margin-top:12px}
 .history li::marker {color:var(--blue)}
-#bloomsbury li a {color:var(--blue);text-decoration:underline;text-underline-offset:.16em}
+.role-studies {
+  margin:28px 32px 12px calc(28% + 24px);
+  max-width:66ch;
+  border-top:1px solid var(--rule);
+  padding-top:26px;
+  font-size:1.07rem;
+}
+.role-studies h3 {font:700 1em/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:normal;margin-bottom:12px}
+.role-studies a {
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:12px;
+  padding-block:10px;
+  font-weight:600;
+  line-height:1.35;
+}
+.role-studies small {display:block;margin-top:4px;color:var(--muted);font-size:.9rem;font-weight:400}
+.role-studies .icon,.role-studies a:is(:hover,:focus-visible) {color:var(--blue)}
+.role-studies a:focus-visible {outline-offset:-2px}
 #credentials h3 {font-size:clamp(1.7rem,2.5vw,2.2rem);margin-bottom:14px}
 #credentials {--gutter:clamp(18px,1.8vw,26px);overflow-wrap:anywhere}
 #credentials ul {list-style:none;margin:0;padding:0;max-width:none}
@@ -483,6 +502,7 @@ details[open]>summary:after {content:"−"}
   .dates span {display:inline;margin-left:8px}
   .job {grid-column:1/-1;font-size:1rem}
   :is(#bloomsbury,#funding) .text-link {margin-left:0}
+  .role-studies {margin-inline:0;font-size:1rem}
   .history ul {margin:0 0 28px;padding-left:20px;font-size:1rem}
   .cv-row .text-link {font-size:.92rem;gap:4px}
 }
