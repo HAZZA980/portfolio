@@ -217,6 +217,32 @@ details[open]>summary:after {content:"−"}
 .learning-stats li {display:flex;justify-content:center;align-items:center;gap:16px;font-size:1rem;font-weight:500}
 .learning-stats li+li {border-left:1px solid var(--rule)}
 .learning-stats strong {font:400 clamp(2.625rem,4.4vw,4rem)/.96 var(--serif);color:var(--blue);letter-spacing:-.04em;padding-top:.12em}
+#credentials .learning-filters {display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+#credentials .learning-filters button {
+  padding:8px 16px;
+  min-height:38px;
+  border:1px solid var(--rule);
+  border-radius:40px;
+  font-size:.9375rem;
+  font-weight:500;
+  line-height:1.25;
+  text-wrap:balance;
+}
+#credentials .learning-filters button[aria-pressed="true"] {
+  color:var(--paper);
+  background:var(--ink);
+  border-color:var(--ink);
+}
+@media (max-width:735px) {
+  #credentials .learning-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #credentials .learning-filters button {min-height:44px;padding:7px 9px;font-size:.875rem}
+}
+@media (pointer:coarse) {
+  #credentials .learning-filters button {min-height:44px}
+}
+@media (forced-colors:active) {
+  #credentials .learning-filters button[aria-pressed="true"] {border:3px solid Highlight}
+}
 .credential-grid {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -279,11 +305,13 @@ details[open]>summary:after {content:"−"}
   .learning-stats li {font-size:clamp(.8rem,3.4vw,.9rem)}
 }
 @media (hover:hover) {
+  #credentials .learning-filters button:hover {border-color:var(--ink)}
   .learning-actions .see-certificate:hover {background:var(--ink)}
   .learning-actions a:hover {text-decoration:underline;text-underline-offset:.2em}
   #credentials summary:hover {color:var(--blue)}
 }
 @media (prefers-reduced-motion:no-preference) {
+  #credentials .learning-filters button {transition:color .18s,background-color .18s,border-color .18s}
   #credentials summary,.see-certificate {transition:color .2s,background-color .2s}
   @supports (interpolate-size:allow-keywords) {
     .learning-card details {interpolate-size:allow-keywords}

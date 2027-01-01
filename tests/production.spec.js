@@ -147,7 +147,7 @@ for (const width of [390, 1440]) {
       await expect(page.locator('h1')).toBeVisible();
     }
     await expect(page.locator('#history-tab')).toHaveAttribute('aria-selected', 'true');
-    const researcher = page.locator('#history').getByRole('button', {name:/Stockholm University.*Researcher/});
+    const researcher = page.locator('#history').getByRole('button', {name:/Stockholm University.*Web Development Researcher/});
     await expect(researcher.locator('.dates')).toHaveText('Oct 2023 – Jun 2024 Stockholm');
     await expect(researcher).toHaveAttribute('aria-expanded', 'false');
     await researcher.press('Enter');
@@ -179,13 +179,13 @@ for (const width of [390, 1440]) {
     await page.locator('#education-tab').press('ArrowRight');
     await expect(page.locator('#professional-development')).toBeVisible();
     const development = page.locator('#credentials');
-    await expect(development.locator('.learning-stats strong')).toHaveText(['59', '9']);
+    await expect(development.locator('.learning-stats strong')).toHaveText(['65', '11']);
     await expect(development.locator('.learning-stats span')).toHaveText([
       'Distinct courses', 'Learning pathways'
     ]);
     const titles = await development.locator('details li').allTextContents();
-    expect(titles).toHaveLength(63);
-    expect(new Set(titles).size).toBe(59);
+    expect(titles).toHaveLength(71);
+    expect(new Set(titles).size).toBe(65);
     await expect(page.locator('#professional-development h3')).toHaveText(['Featured learning pathways']);
     await expect(page.locator('#additional-courses, #professional-development .learning')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -313,14 +313,56 @@ const featuredPaths = [
   {
     title: 'DevOps Professional Certificate by PagerDuty and LinkedIn',
     slug: 'devops-professional-certificate-by-pagerduty-and-linkedin',
-    count: 3, first: 'DevOps Foundations', last: 'DevOps Foundations: Continuous Delivery/Continuous Integration'
+    count: 3, first: 'DevOps Foundations', last: 'DevOps Foundations: Continuous Delivery/Continuous Integration',
+    certificate: 'pagerduty-devops.png'
   },
   {
     title: 'Machine Learning with Python Professional Certificate by Anaconda',
     slug: 'machine-learning-with-python-professional-certificate-by-anaconda',
-    count: 6, first: 'Artificial Intelligence Foundations: Machine Learning', last: 'Processing Text with Python Essential Training'
+    count: 6, first: 'Artificial Intelligence Foundations: Machine Learning', last: 'Processing Text with Python Essential Training',
+    certificate: 'anaconda-machine-learning.png'
+  },
+  {
+    title: 'Search Engine Optimization Professional Certificate by Moz',
+    slug: 'search-engine-optimization-professional-certificate-by-moz',
+    count: 5, first: 'SEO Foundations', last: 'Using AI as Your SEO Assistant',
+    certificate: 'moz-seo.png'
+  },
+  {
+    title: 'Data Engineering Professional Certificate by Snowflake',
+    slug: 'data-engineering-professional-certificate-by-snowflake',
+    count: 3, first: 'Intro to Snowflake for Devs, Data Scientists, Data Engineers', last: 'Advanced Data Engineering with Snowflake',
+    certificate: 'snowflake-data-engineering.png'
   }
 ];
+
+test('pathway filters update distinct totals and preserve expanded courses', async ({page}) => {
+  await page.goto('/experience#professional-development');
+  const filters = page.getByRole('group', {name:'Filter learning pathways'});
+  const active = filters.getByRole('button', {pressed:true});
+  const stats = page.locator('.learning-stats strong');
+  const cards = page.locator('.credential-grid article');
+  await expect(active).toHaveText('All');
+  await cards.first().locator('summary').click();
+  await active.focus();
+  for (const [label, indices, total] of [
+    ['Product & Delivery', [0, 1, 6, 5], 29],
+    ['Customer & Marketing', [2, 3, 4, 9], 24],
+    ['Technology & Data', [7, 8, 10], 12]
+  ]) {
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Space');
+    await expect(active).toBeFocused();
+    await expect(active).toHaveText(label);
+    await expect(cards.locator('h4')).toHaveText(indices.map(i => featuredPaths[i].title));
+    await expect(stats).toHaveText([String(total), String(indices.length)]);
+  }
+  await filters.getByRole('button', {name:'All'}).click();
+  await expect(cards).toHaveCount(11);
+  await expect(stats).toHaveText(['65', '11']);
+  await expect(cards.first().locator('details')).toHaveJSProperty('open', true);
+  await expect(page).toHaveURL('/experience#professional-development');
+});
 
 for (const [width, columns] of [[320, 1], [768, 2], [1280, 3]]) {
   test('learning pathways and keyboard disclosures at ' + width, async ({page}) => {
@@ -328,6 +370,12 @@ for (const [width, columns] of [[320, 1], [768, 2], [1280, 3]]) {
     if (width === 320) await page.emulateMedia({reducedMotion:'reduce'});
     await page.goto('/experience#professional-development');
     const cards = page.locator('.credential-grid article');
+    const filters = page.getByRole('group', {name:'Filter learning pathways'});
+    expect(await filters.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await filters.getByRole('button', {name:'Technology & Data'}).press('Enter');
+    await expect(cards).toHaveCount(3);
+    if (width === 320) expect(await page.locator('.credential-grid').evaluate(el => el.getAnimations().length)).toBe(0);
+    await filters.getByRole('button', {name:'All'}).click();
     await expect(cards.locator('h4')).toHaveText(featuredPaths.map(p => p.title));
     expect(await cards.evaluateAll(els => new Set(els.map(el => el.offsetLeft)).size)).toBe(columns);
     for (const [index, path] of featuredPaths.entries()) {

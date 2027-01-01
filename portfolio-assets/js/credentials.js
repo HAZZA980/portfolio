@@ -47,29 +47,30 @@ const completedCredentials = [
     pathUrl:'https://www.linkedin.com/learning/paths/change-management-professional-certificate-by-linkedin-learning'
   },
   {
-    verified:true, category:paths, title:'Machine Learning with Python Professional Certificate by Anaconda',
-    subject:'Machine Learning with Python',
+    verified:false, category:paths, title:'Machine Learning with Python Professional Certificate by Anaconda',
+    subject:'Machine Learning with Python', certificateImage:'anaconda-machine-learning.png',
     issuer:'Anaconda and LinkedIn', completedOn:'2026-12-30', duration:'7h 48m',
     description:'I learnt to use logistic regression in Python to estimate how likely an outcome is. With simulated booking data from my Picturehouse concept, I could explore whether customers who see prices earlier are more likely to complete checkout.',
     pathUrl:'https://www.linkedin.com/learning/paths/machine-learning-with-python-professional-certificate-by-anaconda'
   },
   {
-    verified:true, category:paths, title:'Data Engineering Professional Certificate by Snowflake',
-    subject:'Data Engineering',
+    verified:false, category:paths, title:'Data Engineering Professional Certificate by Snowflake',
+    subject:'Data Engineering', certificateImage:'snowflake-data-engineering.png',
     issuer:'Snowflake and LinkedIn', completedOn:'2026-12-30', duration:'10h',
     description:'I learnt how to build pipelines that keep a Snowflake data warehouse up to date. For Cite Them Right, I could combine GA4 events with page metadata to compare how often students start a ‘You Try’ activity across different source types.',
     pathUrl:'https://www.linkedin.com/learning/paths/data-engineering-professional-certificate-by-snowflake'
   },
   {
-    verified:true, category:paths, title:'DevOps Professional Certificate by PagerDuty and LinkedIn',
-    subject:'DevOps',
+    // Keep the learning history date separate from the date printed on the supplied image.
+    verified:false, category:paths, title:'DevOps Professional Certificate by PagerDuty and LinkedIn',
+    subject:'DevOps', certificateImage:'pagerduty-devops.png',
     issuer:'PagerDuty and LinkedIn', completedOn:'2026-12-30', duration:'7h 33m',
     description:'I learnt how to set up continuous integration so tests run automatically when I change the code. On this portfolio, I can use those checks to catch broken links and keyboard navigation issues before publishing an update.',
     pathUrl:'https://www.linkedin.com/learning/paths/devops-professional-certificate-by-pagerduty-and-linkedin'
   },
   {
-    verified:true, category:paths, title:'Search Engine Optimization Professional Certificate by Moz',
-    subject:'Search Engine Optimisation',
+    verified:false, category:paths, title:'Search Engine Optimization Professional Certificate by Moz',
+    subject:'Search Engine Optimisation', certificateImage:'moz-seo.png',
     issuer:'Moz and LinkedIn', completedOn:'2026-12-30', duration:'4h 52m',
     description:'I learnt how keyword research reveals the questions people ask in their own words. For Skills for Study, I could use the language students search for to write clearer article titles and headings on topics such as managing exam stress.',
     pathUrl:'https://www.linkedin.com/learning/paths/search-engine-optimization-professional-certificate-by-moz'
@@ -142,6 +143,15 @@ function courseTitles(ids) {
 }
 
 const professionalDevelopment = {
+  categories: {
+    'Product & Delivery': [
+      'Product Management', 'Business Analysis', 'Agile Project Management', 'Change Management'
+    ],
+    'Customer & Marketing': [
+      'Customer Success Foundations', 'Digital Marketing', 'Digital Marketing Specialist', 'Search Engine Optimisation'
+    ],
+    'Technology & Data': ['DevOps', 'Machine Learning with Python', 'Data Engineering']
+  },
   pathways: [
     {
       ...pathwayBySubject.get('Product Management'),
@@ -265,6 +275,22 @@ const professionalDevelopment = {
         'ai-foundations-machine-learning', 'machine-learning-python-foundations', 'decision-trees',
         'logistic-regression', 'k-means-clustering', 'processing-text-python'
       ])
+    },
+    {
+      ...pathwayBySubject.get('Search Engine Optimisation'),
+      provider: 'Moz', logo: 'moz',
+      summary: 'I can use keyword research to write article titles that reflect how students search for help with exam stress.',
+      skills: ['AI for marketing', 'SEO', 'SEO copywriting'],
+      courses: courseTitles([
+        'seo-foundations', 'seo-content-writing', 'technical-seo', 'youtube-seo', 'ai-seo-assistant'
+      ])
+    },
+    {
+      ...pathwayBySubject.get('Data Engineering'),
+      provider: 'Snowflake', logo: 'snowflake',
+      summary: 'I can combine GA4 events with page metadata in Snowflake to compare how often students start a ‘You Try’ activity on different pages.',
+      skills: ['Snowflake', 'Data pipelines', 'Data warehousing'],
+      courses: courseTitles(['snowflake-intro', 'snowflake-modern-data-engineering', 'snowflake-advanced'])
     }
   ]
 };
@@ -326,9 +352,8 @@ function certificateButton(course) {
   return button;
 }
 
-function overview({pathways}) {
-  // The two marketing pathways share several courses.
-  const titles = new Set(pathways.flatMap(path => path.courses));
+function overview(pathways) {
+  const titles = new Set(pathways.flatMap(path => path.courses).map(title => title.trim().toLowerCase()));
   const stats = element('ul');
   stats.className = 'learning-stats';
   for (const [value, label] of [
@@ -385,8 +410,45 @@ function pathwayCard(path) {
 }
 
 const credentials = document.getElementById('credentials');
-const {pathways} = professionalDevelopment;
+const {pathways, categories} = professionalDevelopment;
+const stats = element('div');
+stats.setAttribute('aria-live', 'polite');
+stats.setAttribute('aria-atomic', 'true');
+const filters = element('div');
+filters.className = 'learning-filters';
+filters.setAttribute('role', 'group');
+filters.setAttribute('aria-label', 'Filter learning pathways');
 const grid = element('div');
+grid.id = 'learning-pathways';
 grid.className = 'credential-grid';
-grid.append(...pathways.map(pathwayCard));
-credentials.append(overview(professionalDevelopment), element('h3', 'Featured learning pathways'), grid);
+
+// Keep the original cards so expanded curricula survive category changes.
+const cards = new Map(pathways.map(path => [path.subject, pathwayCard(path)]));
+function showPathways(subjects) {
+  stats.replaceChildren(overview(pathways.filter(path => subjects.includes(path.subject))));
+  grid.replaceChildren(...subjects.map(subject => cards.get(subject)));
+}
+
+const allSubjects = [...cards.keys()];
+for (const [label, subjects] of Object.entries({All: allSubjects, ...categories})) {
+  const button = element('button', label);
+  button.type = 'button';
+  button.setAttribute('aria-controls', grid.id);
+  button.setAttribute('aria-pressed', String(subjects === allSubjects));
+  button.addEventListener('click', () => {
+    const active = filters.querySelector('[aria-pressed="true"]');
+    if (active === button) return;
+    active.setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-pressed', 'true');
+    showPathways(subjects);
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      grid.animate([
+        {opacity: .65, transform: 'translateY(5px)'},
+        {opacity: 1, transform: 'translateY(0)'}
+      ], {duration: 200, easing: 'ease-out'});
+    }
+  });
+  filters.append(button);
+}
+showPathways(allSubjects);
+credentials.append(stats, element('h3', 'Featured learning pathways'), filters, grid);
