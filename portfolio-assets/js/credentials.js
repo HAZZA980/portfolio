@@ -28,11 +28,23 @@ const completedCredentials = [
     pathUrl:'https://www.linkedin.com/learning/paths/aha-product-management-professional-certificate'
   },
   {
+    verified:false, category:paths, title:'Career Essentials in Business Analysis by Microsoft and LinkedIn',
+    subject:'Business Analysis', certificateImage:'microsoft-business-analysis.png',
+    issuer:'Microsoft and LinkedIn', completedOn:'2026-10-01', duration:'12h 59m',
+    pathUrl:'https://www.linkedin.com/learning/paths/career-essentials-in-business-analysis-by-microsoft-and-linkedin'
+  },
+  {
     // The supplied image and earlier PDF disagree on the completion date.
     verified:false, category:paths, title:'Customer Success Foundations Professional Certificate by ChurnZero',
     subject:'Customer Success Foundations', certificateImage:'churnzero-customer-success.png',
     issuer:'ChurnZero and LinkedIn', completedOn:'2026-08-31', duration:'5h 55m',
     pathUrl:'https://www.linkedin.com/learning/paths/customer-success-foundations-professional-certificate-by-churnzero'
+  },
+  {
+    verified:false, category:paths, title:'Change Management Professional Certificate by LinkedIn Learning',
+    subject:'Change Management', certificateImage:'linkedin-change-management.png',
+    issuer:'LinkedIn Learning', completedOn:'2026-08-28', duration:'7h 12m',
+    pathUrl:'https://www.linkedin.com/learning/paths/change-management-professional-certificate-by-linkedin-learning'
   },
   {
     verified:true, category:paths, title:'Machine Learning with Python Professional Certificate by Anaconda',
@@ -120,17 +132,19 @@ const completedCredentials = [
 
 // Keep dated evidence separate from the selection shown on the page. A curriculum
 // describes a provider's pathway and does not supply individual completion records.
-const byCertificate = new Map(completedCredentials
-  .filter(item => item.certificate || item.certificateImage)
-  .map(item => [item.certificate || item.certificateImage, item]));
+const pathwayBySubject = new Map(completedCredentials
+  .filter(item => item.category === paths)
+  .map(item => [item.subject, item]));
+
+// Reuse individual course titles where the learning history already contains them.
+function courseTitles(ids) {
+  return ids.map(id => completedCredentials.find(item => (item.id || item.certificate) === id).title);
+}
 
 const professionalDevelopment = {
-  // Portfolio totals supplied by Harry. Only a selection of courses appears below.
-  coursesCompleted: 82,
-  disciplines: 5,
   pathways: [
     {
-      ...byCertificate.get('aha-product-management.png'),
+      ...pathwayBySubject.get('Product Management'),
       provider: 'Aha!', logo: 'aha',
       summary: 'I learnt to turn customer feedback into product priorities and explain what to tackle first in a roadmap.',
       skills: ['Product strategy', 'Roadmapping', 'Discovery'],
@@ -143,8 +157,7 @@ const professionalDevelopment = {
       ]
     },
     {
-      title: 'Career Essentials in Business Analysis by Microsoft and LinkedIn',
-      pathUrl: 'https://www.linkedin.com/learning/paths/career-essentials-in-business-analysis-by-microsoft-and-linkedin',
+      ...pathwayBySubject.get('Business Analysis'),
       provider: 'Microsoft and LinkedIn', logo: 'microsoft',
       summary: 'I can map a process, spot bottlenecks and use data to compare the costs and benefits of proposed changes.',
       skills: ['Process mapping', 'Data analysis', 'Microsoft 365'],
@@ -161,7 +174,7 @@ const professionalDevelopment = {
       ]
     },
     {
-      ...byCertificate.get('churnzero-customer-success.png'),
+      ...pathwayBySubject.get('Customer Success Foundations'),
       provider: 'ChurnZero', logo: 'churnzero',
       summary: 'Mapping the customer journey helps me spot where new customers get stuck and plan support at those points.',
       skills: ['Onboarding', 'Journey mapping', 'Retention'],
@@ -177,8 +190,40 @@ const professionalDevelopment = {
       ]
     },
     {
-      title: 'Change Management Professional Certificate by LinkedIn Learning',
-      pathUrl: 'https://www.linkedin.com/learning/paths/change-management-professional-certificate-by-linkedin-learning',
+      ...pathwayBySubject.get('Digital Marketing'),
+      provider: 'Content Marketing Institute', logo: 'cmi',
+      summary: 'I can adapt a message for search, email and social media, then compare which versions lead to sign-ups.',
+      skills: ['Technical SEO', 'Email marketing', 'Conversion'],
+      courses: [
+        'Marketing Foundations',
+        'Content Marketing Foundations',
+        'Technical SEO',
+        "A Beginner's Guide to Email Marketing",
+        'Strategic Content Marketing: Grow Your Reach on Social Media',
+        'Marketing Foundations: Ecommerce',
+        'Marketing Analytics Foundations',
+        'Marketing: Conversion Rate Optimization'
+      ]
+    },
+    {
+      ...pathwayBySubject.get('Digital Marketing Specialist'),
+      provider: 'LinkedIn Learning', logo: 'linkedin',
+      summary: 'I learnt to plan campaigns around the questions customers ask as they discover, compare and choose products.',
+      skills: ['Campaigns', 'Customer journeys', 'Analytics'],
+      courses: [
+        'Digital Marketing Foundations',
+        'Marketing Foundations',
+        'SEO Foundations',
+        'Social Media Marketing Foundations',
+        'Content Marketing Foundations',
+        'Email and Newsletter Marketing Foundations',
+        'Marketing Analytics Foundations',
+        'Marketing Foundations: Ecommerce',
+        'Marketing Foundations: Customer Decision Journey'
+      ]
+    },
+    {
+      ...pathwayBySubject.get('Change Management'),
       provider: 'LinkedIn Learning', logo: 'linkedin',
       summary: 'I learnt to plan a rollout, explain what will change for each team and measure how well new practices take hold.',
       skills: ['Planning', 'Communication', 'Adoption'],
@@ -195,48 +240,32 @@ const professionalDevelopment = {
       ]
     },
     {
-      ...byCertificate.get('cmi-digital-marketing.png'),
-      provider: 'Content Marketing Institute', logo: 'cmi',
-      summary: 'I can adapt a message for search, email and social media, then compare which versions lead to sign-ups.',
-      skills: ['Technical SEO', 'Email marketing', 'Conversion'],
-      courses: [
-        'Marketing Foundations',
-        'Content Marketing Foundations',
-        'Technical SEO',
-        "A Beginner's Guide to Email Marketing",
-        'Strategic Content Marketing: Grow Your Reach on Social Media',
-        'Marketing Foundations: Ecommerce',
-        'Marketing Analytics Foundations',
-        'Marketing: Conversion Rate Optimization'
-      ]
+      ...pathwayBySubject.get('Agile Project Management'),
+      provider: 'Atlassian', logo: 'atlassian',
+      summary: 'I can break a project into tasks in Jira and use a Kanban board to spot delays before they affect the next release.',
+      skills: ['Jira', 'Scrum', 'Kanban'],
+      courses: courseTitles([
+        'agile-foundations', 'scrum-basics', 'jira-cloud-projects', 'jira-cloud-processes',
+        'jira-cloud-advanced', 'agile-management-mistakes'
+      ])
     },
     {
-      ...byCertificate.get('digital-marketing-specialist'),
-      provider: 'LinkedIn Learning', logo: 'linkedin',
-      summary: 'I learnt to plan campaigns around the questions customers ask as they discover, compare and choose products.',
-      skills: ['Campaigns', 'Customer journeys', 'Analytics'],
-      courses: [
-        'Digital Marketing Foundations',
-        'Marketing Foundations',
-        'SEO Foundations',
-        'Social Media Marketing Foundations',
-        'Content Marketing Foundations',
-        'Email and Newsletter Marketing Foundations',
-        'Marketing Analytics Foundations',
-        'Marketing Foundations: Ecommerce',
-        'Marketing Foundations: Customer Decision Journey'
-      ]
+      ...pathwayBySubject.get('DevOps'),
+      provider: 'PagerDuty', logo: 'pagerduty',
+      summary: 'I learnt to automate testing and deployment. On this portfolio, each update runs through browser checks before it goes live.',
+      skills: ['CI/CD', 'Automated testing', 'Infrastructure as code'],
+      courses: courseTitles(['devops-foundations', 'devops-infrastructure-as-code', 'devops-ci-cd'])
+    },
+    {
+      ...pathwayBySubject.get('Machine Learning with Python'),
+      provider: 'Anaconda', logo: 'anaconda',
+      summary: 'I can use Python to group customers by behaviour and test which factors predict whether they complete a booking.',
+      skills: ['Python', 'Clustering', 'Logistic regression'],
+      courses: courseTitles([
+        'ai-foundations-machine-learning', 'machine-learning-python-foundations', 'decision-trees',
+        'logistic-regression', 'k-means-clustering', 'processing-text-python'
+      ])
     }
-  ],
-  additional: [
-    {id:'ux-writing', focus:'UX & accessibility'},
-    {id:'project-management', focus:'Project management'},
-    {id:'agile-foundations', focus:'Agile delivery'},
-    {id:'scrum-basics', focus:'Scrum'},
-    {id:'k-means-clustering', focus:'Data segmentation'},
-    {id:'logistic-regression', focus:'Predictive analytics'},
-    {id:'processing-text-python', focus:'Text processing'},
-    {id:'snowflake-modern-data-engineering', focus:'Data engineering'}
   ]
 };
 
@@ -297,13 +326,14 @@ function certificateButton(course) {
   return button;
 }
 
-function overview({coursesCompleted, pathways, disciplines}) {
+function overview({pathways}) {
+  // The two marketing pathways share several courses.
+  const titles = new Set(pathways.flatMap(path => path.courses));
   const stats = element('ul');
   stats.className = 'learning-stats';
   for (const [value, label] of [
-    [coursesCompleted, 'Courses completed'],
-    [pathways.length, 'Learning pathways'],
-    [disciplines, 'Core disciplines']
+    [titles.size, 'Distinct courses'],
+    [pathways.length, 'Learning pathways']
   ]) {
     const item = element('li');
     item.append(element('strong', value), element('span', label));
@@ -354,28 +384,9 @@ function pathwayCard(path) {
   return card;
 }
 
-function additionalCourses(selection, pathways) {
-  const list = element('ul');
-  list.id = 'additional-courses';
-  const included = new Set(pathways.flatMap(path => path.courses));
-  for (const {id, focus} of selection) {
-    const course = completedCredentials.find(record => record.id === id);
-    if (!course?.verified || included.has(course.title) || !course.completedOn ||
-        !(Date.parse(course.completedOn) <= Date.now())) continue;
-    const item = element('li');
-    item.append(element('span', focus), element('h4', course.title));
-    list.append(item);
-    included.add(course.title);
-    if (list.childElementCount === 8) break;
-  }
-  return list;
-}
-
 const credentials = document.getElementById('credentials');
-const {pathways, additional} = professionalDevelopment;
+const {pathways} = professionalDevelopment;
 const grid = element('div');
 grid.className = 'credential-grid';
 grid.append(...pathways.map(pathwayCard));
 credentials.append(overview(professionalDevelopment), element('h3', 'Featured learning pathways'), grid);
-const extraCourses = additionalCourses(additional, pathways);
-if (extraCourses.childElementCount) credentials.append(element('h3', 'Additional courses'), extraCourses);

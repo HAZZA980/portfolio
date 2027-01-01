@@ -1,22 +1,16 @@
 import { expect, test } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 
-const additionalCourses = [
-  ['UX Writing Fundamentals: A Comprehensive Guide to UX Writing', 'ux-writing'],
-  ['Project Management Foundations (2025)', 'project-management'],
-  ['Agile Foundations (March 2026)', 'agile-foundations'],
-  ['Scrum: The Basics', 'scrum-basics'],
-  ['Machine Learning with Python: k-Means Clustering', 'k-means-clustering'],
-  ['Machine Learning with Python: Logistic Regression', 'logistic-regression'],
-  ['Processing Text with Python Essential Training', 'processing-text-python'],
-  ['Introduction to Modern Data Engineering with Snowflake', 'snowflake-modern-data-engineering']
+const removedCertificates = [
+  'ux-writing', 'project-management', 'agile-foundations', 'scrum-basics',
+  'k-means-clustering', 'logistic-regression', 'processing-text-python', 'snowflake-modern-data-engineering'
 ];
 
 test('only production output is published', () => {
   const files = readdirSync('dist', { recursive: true });
   expect(readFileSync('dist/CNAME', 'utf8').trim()).toBe('harrybuilds.online');
   expect(files).toContain('.nojekyll');
-  for (const [, stem] of additionalCourses) {
+  for (const stem of removedCertificates) {
     expect(files).not.toContain('portfolio-assets/credentials/' + stem + '.pdf');
     expect(files).not.toContain('portfolio-assets/credentials/' + stem + '.webp');
   }
@@ -41,6 +35,42 @@ test.beforeEach(async ({page}) => {
 
 test.afterEach(async ({page}) => {
   expect(browserErrors.get(page)).toEqual([]);
+});
+
+test('homepage skills scroll continuously below the header and support keyboard and reduced motion', async ({page}) => {
+  await page.goto('/');
+  const banner = page.locator('header + .skills-banner');
+  const viewport = banner.getByRole('group', {name:'Skills'});
+  const lists = viewport.locator('ul');
+  await expect(viewport.getByRole('listitem')).toHaveText([
+    'Digital Experience', 'Product Management', 'UX & Content Design', 'AI & Automation',
+    'Digital Marketing', 'Web Development', 'Data & Analytics', 'Project Management',
+    'Business Analysis', 'Customer Experience'
+  ]);
+  await expect(lists).toHaveCount(2);
+  await expect(banner.locator('button')).toHaveCount(0);
+  await expect(lists.first()).toHaveCSS('animation-play-state', 'running');
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({width, height:820});
+    // Check that the second list fills the viewport as the first one exits.
+    const seam = await lists.evaluateAll(items => {
+      for (const list of items) {
+        const motion = list.getAnimations()[0];
+        motion.pause();
+        motion.currentTime = motion.effect.getTiming().duration - 1;
+      }
+      const [first, second] = items.map(list => list.getBoundingClientRect());
+      const frame = items[0].parentElement.getBoundingClientRect();
+      return Math.abs(second.left - first.right) < 1 && Math.abs(second.left - frame.left) < 1 &&
+        second.right >= frame.right && document.documentElement.scrollWidth <= innerWidth;
+    });
+    expect(seam).toBe(true);
+  }
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(lists).toHaveCount(1);
+  await expect(lists.first()).toHaveCSS('animation-name', 'none');
+  await viewport.press('ArrowRight');
+  await expect.poll(() => viewport.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
 });
 
 test('page slides, blue underline and history use clean URLs', async ({ page }) => {
@@ -127,18 +157,15 @@ for (const width of [390, 1440]) {
     await page.locator('#education-tab').press('ArrowRight');
     await expect(page.locator('#professional-development')).toBeVisible();
     const development = page.locator('#credentials');
-    await expect(development.locator('.learning-stats strong')).toHaveText(['82', '6', '5']);
+    await expect(development.locator('.learning-stats strong')).toHaveText(['59', '9']);
     await expect(development.locator('.learning-stats span')).toHaveText([
-      'Courses completed', 'Learning pathways', 'Core disciplines'
+      'Distinct courses', 'Learning pathways'
     ]);
-    const courses = development.locator('#additional-courses li');
-    await expect(courses.locator('h4')).toHaveText(additionalCourses.map(([title]) => title));
-    await expect(courses.locator('button, a')).toHaveCount(0);
-    await expect(courses.first()).toContainText('UX & accessibility');
-    const included = await development.locator('details li').allTextContents();
-    const additional = await courses.locator('h4').allTextContents();
-    expect(additional.filter(title => included.includes(title))).toEqual([]);
-    expect(new Set(additional).size).toBe(additional.length);
+    const titles = await development.locator('details li').allTextContents();
+    expect(titles).toHaveLength(63);
+    expect(new Set(titles).size).toBe(59);
+    await expect(page.locator('#professional-development h3')).toHaveText(['Featured learning pathways']);
+    await expect(page.locator('#additional-courses, #professional-development .learning')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.locator('#development-tab').press('ArrowRight');
     await expect(page.locator('#history')).toBeVisible();
@@ -223,37 +250,53 @@ const featuredPaths = [
     title: 'Aha! Product Management Professional Certificate',
     slug: 'aha-product-management-professional-certificate',
     count: 5, first: 'Product Management First Steps', last: 'Product Management: Customer Development',
-    certificate: true
+    certificate: 'aha-product-management.png'
   },
   {
     title: 'Career Essentials in Business Analysis by Microsoft and LinkedIn',
     slug: 'career-essentials-in-business-analysis-by-microsoft-and-linkedin',
     count: 9, first: 'Business Benefits Realization Foundations', last: 'The Role of Business Analysis in Data Analytics',
-    certificate: false
+    certificate: 'microsoft-business-analysis.png'
   },
   {
     title: 'Customer Success Foundations Professional Certificate by ChurnZero',
     slug: 'customer-success-foundations-professional-certificate-by-churnzero',
     count: 8, first: 'Move into a Customer Success Career', last: 'Customer Experience Leadership',
-    certificate: true
-  },
-  {
-    title: 'Change Management Professional Certificate by LinkedIn Learning',
-    slug: 'change-management-professional-certificate-by-linkedin-learning',
-    count: 9, first: 'Change Management Foundations', last: 'Creating a Culture of Change',
-    certificate: false
+    certificate: 'churnzero-customer-success.png'
   },
   {
     title: 'Digital Marketing Professional Certificate by Content Marketing Institute',
     slug: 'digital-marketing-professional-certificate-by-content-marketing-institute',
     count: 8, first: 'Marketing Foundations', last: 'Marketing: Conversion Rate Optimization',
-    certificate: true
+    certificate: 'cmi-digital-marketing.png'
   },
   {
     title: 'Advance as a Digital Marketing Specialist',
     slug: 'advance-as-a-digital-marketing-specialist',
     count: 9, first: 'Digital Marketing Foundations', last: 'Marketing Foundations: Customer Decision Journey',
-    certificate: true
+    certificate: 'digital-marketing-specialist.pdf'
+  },
+  {
+    title: 'Change Management Professional Certificate by LinkedIn Learning',
+    slug: 'change-management-professional-certificate-by-linkedin-learning',
+    count: 9, first: 'Change Management Foundations', last: 'Creating a Culture of Change',
+    certificate: 'linkedin-change-management.png'
+  },
+  {
+    title: 'Atlassian Agile Project Management Professional Certificate',
+    slug: 'atlassian-agile-project-management-professional-certificate',
+    count: 6, first: 'Agile Foundations (March 2026)', last: 'Mistakes to Avoid in Agile Project Management',
+    certificate: 'atlassian-agile.pdf'
+  },
+  {
+    title: 'DevOps Professional Certificate by PagerDuty and LinkedIn',
+    slug: 'devops-professional-certificate-by-pagerduty-and-linkedin',
+    count: 3, first: 'DevOps Foundations', last: 'DevOps Foundations: Continuous Delivery/Continuous Integration'
+  },
+  {
+    title: 'Machine Learning with Python Professional Certificate by Anaconda',
+    slug: 'machine-learning-with-python-professional-certificate-by-anaconda',
+    count: 6, first: 'Artificial Intelligence Foundations: Machine Learning', last: 'Processing Text with Python Essential Training'
   }
 ];
 
@@ -267,7 +310,10 @@ for (const [width, columns] of [[320, 1], [768, 2], [1280, 3]]) {
     expect(await cards.evaluateAll(els => new Set(els.map(el => el.offsetLeft)).size)).toBe(columns);
     for (const [index, path] of featuredPaths.entries()) {
       const card = cards.nth(index);
-      await card.locator('img').evaluate(img => img.decode());
+      const logo = card.locator('img');
+      await logo.scrollIntoViewIfNeeded();
+      await expect.poll(() => logo.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+      await logo.evaluate(img => img.decode());
       await expect(card.locator('.learning-skills li')).toHaveCount(3);
       await expect(card.getByRole('link', {name:/View curriculum/})).toHaveAttribute('href',
         'https://www.linkedin.com/learning/paths/' + path.slug);
@@ -292,7 +338,7 @@ for (const [width, columns] of [[320, 1], [768, 2], [1280, 3]]) {
 test('PNG certificates fit on short screens', async ({page}) => {
   await page.goto('/experience#professional-development');
   const viewer = page.locator('#certificate-viewer');
-  for (const path of [featuredPaths[0], featuredPaths[2], featuredPaths[4]]) {
+  for (const path of featuredPaths.filter(p => p.certificate?.endsWith('.png'))) {
     await page.getByRole('button', {name:'View certificate for ' + path.title}).click();
     await viewer.locator('img').evaluate(img => img.decode());
     for (const [width, height] of [[1440, 737], [740, 360], [320, 568]]) {
@@ -308,20 +354,15 @@ test('featured certificates open in place with zoom and keyboard dismissal', asy
   await page.setViewportSize({width:390, height:820});
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/experience#professional-development');
-  const files = [
-    [featuredPaths[0].title, 'aha-product-management', 'png'],
-    [featuredPaths[2].title, 'churnzero-customer-success', 'png'],
-    [featuredPaths[4].title, 'cmi-digital-marketing', 'png'],
-    [featuredPaths[5].title, 'digital-marketing-specialist']
-  ];
+  const files = featuredPaths.filter(path => path.certificate);
   const viewer = page.locator('#certificate-viewer');
   await expect(page.locator('#credentials .see-certificate')).toHaveCount(files.length);
-  for (const [title, file, format = 'webp'] of files) {
+  for (const {title, certificate} of files) {
     const name = 'View certificate for ' + title;
     const button = page.locator('#credentials').getByRole('button', {name, exact:true});
-    const source = 'portfolio-assets/credentials/' + file + (format === 'png' ? '.png' : '.pdf');
+    const source = 'portfolio-assets/credentials/' + certificate;
     const asset = await page.request.get('/' + source);
-    expect(asset.headers()['content-type']).toContain(format === 'png' ? 'image/png' : 'application/pdf');
+    expect(asset.headers()['content-type']).toContain(certificate.endsWith('.png') ? 'image/png' : 'application/pdf');
     expect((await asset.body()).equals(readFileSync(source))).toBe(true);
     await button.click();
     await expect(viewer).toBeVisible();
@@ -329,7 +370,7 @@ test('featured certificates open in place with zoom and keyboard dismissal', asy
     await expect(viewer).toHaveAccessibleDescription('');
     await expect(viewer.locator('#viewer-page + *')).toHaveCount(0);
     const image = viewer.locator('#viewer-page > img');
-    await expect(image).toHaveAttribute('src', './portfolio-assets/credentials/' + file + '.' + format);
+    await expect(image).toHaveAttribute('src', './' + source.replace(/\.pdf$/, '.webp'));
     await image.evaluate(img => img.decode());
     await expect(image).toBeVisible();
     await expect(image).toBeInViewport({ratio:1});
@@ -548,15 +589,21 @@ test('Picturehouse funnel recalculates fictional KPIs by device', async ({page})
 
 test('all portfolio routes, arrows, downloads and homepage links', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
+  const cv = readFileSync('portfolio-assets/harry-pape-cv.pdf');
   const pages = ['/', '/projects', '/case-studies', '/skills', '/experience'];
   for (const [index, route] of pages.entries()) {
     await page.goto(route);
     const header = page.locator('header');
     await expect(header.locator('[aria-current]')).toHaveAttribute('href', '.' + route);
     await expect(header.locator('nav a:not(.download)')).toHaveText(['Projects','Case Studies','Skills','Experience']);
-    const download = page.waitForEvent('download');
-    await header.locator('.download').click();
-    expect((await download).suggestedFilename()).toMatch(/\.pdf$/);
+    const downloads = page.locator('a[download]');
+    await expect(downloads).toHaveCount(route === '/' || route === '/projects' ? 1 : 2);
+    for (const link of await downloads.all()) {
+      await expect(link).toHaveAccessibleName(`Download CV (PDF, ${Math.round(cv.length / 1024)} KB)`);
+      const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+      expect(download.suggestedFilename()).toBe('Harry Pape CV.pdf');
+      expect(readFileSync(await download.path()).equals(cv)).toBe(true);
+    }
     const links = [
       ...pages.map(path => ['header a[href=".' + path + '"]', path]),
       ['.page-arrows [rel=prev]', pages.at(index - 1)],
@@ -606,13 +653,16 @@ test('mobile navigation and legacy bookmarks reach the correct sections', async 
   await expect(page).toHaveURL('/skills#content');
   await page.goto('/experience#professional-development');
   await expect(page.locator('#professional-development')).toBeVisible();
-  await page.locator('.learning a').click();
+  await page.goto('/projects#picturehouse');
   await expect(page.locator('dialog #project-name')).toHaveText('Picturehouse');
 });
 
 test('native disclosures and demo links remain available without scripts', async ({browser, baseURL}) => {
   const page = await browser.newPage({javaScriptEnabled:false, baseURL});
   try {
+    await page.goto('/');
+    await expect(page.locator('.skills-banner li')).toHaveCount(10);
+    await expect(page.locator('.skills-window')).toHaveCSS('overflow-x', 'auto');
     await page.goto('/case-studies');
     await expect(page.locator('.study summary')).toHaveCount(8);
     await page.locator('#study-08 summary').press('Enter');

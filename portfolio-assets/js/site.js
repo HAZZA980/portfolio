@@ -2,8 +2,7 @@
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const pageSuffix = location.protocol === 'file:' ? '.html' : '';
-const reel = document.querySelector('.reel');
-if (reel) {
+if (document.body.classList.contains('home')) {
   // Older links point to the gallery on the former homepage.
   function followGalleryLink() {
     if (location.hash === '#projects') location.replace('./projects' + pageSuffix + location.search + '#projects');
@@ -11,40 +10,25 @@ if (reel) {
   followGalleryLink();
   window.addEventListener('hashchange', followGalleryLink);
 
-  const toggle = document.querySelector('#toggle-reel');
-  const roles = [...reel.children];
-  let index = 0;
-  let paused = false;
-  let timer;
-  function advance() {
-    const outgoing = roles[index];
-    reel.querySelector('.leaving')?.classList.remove('leaving');
-    outgoing.classList.replace('current', 'leaving');
-    index = (index + 1) % roles.length;
-    roles[index].classList.add('current');
-  }
-  function syncReel() {
-    clearInterval(timer);
-    toggle.hidden = reduced.matches;
+  const viewport = document.querySelector('.skills-window');
+  // Two equal lists scroll one list-width per cycle. Announce the skills once.
+  const copy = viewport.firstElementChild.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  copy.inert = true;
+
+  function syncMotion() {
     if (reduced.matches) {
-      index = 0;
-      roles.forEach((role, i) => {
-        role.classList.toggle('current', i === 0);
-        role.classList.remove('leaving');
-      });
-    } else if (!paused && !document.hidden) {
-      timer = setInterval(advance, 3600);
+      copy.remove();
+      viewport.tabIndex = 0;
+    } else {
+      viewport.scrollLeft = 0;
+      viewport.removeAttribute('tabindex');
+      viewport.append(copy);
     }
+    viewport.classList.toggle('scrolling', !reduced.matches);
   }
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    toggle.classList.toggle('paused', paused);
-    toggle.setAttribute('aria-label', paused ? 'Resume rotating roles' : 'Pause rotating roles');
-    syncReel();
-  });
-  reduced.addEventListener('change', syncReel);
-  document.addEventListener('visibilitychange', syncReel);
-  syncReel();
+  reduced.addEventListener('change', syncMotion);
+  syncMotion();
 }
 
 const views = document.querySelector('.views');

@@ -1,14 +1,41 @@
+.skills-banner {
+  color:var(--blue);
+  background:color-mix(in srgb,var(--blue) 4%,var(--paper));
+  border-bottom:1px solid var(--rule);
+}
+.skills-window {display:flex;align-items:center;min-height:clamp(50px,4.5vw,64px);overflow-x:auto;scrollbar-width:thin}
+.skills-window ul {
+  display:flex;
+  flex:none;
+  min-width:100%;
+  justify-content:space-around;
+  padding:0;
+  list-style:none;
+  font-size:clamp(.9375rem,1.2vw,1.125rem);
+  font-weight:600;
+  white-space:nowrap;
+}
+.skills-window li {display:flex;align-items:center}
+.skills-window li::before {
+  content:"";
+  width:.75em;
+  height:.75em;
+  margin-inline:clamp(18px,2.2vw,36px);
+  background:url(../mark.svg) center/contain no-repeat;
+}
+.skills-window.scrolling {
+  overflow:clip;
+  --fade:min(5%,48px);
+  mask-image:linear-gradient(to right,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);
+}
+.skills-window.scrolling ul {animation:scroll-skills 50s linear infinite}
+@keyframes scroll-skills {
+  to {transform:translateX(-100%)}
+}
+
 .opening {display:grid;grid-template-columns:52% 48%;align-items:center;padding-block:clamp(44px,5vw,80px)}
 .book {width:100%;height:auto;mix-blend-mode:multiply}
-.headline {display:flex;align-items:center;gap:4px;font-size:clamp(1rem,1.35vw,1.25rem);font-weight:600;color:var(--blue)}
-.reel {display:grid;overflow:clip}
-.reel span {grid-area:1/1;transform:translateY(116%);visibility:hidden}
-.reel .current {transform:none;visibility:visible}
-.reel .leaving {transform:translateY(-116%);visibility:visible}
-#toggle-reel {border-radius:50%}
-#toggle-reel svg {width:24px;fill:currentColor}
-#toggle-reel:not(.paused) .play,#toggle-reel.paused .pause {display:none}
-.opening h1 {font-size:clamp(2.35rem,5.05vw,4.56rem);margin:14px 0 18px;text-wrap:balance}
+.opening h1 {font-size:clamp(2.35rem,5.05vw,4.56rem);margin:0 0 18px;text-wrap:balance}
 .introduction p {color:var(--muted);font-size:clamp(1.06rem,1.45vw,1.32rem);max-width:min(93%,27em);text-wrap:pretty;margin-top:12px}
 .home-actions,.write,.section-title {display:flex;align-items:center;flex-wrap:wrap}
 .home-actions {margin-top:clamp(24px,2.4vw,38px);gap:8px clamp(16px,2.2vw,36px)}
@@ -25,11 +52,8 @@
 @media(hover:hover) {
   .featured-grid a:hover,.project-strip a:hover,.write:hover {color:var(--blue)}
   .home-actions .download:hover {background:var(--ink)}
-  #toggle-reel:hover circle {fill:var(--blue)}
-  #toggle-reel:hover path {fill:var(--paper)}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .reel .current,.reel .leaving {transition:transform .72s cubic-bezier(.72,0,.18,1)}
   .home-section a,.write {transition:color .24s}
   .home-section img {transition:transform .36s var(--ease)}
   @media(hover:hover) {
@@ -47,9 +71,8 @@
   .home main {max-width:530px}
   .opening {display:flex;flex-direction:column-reverse;gap:16px;text-align:center;padding-block:24px 38px}
   .book {width:min(75%,27svh,300px)}
-  .opening h1 {font-size:clamp(2rem,9.8vw,3.5rem);margin:8px auto 12px}
-  .headline,.home-actions {justify-content:center}
-  .reel {justify-items:center}
+  .opening h1 {font-size:clamp(2rem,9.8vw,3.5rem);margin:0 auto 12px}
+  .home-actions {justify-content:center}
   .introduction p {font-size:clamp(1rem,4.2vw,1.125rem);margin:9px auto 0;max-width:25em;text-wrap:balance}
   .home-actions {margin-top:20px}
   .home-actions .download,.write {min-height:46px}

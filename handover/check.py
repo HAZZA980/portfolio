@@ -74,7 +74,7 @@ with ZipFile('Harry-Pape-Portfolio.zip') as z:
     assert not any('netflix' in name.lower() or '-case.html' in name for name in names)
     home = z.read('index.html').decode()
     assert 'netflix' not in home.lower()
-    assert '<header' in home and 'class="reel"' in home
+    assert '<header' in home and 'class="skills-banner"' in home
     routes = ['./', './projects', './case-studies', './skills', './experience']
     for i, page in enumerate(['index.html', 'projects.html', 'case-studies.html', 'skills.html', 'experience.html']):
         assert docs[page].arrows == {'prev': routes[i-1], 'next': routes[(i+1) % len(routes)]}, page

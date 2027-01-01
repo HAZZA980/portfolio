@@ -183,16 +183,14 @@ details[open]>summary:after {content:"−"}
 .history li+li {margin-top:12px}
 .history li::marker {color:var(--blue)}
 #bloomsbury li a {color:var(--blue);text-decoration:underline;text-underline-offset:.16em}
-.learning {max-width:66ch;padding-block:32px;font-size:1.07rem}
-.learning h3,#credentials h3 {font-size:clamp(1.7rem,2.5vw,2.2rem);margin-bottom:14px}
-.learning a {margin-top:16px}
+#credentials h3 {font-size:clamp(1.7rem,2.5vw,2.2rem);margin-bottom:14px}
 #credentials {--gutter:clamp(18px,1.8vw,26px);overflow-wrap:anywhere}
 #credentials ul {list-style:none;margin:0;padding:0;max-width:none}
 #credentials li+li {margin:0}
 #credentials h4 {margin:0}
 #credentials .learning-stats {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   border-bottom:1px solid var(--rule);
   padding-block:clamp(20px,2.1vw,32px);
   margin-bottom:clamp(32px,3.2vw,48px);
@@ -241,18 +239,6 @@ details[open]>summary:after {content:"−"}
 #credentials summary::after {font-size:1.4rem}
 .learning-card ol {margin:0;padding:0 0 20px 1.55em;font-size:.94rem;line-height:1.45;color:var(--muted)}
 #credentials ol li+li {margin-top:9px}
-#additional-courses {border-block:1px solid var(--ink)}
-#additional-courses li {
-  display:grid;
-  grid-template-columns:23% 1fr;
-  align-items:center;
-  gap:var(--gutter);
-  padding-block:16px;
-  line-height:1.4;
-}
-#additional-courses li+li {border-top:1px solid var(--rule)}
-#additional-courses span {font-size:.94rem;color:var(--muted)}
-#additional-courses h4 {font-size:1.05rem;font-weight:600;letter-spacing:-.015em}
 @media (min-width:1131px) and (max-width:1210px), (max-width:380px) {
   .learning-actions .see-certificate {padding-inline:11px}
   .learning-actions :is(a,button) {font-size:.86rem}
@@ -262,7 +248,6 @@ details[open]>summary:after {content:"−"}
 }
 @media (max-width:850px) {
   .learning-stats li {flex-direction:column;gap:6px;text-align:center;font-size:.9rem;line-height:1.25;padding-inline:6px}
-  #additional-courses li {grid-template-columns:1fr;gap:4px}
 }
 @media (max-width:735px) {
   .credential-grid {grid-template-columns:minmax(0,1fr)}
