@@ -147,15 +147,15 @@ for (const width of [390, 1440]) {
       await expect(page.locator('h1')).toBeVisible();
     }
     await expect(page.locator('#history-tab')).toHaveAttribute('aria-selected', 'true');
-    const researcher = page.locator('#history').getByRole('button', {name:/Stockholm University.*Web Development Researcher/});
-    await expect(researcher.locator('.dates')).toHaveText('Oct 2023 – Jun 2024 Stockholm');
-    await expect(researcher).toHaveAttribute('aria-expanded', 'false');
-    await researcher.press('Enter');
-    await expect(researcher).toHaveAttribute('aria-expanded', 'true');
+    const stockholmRole = page.locator('#history').getByRole('button', {name:/Stockholm University.*Web Developer/});
+    await expect(stockholmRole.locator('.dates')).toHaveText('Oct 2023 – Jun 2024 Stockholm');
+    await expect(stockholmRole).toHaveAttribute('aria-expanded', 'false');
+    await stockholmRole.press('Enter');
+    await expect(stockholmRole).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('#stockholm li')).toHaveCount(5);
     await expect(page.locator('#stockholm li').last()).toBeVisible();
-    await researcher.press('Space');
-    await expect(researcher).toHaveAttribute('aria-expanded', 'false');
+    await stockholmRole.press('Space');
+    await expect(stockholmRole).toHaveAttribute('aria-expanded', 'false');
     await expect(page.locator('#bloomsbury li')).toHaveCount(9);
     const selected = page.getByRole('region', {name:'Selected professional case studies'});
     await expect(selected.locator('small')).toHaveText([
